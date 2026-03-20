@@ -44,10 +44,12 @@ Revora/
 ```
 
 ## Screenshots
+![image (3)](https://github.com/user-attachments/assets/58c3bcc7-ffcf-40ca-9a3a-05753efd345a)
 
-> Dashboard and invoice management views
+![image (2)](https://github.com/user-attachments/assets/300da7d0-264a-4724-8bb0-cd91be0eb25f)
 
-![Overview](https://placeholder.co/800x450?text=Revora+Dashboard)
+![image (1)](https://github.com/user-attachments/assets/c1c0a5df-51c2-4d67-943a-b5a94207395b)
+
 
 ## Notes
 
