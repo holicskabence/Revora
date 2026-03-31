@@ -1,55 +1,79 @@
 # Revora
 
-A clean, client-side financial management dashboard built with vanilla HTML, CSS, and JavaScript — no frameworks, no build tools, no dependencies.
+**Revora** is a clean, modern financial management dashboard built entirely on the client side using **vanilla HTML, CSS, and JavaScript** — no frameworks, no build tools, and no dependencies.
 
-## Features
+> Designed for simplicity, performance, and clarity.
 
-- **Overview** — Revenue metrics and key business KPIs at a glance
-- **Subscriptions** — Track active, trialing, and past-due subscriptions with MRR data
-- **Pricing & Plans** — Pricing tiers with monthly/yearly billing toggle
-- **Invoices** — Invoice list with status filtering, search, and pagination
-- **Revenue (MRR)** — Monthly recurring revenue tracking
-- **Customers** — Customer management with LTV, plan, and churn status
-- **Reports** — Analytics and reporting section
-- **Settings & Support** — Configuration and help resources
+---
 
-## Tech Stack
+## ✨ Features
 
-| Layer | Technology |
-|---|---|
-| Markup | HTML5 |
-| Styling | CSS3 with custom properties (Material Design 3 color system) |
-| Logic | Vanilla JavaScript (ES6+) |
-| Icons | Google Material Symbols Outlined |
-| Font | Manrope (Google Fonts) |
+### 📊 Overview
+- Key revenue metrics and business KPIs at a glance
+- Clean dashboard layout for quick insights
 
-No npm, no build step, no backend.
+### 💳 Subscriptions
+- Track subscription states (active, trialing, past-due)
+- Monthly Recurring Revenue (MRR) visibility
 
-## Getting Started
+### 💰 Pricing & Plans
+- Multiple pricing tiers
+- Monthly / yearly billing toggle
+
+### 🧾 Invoices
+- Invoice listing with:
+  - Status filtering
+  - Search functionality
+  - Pagination
+
+### 📈 Revenue (MRR)
+- Monthly recurring revenue tracking
+- Visual representation of growth trends
+
+### 👥 Customers
+- Customer management system
+- Includes:
+  - Lifetime Value (LTV)
+  - Subscription plan
+  - Churn status
+
+### 📑 Reports
+- Analytical insights and reporting interface
+
+### ⚙️ Settings & Support
+- Application configuration
+- Support and help section
+
+---
+
+## 🛠 Tech Stack
+
+| Layer      | Technology |
+|------------|-----------|
+| Markup     | HTML5 |
+| Styling    | CSS3 (with custom properties & Material Design 3 color system) |
+| Logic      | Vanilla JavaScript (ES6+) |
+| Icons      | Google Material Symbols Outlined |
+| Font       | Manrope (Google Fonts) |
+
+> No npm. No build step. No backend.
+
+---
+
+## Screenshots
+<img src="Images/Revora1.png" style="object-fit: cover" alt="Revora1">
+<img src="Images/Revora2.png" style="object-fit: cover" alt="Revora2">
+<img src="Images/Revora3.png" style="object-fit: cover" alt="Revora3">
+
+
+## 🚀 Getting Started
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/holicskabence/Revora.git
 cd Revora
 ```
-
-Then open `app.html` in any modern browser. That's it.
-
-## Project Structure
-
-```
-Revora/
-├── app.html   # Application markup and layout
-├── app.css    # Styling and theming (~2 400 lines)
-└── app.js     # Business logic and interactivity (~350 lines)
-```
-
-## Screenshots
-![image (3)](https://github.com/user-attachments/assets/58c3bcc7-ffcf-40ca-9a3a-05753efd345a)
-
-![image (2)](https://github.com/user-attachments/assets/300da7d0-264a-4724-8bb0-cd91be0eb25f)
-
-![image (1)](https://github.com/user-attachments/assets/c1c0a5df-51c2-4d67-943a-b5a94207395b)
-
 
 ## Notes
 
