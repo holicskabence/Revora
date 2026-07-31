@@ -6,47 +6,47 @@
 
 ---
 
-## ✨ Features
+## Features
 
-### 📊 Overview
+### Overview
 - Key revenue metrics and business KPIs at a glance
 - Clean dashboard layout for quick insights
 
-### 💳 Subscriptions
+### Subscriptions
 - Track subscription states (active, trialing, past-due)
 - Monthly Recurring Revenue (MRR) visibility
 
-### 💰 Pricing & Plans
+### Pricing & Plans
 - Multiple pricing tiers
 - Monthly / yearly billing toggle
 
-### 🧾 Invoices
+### Invoices
 - Invoice listing with:
   - Status filtering
   - Search functionality
   - Pagination
 
-### 📈 Revenue (MRR)
+### Revenue (MRR)
 - Monthly recurring revenue tracking
 - Visual representation of growth trends
 
-### 👥 Customers
+### Customers
 - Customer management system
 - Includes:
   - Lifetime Value (LTV)
   - Subscription plan
   - Churn status
 
-### 📑 Reports
+### Reports
 - Analytical insights and reporting interface
 
-### ⚙️ Settings & Support
+### Settings & Support
 - Application configuration
 - Support and help section
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer      | Technology |
 |------------|-----------|
@@ -66,7 +66,7 @@
 <img src="Images/Revora3.png" style="object-fit: cover" alt="Revora3">
 
 
-## 🚀 Getting Started
+## Getting Started
 
 Clone the repository:
 
