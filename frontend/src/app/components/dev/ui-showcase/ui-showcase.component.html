@@ -1,0 +1,149 @@
+<main class="page">
+  <header class="page-header">
+    <h1>{{ 'devUi.title' | translate }}</h1>
+    <app-segmented-control
+      [label]="'theme.label' | translate"
+      [options]="themeOptions"
+      [value]="themeStore.preference()"
+      (valueChange)="themeStore.setPreference($event)"
+    />
+  </header>
+
+  <section class="section">
+    <h2>{{ 'devUi.buttons' | translate }}</h2>
+    <div class="row">
+      @for (variant of buttonVariants; track variant) {
+        <button appButton type="button" [variant]="variant">{{ 'devUi.variant.' + variant | translate }}</button>
+      }
+      <button appButton type="button" variant="primary">
+        <svg lucidePlus aria-hidden="true"></svg>
+        {{ 'devUi.withIcon' | translate }}
+      </button>
+      <button appButton type="button" disabled>{{ 'devUi.disabled' | translate }}</button>
+    </div>
+    <div class="row">
+      @for (variant of buttonVariants; track variant) {
+        <button appButton type="button" size="sm" [variant]="variant">{{ 'devUi.variant.' + variant | translate }}</button>
+      }
+      <a appButton href="#links">{{ 'devUi.link' | translate }}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.iconButtons' | translate }}</h2>
+    <div class="row">
+      <button appIconButton type="button" [label]="'devUi.notifications' | translate">
+        <svg lucideBell [size]="20" aria-hidden="true"></svg>
+      </button>
+      <button appIconButton type="button" variant="ghost" [label]="'devUi.settings' | translate">
+        <svg lucideSettings [size]="20" aria-hidden="true"></svg>
+      </button>
+      <button appIconButton type="button" disabled [label]="'devUi.disabled' | translate">
+        <svg lucideSettings [size]="20" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.badges' | translate }}</h2>
+    <div class="row">
+      @for (tone of badgeTones; track tone) {
+        <app-badge [tone]="tone">{{ 'devUi.tone.' + tone | translate }}</app-badge>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.avatars' | translate }}</h2>
+    <div class="row">
+      @for (name of avatarNames; track name) {
+        <app-avatar [name]="name" />
+        <app-avatar size="sm" [name]="name" />
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.panels' | translate }}</h2>
+    <div class="grid">
+      <app-panel [heading]="'devUi.panelHeading' | translate" [subheading]="'devUi.panelSubheading' | translate">
+        <button panelActions appButton type="button" size="sm">{{ 'devUi.panelAction' | translate }}</button>
+        <p>{{ 'devUi.panelBody' | translate }}</p>
+      </app-panel>
+      <app-panel>
+        <p>{{ 'devUi.panelWithoutHeading' | translate }}</p>
+      </app-panel>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.fields' | translate }}</h2>
+    <div class="grid">
+      <app-field controlId="showcase-name" [label]="'devUi.fieldName' | translate">
+        <input appInput id="showcase-name" type="text" value="Revora AI" />
+      </app-field>
+      <app-field controlId="showcase-email" [label]="'devUi.fieldEmail' | translate" [hint]="'devUi.fieldEmailHint' | translate">
+        <input appInput id="showcase-email" type="email" aria-describedby="showcase-email-hint" />
+      </app-field>
+      <app-field controlId="showcase-vat" [label]="'devUi.fieldVat' | translate" [error]="'devUi.fieldVatError' | translate">
+        <input appInput id="showcase-vat" type="text" value="HU-12" aria-invalid="true" aria-describedby="showcase-vat-error" />
+      </app-field>
+      <app-field controlId="showcase-role" [label]="'devUi.fieldRole' | translate">
+        <input appInput id="showcase-role" type="text" value="Admin" readonly />
+      </app-field>
+      <app-field controlId="showcase-disabled" [label]="'devUi.disabled' | translate">
+        <input appInput id="showcase-disabled" type="text" disabled />
+      </app-field>
+      <app-field controlId="showcase-currency" [label]="'devUi.fieldCurrency' | translate">
+        <select appSelect id="showcase-currency">
+          <option>USD</option>
+          <option>EUR</option>
+          <option>HUF</option>
+        </select>
+      </app-field>
+      <app-field controlId="showcase-notes" [label]="'devUi.fieldNotes' | translate">
+        <textarea appInput id="showcase-notes" rows="3"></textarea>
+      </app-field>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.selection' | translate }}</h2>
+    <div class="row">
+      <app-segmented-control [label]="'range.label' | translate" [options]="rangeOptions" [(value)]="range" />
+      <select appSelect size="sm" [attr.aria-label]="'range.label' | translate">
+        <option>{{ 'range.7d' | translate }}</option>
+        <option>{{ 'range.30d' | translate }}</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.progress' | translate }}</h2>
+    <div class="stack">
+      <app-progress-bar [value]="0" [max]="100" [label]="'devUi.progress' | translate" />
+      @for (tone of progressTones; track tone) {
+        <app-progress-bar [value]="45" [max]="100" [tone]="tone" [label]="'devUi.tone.' + tone | translate" />
+      }
+      <app-progress-bar [value]="140" [max]="100" [label]="'devUi.progress' | translate" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.loading' | translate }}</h2>
+    <div class="stack skeletons">
+      <app-skeleton class="skeleton-figure" />
+      <app-skeleton class="skeleton-line" />
+      <app-skeleton class="skeleton-block" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.empty' | translate }}</h2>
+    <app-panel>
+      <app-empty-state [heading]="'devUi.emptyHeading' | translate" [message]="'devUi.emptyMessage' | translate">
+        <button appButton type="button" variant="primary">{{ 'devUi.emptyAction' | translate }}</button>
+      </app-empty-state>
+    </app-panel>
+  </section>
+</main>

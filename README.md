@@ -6,11 +6,14 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 
 The screens are being rebuilt in Angular; this list grows with them.
 
+- **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components (button, icon button, badge, avatar, panel, field, input, select, segmented control, progress bar, skeleton, empty state). In development, `/dev/ui` shows every component in all its variants and states, with a theme switch.
+
 ## Tech stack
 
 | Part | Technology |
 |---|---|
 | Frontend | Angular 22 (standalone, signals, zoneless), plain CSS on design tokens |
+| UI | Manrope (self-hosted), Lucide icons, ngx-translate |
 | Tests | Vitest |
 | Lint and format | angular-eslint, Prettier |
 | CI/CD | GitHub Actions, Azure Static Web Apps |
@@ -21,11 +24,12 @@ The screens are being rebuilt in Angular; this list grows with them.
 docs/
   design.md                the design brief every screen follows
 frontend/
-  public/                  static files, translations, Azure Static Web Apps config
+  public/                  static files, i18n/ translations, Azure Static Web Apps config
   src/app/
-    components/            pages by feature, shared/ UI kit
+    components/            pages by feature, shared/ UI kit, dev/ component showcase
     services/              xxx-store services holding the state
     models/  mocks/  utils/
+    dev.routes.ts          development-only routes, replaced by an empty list in production
   src/styles/              tokens.css and base.css
 ```
 

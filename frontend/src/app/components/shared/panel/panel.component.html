@@ -1,0 +1,16 @@
+@if (heading()) {
+  <header class="header">
+    <div class="titles">
+      <h2 class="heading">{{ heading() }}</h2>
+      @if (subheading()) {
+        <p class="subheading">{{ subheading() }}</p>
+      }
+    </div>
+    <div class="actions">
+      <ng-content select="[panelActions]" />
+    </div>
+  </header>
+}
+<div class="body">
+  <ng-content />
+</div>

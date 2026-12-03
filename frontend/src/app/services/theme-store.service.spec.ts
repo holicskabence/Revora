@@ -1,0 +1,57 @@
+import { DOCUMENT } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { ThemeStoreService } from './theme-store.service';
+
+const STORAGE_KEY = 'revora.theme';
+
+describe('ThemeStoreService', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.inject(DOCUMENT).documentElement.style.colorScheme = '';
+  });
+
+  it('preference_NothingStored_IsSystem', () => {
+    const store = TestBed.inject(ThemeStoreService);
+
+    const preference = store.preference();
+
+    expect(preference).toBe('system');
+  });
+
+  it('preference_ValidValueStored_UsesStoredValue', () => {
+    localStorage.setItem(STORAGE_KEY, 'dark');
+
+    const store = TestBed.inject(ThemeStoreService);
+
+    expect(store.preference()).toBe('dark');
+  });
+
+  it('preference_UnknownValueStored_FallsBackToSystem', () => {
+    localStorage.setItem(STORAGE_KEY, 'sepia');
+
+    const store = TestBed.inject(ThemeStoreService);
+
+    expect(store.preference()).toBe('system');
+  });
+
+  it('setPreference_Dark_AppliesColorSchemeAndStoresIt', () => {
+    const store = TestBed.inject(ThemeStoreService);
+
+    store.setPreference('dark');
+    TestBed.tick();
+
+    expect(TestBed.inject(DOCUMENT).documentElement.style.colorScheme).toBe('dark');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('dark');
+  });
+
+  it('setPreference_System_ClearsColorScheme', () => {
+    const store = TestBed.inject(ThemeStoreService);
+    store.setPreference('light');
+    TestBed.tick();
+
+    store.setPreference('system');
+    TestBed.tick();
+
+    expect(TestBed.inject(DOCUMENT).documentElement.style.colorScheme).toBe('');
+  });
+});

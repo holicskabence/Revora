@@ -1,0 +1,61 @@
+{
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "range": {
+    "label": "Time range",
+    "7d": "7 days",
+    "30d": "30 days",
+    "90d": "90 days"
+  },
+  "devUi": {
+    "title": "UI components",
+    "buttons": "Buttons",
+    "iconButtons": "Icon buttons",
+    "badges": "Badges",
+    "avatars": "Avatars",
+    "panels": "Panels",
+    "fields": "Fields",
+    "selection": "Selection",
+    "progress": "Progress",
+    "loading": "Loading",
+    "empty": "Empty state",
+    "withIcon": "Create invoice",
+    "disabled": "Disabled",
+    "link": "Link styled as button",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "variant": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "ghost": "Ghost",
+      "danger": "Danger"
+    },
+    "tone": {
+      "neutral": "Draft",
+      "accent": "Trialing",
+      "success": "Paid",
+      "warning": "Pending",
+      "danger": "Overdue"
+    },
+    "panelHeading": "Monthly revenue target",
+    "panelSubheading": "December 2026",
+    "panelAction": "Edit target",
+    "panelBody": "Panel content sits here, spaced by the panel.",
+    "panelWithoutHeading": "A panel without a heading holds a single figure or chart.",
+    "fieldName": "Business name",
+    "fieldEmail": "Billing email",
+    "fieldEmailHint": "Invoices are sent from this address.",
+    "fieldVat": "VAT number",
+    "fieldVatError": "Enter a VAT number such as HU12345678.",
+    "fieldRole": "Role",
+    "fieldCurrency": "Currency",
+    "fieldNotes": "Notes",
+    "emptyHeading": "No invoices yet",
+    "emptyMessage": "Create the first invoice for a customer and it shows up here.",
+    "emptyAction": "Create invoice"
+  }
+}
