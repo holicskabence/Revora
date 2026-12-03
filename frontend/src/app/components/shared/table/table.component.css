@@ -1,0 +1,45 @@
+.app-table {
+  inline-size: 100%;
+  font-size: var(--font-size-sm);
+}
+
+.app-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--clr-surface-muted);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.app-table th:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-end-start-radius: var(--radius-md);
+}
+
+.app-table th:last-child {
+  border-start-end-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+.app-table td {
+  padding: var(--space-3) var(--space-4);
+  border-block-end: var(--hairline) solid var(--clr-border);
+  vertical-align: middle;
+}
+
+.app-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.app-table .numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .app-table tbody tr:hover td {
+    background: var(--clr-surface-muted);
+  }
+}

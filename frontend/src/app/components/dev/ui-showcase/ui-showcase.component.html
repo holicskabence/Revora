@@ -129,6 +129,57 @@
   </section>
 
   <section class="section">
+    <h2>{{ 'devUi.trends' | translate }}</h2>
+    <div class="stack">
+      <app-trend [changeRatio]="0.051" [comparison]="'dashboard.comparison.lastMonth' | translate" />
+      <app-trend [changeRatio]="-0.12" [comparison]="'dashboard.comparison.lastMonth' | translate" />
+      <app-trend polarity="downIsGood" [changeRatio]="-0.193" [comparison]="'dashboard.comparison.7d' | translate" />
+      <app-trend [changeRatio]="0" [comparison]="'dashboard.comparison.lastMonth' | translate" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.listRows' | translate }}</h2>
+    <app-panel>
+      <app-list-row name="Northwind Labs" meta="billing@northwindlabs.dev">
+        <strong>$2,400</strong>
+        <app-badge tone="success">{{ 'devUi.tone.success' | translate }}</app-badge>
+      </app-list-row>
+      <app-list-row name="Maximiliana Oyelaran-Whitfield Consulting International">
+        <strong>$12,450</strong>
+      </app-list-row>
+    </app-panel>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.tables' | translate }}</h2>
+    <app-panel>
+      <table appTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'invoices.table.number' | translate }}</th>
+            <th scope="col">{{ 'invoices.table.customer' | translate }}</th>
+            <th scope="col" class="numeric">{{ 'invoices.table.amount' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>INV-2026-0142</td>
+            <td>Apex Digital</td>
+            <td class="numeric">$8,900.00</td>
+          </tr>
+          <tr>
+            <td>INV-2026-0141</td>
+            <td>Harbor &amp; Finch</td>
+            <td class="numeric">$1,800.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <app-pagination [page]="page()" [pageCount]="3" [firstIndex]="9" [lastIndex]="16" [total]="20" (pageChange)="page.set($event)" />
+    </app-panel>
+  </section>
+
+  <section class="section">
     <h2>{{ 'devUi.loading' | translate }}</h2>
     <div class="stack skeletons">
       <app-skeleton class="skeleton-figure" />

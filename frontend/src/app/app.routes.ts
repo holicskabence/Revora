@@ -15,6 +15,17 @@ export const routes: Routes = [
         loadComponent: () => import('./components/dashboard/dashboard-page/dashboard-page.component').then(m => m.DashboardPageComponent),
       },
       {
+        path: 'invoices',
+        title: 'invoices.title',
+        loadComponent: () => import('./components/invoices/invoices-page/invoices-page.component').then(m => m.InvoicesPageComponent),
+      },
+      {
+        path: 'invoices/new',
+        title: 'invoices.form.title',
+        loadComponent: () =>
+          import('./components/invoices/invoice-form-page/invoice-form-page.component').then(m => m.InvoiceFormPageComponent),
+      },
+      {
         path: '**',
         title: 'notFound.title',
         loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent),

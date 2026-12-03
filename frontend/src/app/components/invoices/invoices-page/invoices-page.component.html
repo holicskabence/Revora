@@ -1,0 +1,127 @@
+<app-page-header [heading]="'invoices.title' | translate" [description]="'invoices.description' | translate">
+  <a appButton variant="primary" routerLink="/invoices/new">
+    <svg lucidePlus aria-hidden="true"></svg>
+    {{ 'invoices.create' | translate }}
+  </a>
+</app-page-header>
+
+@if (invoiceStore.lastCreated(); as created) {
+  <div class="notice" role="status">
+    <p>{{ 'invoices.createdNotice.' + created.status | translate: { number: created.number, customer: created.customerName } }}</p>
+    <button
+      appIconButton
+      type="button"
+      variant="ghost"
+      [label]="'invoices.dismiss' | translate"
+      (click)="invoiceStore.dismissLastCreated()"
+    >
+      <svg lucideX aria-hidden="true"></svg>
+    </button>
+  </div>
+}
+
+<app-panel>
+  <div class="filters">
+    <app-field class="search-field" controlId="invoice-search" [label]="'invoices.filters.search' | translate">
+      <input
+        appInput
+        id="invoice-search"
+        type="search"
+        [placeholder]="'invoices.filters.searchExample' | translate"
+        [ngModel]="invoiceStore.query()"
+        (ngModelChange)="invoiceStore.setQuery($event)"
+      />
+    </app-field>
+    <app-field controlId="invoice-status" [label]="'invoices.filters.status' | translate">
+      <select appSelect id="invoice-status" [ngModel]="invoiceStore.statusFilter()" (ngModelChange)="changeStatusFilter($event)">
+        @for (filter of statusFilters; track filter) {
+          <option [value]="filter">
+            {{ 'invoices.filters.option.' + filter | translate: { count: countFor(filter) } }}
+          </option>
+        }
+      </select>
+    </app-field>
+  </div>
+
+  @switch (invoiceStore.status()) {
+    @case ('failed') {
+      <app-empty-state [heading]="'invoices.error.heading' | translate" [message]="'invoices.error.message' | translate">
+        <button appButton type="button" variant="primary" (click)="invoiceStore.load()">{{ 'common.retry' | translate }}</button>
+      </app-empty-state>
+    }
+    @case ('loaded') {
+      @let window = invoiceStore.pageWindow();
+      @if (window.total === 0) {
+        @if (invoiceStore.hasFilters()) {
+          <app-empty-state [heading]="'invoices.noMatch.heading' | translate" [message]="'invoices.noMatch.message' | translate">
+            <button appButton type="button" (click)="invoiceStore.clearFilters()">{{ 'invoices.noMatch.action' | translate }}</button>
+          </app-empty-state>
+        } @else {
+          <app-empty-state [heading]="'invoices.empty.heading' | translate" [message]="'invoices.empty.message' | translate">
+            <a appButton variant="primary" routerLink="/invoices/new">{{ 'invoices.create' | translate }}</a>
+          </app-empty-state>
+        }
+      } @else {
+        <ul class="compact-list">
+          @for (invoice of window.items; track invoice.id) {
+            <li>
+              <app-list-row
+                [name]="invoice.customerName"
+                [meta]="'invoices.compactMeta' | translate: { number: invoice.number, date: (invoice.dueOn | date: 'MMM d') }"
+              >
+                <span class="amount">{{ invoice.amount | currency }}</span>
+                <app-invoice-status-badge [status]="invoice.status" />
+              </app-list-row>
+            </li>
+          }
+        </ul>
+        <div class="table-scroll">
+          <table appTable>
+            <caption class="visually-hidden">
+              {{
+                'invoices.table.caption' | translate
+              }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'invoices.table.number' | translate }}</th>
+                <th scope="col">{{ 'invoices.table.customer' | translate }}</th>
+                <th scope="col" class="col-issued">{{ 'invoices.table.issued' | translate }}</th>
+                <th scope="col" class="col-due">{{ 'invoices.table.due' | translate }}</th>
+                <th scope="col" class="numeric">{{ 'invoices.table.amount' | translate }}</th>
+                <th scope="col">{{ 'invoices.table.status' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (invoice of window.items; track invoice.id) {
+                <tr>
+                  <td class="number">{{ invoice.number }}</td>
+                  <td><app-list-row [name]="invoice.customerName" [meta]="invoice.customerEmail" /></td>
+                  <td class="col-issued">{{ invoice.issuedOn | date: 'mediumDate' }}</td>
+                  <td class="col-due">{{ invoice.dueOn | date: 'mediumDate' }}</td>
+                  <td class="numeric amount">{{ invoice.amount | currency }}</td>
+                  <td><app-invoice-status-badge [status]="invoice.status" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [page]="window.page"
+          [pageCount]="window.pageCount"
+          [firstIndex]="window.firstIndex"
+          [lastIndex]="window.lastIndex"
+          [total]="window.total"
+          (pageChange)="invoiceStore.setPage($event)"
+        />
+      }
+    }
+    @default {
+      <div class="skeleton-rows" aria-hidden="true">
+        @for (row of skeletonRows; track row) {
+          <app-skeleton class="row-skeleton" />
+        }
+      </div>
+    }
+  }
+</app-panel>

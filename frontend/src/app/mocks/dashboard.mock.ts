@@ -29,7 +29,7 @@ export const DASHBOARD_OVERVIEW_MOCK: DashboardOverview = {
     { id: 'pay-1', customerName: 'Skyline Corp', paidAt: '2026-12-03', amount: 4500, status: 'succeeded' },
     { id: 'pay-2', customerName: 'Nova Kine', paidAt: '2026-12-02', amount: 1280, status: 'succeeded' },
     { id: 'pay-3', customerName: 'Apex Digital', paidAt: '2026-12-02', amount: 8900, status: 'succeeded' },
-    { id: 'pay-4', customerName: 'Luna Media', paidAt: '2026-12-01', amount: 3150, status: 'failed' },
+    { id: 'pay-4', customerName: 'Luna Media', paidAt: '2026-12-01', amount: 1450, status: 'failed' },
     { id: 'pay-5', customerName: 'Vertex Systems', paidAt: '2026-11-30', amount: 6200, status: 'succeeded' },
     { id: 'pay-6', customerName: 'Brightline Studio', paidAt: '2026-11-29', amount: 420, status: 'refunded' },
     { id: 'pay-7', customerName: 'Kestrel Analytics', paidAt: '2026-11-28', amount: 2150, status: 'succeeded' },

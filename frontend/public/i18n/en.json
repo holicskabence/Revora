@@ -31,6 +31,101 @@
   "common": {
     "retry": "Try again"
   },
+  "pagination": {
+    "label": "Pages",
+    "summary": "Showing {{first}}–{{last}} of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}}"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Billing history for every customer, with what is still open.",
+    "create": "Create invoice",
+    "dismiss": "Dismiss",
+    "compactMeta": "{{number}} · due {{date}}",
+    "createdNotice": {
+      "draft": "{{number}} for {{customer}} was saved as a draft.",
+      "pending": "{{number}} was created and sent to {{customer}}."
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Pending",
+      "paid": "Paid",
+      "overdue": "Overdue"
+    },
+    "filters": {
+      "search": "Search invoices",
+      "searchExample": "INV-2026-0142 or Luna Media",
+      "status": "Status",
+      "option": {
+        "all": "All statuses ({{count}})",
+        "draft": "Draft ({{count}})",
+        "pending": "Pending ({{count}})",
+        "paid": "Paid ({{count}})",
+        "overdue": "Overdue ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Invoices, newest first",
+      "number": "Invoice",
+      "customer": "Customer",
+      "issued": "Issued",
+      "due": "Due",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "error": {
+      "heading": "Invoices did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No invoices match these filters",
+      "message": "Check the spelling or choose another status.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No invoices yet",
+      "message": "Create the first invoice for a customer and it shows up here."
+    },
+    "form": {
+      "title": "Create invoice",
+      "description": "Save it as a draft to finish later, or create it and send it to the customer.",
+      "customerSection": "Customer",
+      "billingSection": "Amount and dates",
+      "customerName": "Customer name",
+      "customerEmail": "Billing email",
+      "customerEmailHint": "The invoice is sent to this address.",
+      "amount": "Amount (USD)",
+      "issuedOn": "Issue date",
+      "dueOn": "Due date",
+      "dueOnHint": "Payment terms are 14 days by default.",
+      "cancel": "Cancel",
+      "saveDraft": "Save draft",
+      "createAndSend": "Create and send",
+      "errors": {
+        "customerName": {
+          "required": "Enter the customer's name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "customerEmail": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com."
+        },
+        "amount": {
+          "required": "Enter the amount.",
+          "min": "Enter an amount greater than zero."
+        },
+        "issuedOn": {
+          "required": "Choose the issue date."
+        },
+        "dueOn": {
+          "required": "Choose the due date.",
+          "dateBefore": "The due date cannot be before the issue date."
+        }
+      }
+    }
+  },
   "trend": {
     "up": "Up",
     "down": "Down"
@@ -158,6 +253,9 @@
     "selection": "Selection",
     "progress": "Progress",
     "loading": "Loading",
+    "trends": "Trends",
+    "listRows": "List rows",
+    "tables": "Tables and pagination",
     "empty": "Empty state",
     "withIcon": "Create invoice",
     "disabled": "Disabled",
