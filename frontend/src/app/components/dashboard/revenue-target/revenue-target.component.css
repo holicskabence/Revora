@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.period {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.achieved {
+  font-weight: var(--font-weight-semibold);
+}
+
+.share,
+.goal {
+  color: var(--clr-text-muted);
+}
+
+.period-skeleton {
+  inline-size: 16ch;
+}
+
+.bar-skeleton {
+  block-size: var(--meter-height);
+}

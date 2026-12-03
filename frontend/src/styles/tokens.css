@@ -131,6 +131,12 @@
   --search-max-width: 28rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
+  --chart-bar-max-width: 1.5rem;
+  --chart-line-width: 2px;
+  --chart-gap: 2px;
+  --gauge-max-width: 16rem;
+  --hairline: 1px;
+  --opacity-dimmed: 0.4;
 
   --duration-fast: 120ms;
   --duration-normal: 200ms;

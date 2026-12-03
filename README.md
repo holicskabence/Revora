@@ -7,6 +7,7 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 The screens are being rebuilt in Angular; this list grows with them.
 
 - **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components (button, icon button, badge, avatar, panel, field, input, select, segmented control, progress bar, skeleton, empty state). In development, `/dev/ui` shows every component in all its variants and states, with a theme switch.
+- **Dashboard:** current MRR with a new, expansion and churned MRR chart (hover or focus a bar for its values), the movement totals against the previous period, upcoming renewals, the quarterly new MRR target, outstanding invoices, revenue by plan, the collection rate, revenue goals and recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
 - **App shell:** a sidebar with a collapsible billing group that folds down to icons on desktop and opens as a drawer on phones, a top bar with search, notifications and the signed-in user, translated page titles and a not-found page.
 
 ## Tech stack
@@ -28,8 +29,8 @@ frontend/
   public/                  static files, i18n/ translations, Azure Static Web Apps config
   src/app/
     components/            pages by feature, shared/ UI kit, dev/ component showcase
-    services/              xxx-store services holding the state
-    models/  mocks/  utils/
+    services/              xxx-api services (serve the sample data until the backend exists), xxx-store services holding the state
+    models/  mocks/  pipes/  utils/
     dev.routes.ts          development-only routes, replaced by an empty list in production
   src/styles/              tokens.css and base.css
 ```

@@ -1,0 +1,71 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: dashboard / inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@container dashboard (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'mrr mrr'
+      'totals totals'
+      'renewals payments'
+      'target outstanding'
+      'plans collection'
+      'goals goals';
+  }
+
+  .area-mrr {
+    grid-area: mrr;
+  }
+
+  .area-totals {
+    grid-area: totals;
+  }
+
+  .area-renewals {
+    grid-area: renewals;
+  }
+
+  .area-target {
+    grid-area: target;
+  }
+
+  .area-outstanding {
+    grid-area: outstanding;
+  }
+
+  .area-plans {
+    grid-area: plans;
+  }
+
+  .area-collection {
+    grid-area: collection;
+  }
+
+  .area-goals {
+    grid-area: goals;
+  }
+
+  .area-payments {
+    grid-area: payments;
+  }
+}
+
+@container dashboard (min-width: 72rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'mrr mrr totals renewals'
+      'target target outstanding payments'
+      'plans collection goals payments';
+  }
+}

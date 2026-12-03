@@ -1,0 +1,23 @@
+@if (plans() !== null) {
+  <p class="total">{{ total() | currency: undefined : 'symbol' : '1.0-0' }}</p>
+  <div class="bar" role="img" [attr.aria-label]="'dashboard.plans.barLabel' | translate">
+    @for (part of parts(); track part.plan) {
+      @if (part.share > 0) {
+        <span class="part" [style.flex-grow]="part.share" [style.background]="part.color"></span>
+      }
+    }
+  </div>
+  <ul class="legend">
+    @for (part of parts(); track part.plan) {
+      <li class="legend-row">
+        <span class="swatch" [style.background]="part.color"></span>
+        <span class="name">{{ 'plans.' + part.plan | translate }}</span>
+        <span class="amount">{{ part.mrr | currency: undefined : 'symbol' : '1.0-0' }}</span>
+        <span class="share">{{ part.share | percent }}</span>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-skeleton class="total-skeleton" />
+  <app-skeleton class="bar-skeleton" />
+}
