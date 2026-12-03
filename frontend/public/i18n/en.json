@@ -82,6 +82,100 @@
       "message": "Customers appear here when they start their first subscription."
     }
   },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "description": "Every subscription with its plan, billing interval, recurring revenue and renewal.",
+    "pastDueNotice": "{{count}} subscriptions are past due, with {{amount}} MRR waiting on a failed payment.",
+    "showPastDue": "Show past due",
+    "compactMeta": "{{plan}} · {{interval}}",
+    "noRenewal": "Ended",
+    "state": {
+      "active": "Active",
+      "trialing": "Trialing",
+      "pastDue": "Past due",
+      "canceled": "Canceled"
+    },
+    "interval": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "filters": {
+      "search": "Search subscriptions",
+      "searchExample": "Customer name or email",
+      "state": "State",
+      "option": {
+        "all": "All subscriptions ({{count}})",
+        "active": "Active ({{count}})",
+        "trialing": "Trialing ({{count}})",
+        "pastDue": "Past due ({{count}})",
+        "canceled": "Canceled ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Subscriptions with plan, MRR, start, renewal and state",
+      "customer": "Customer",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "started": "Started",
+      "renews": "Renews",
+      "state": "State"
+    },
+    "error": {
+      "heading": "Subscriptions did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No subscriptions match these filters",
+      "message": "Check the spelling or choose another state.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No subscriptions yet",
+      "message": "Subscriptions appear here as soon as a customer starts a plan."
+    }
+  },
+  "pricing": {
+    "title": "Pricing and plans",
+    "description": "The plans customers can choose, what each includes, and how many customers are on it.",
+    "perMonth": "/mo",
+    "subscribers": "Subscribers",
+    "mrr": "MRR",
+    "interval": {
+      "label": "Billing interval",
+      "monthly": "Monthly",
+      "yearly": "Yearly, 2 months free"
+    },
+    "billed": {
+      "monthly": "Billed {{amount}} every month",
+      "yearly": "Billed {{amount}} once a year"
+    },
+    "tagline": {
+      "starter": "For small teams sending their first invoices",
+      "growth": "For growing teams that chase payments automatically",
+      "scale": "For companies that plan with revenue forecasts",
+      "enterprise": "For large organisations with security reviews"
+    },
+    "features": {
+      "seats3": "3 team seats",
+      "seats10": "10 team seats",
+      "seats25": "25 team seats",
+      "unlimitedSeats": "Unlimited team seats",
+      "invoicing": "Invoices and subscriptions",
+      "emailSupport": "Email support",
+      "dunning": "Automatic payment reminders",
+      "revenueReports": "MRR and churn reports",
+      "everythingGrowth": "Everything in Growth",
+      "everythingScale": "Everything in Scale",
+      "forecasting": "Revenue forecasting",
+      "prioritySupport": "Priority support",
+      "sso": "Single sign-on",
+      "accountManager": "Dedicated account manager"
+    },
+    "error": {
+      "heading": "Plans did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    }
+  },
   "invoices": {
     "title": "Invoices",
     "description": "Billing history for every customer, with what is still open.",

@@ -1,0 +1,132 @@
+<app-page-header [heading]="'subscriptions.title' | translate" [description]="'subscriptions.description' | translate" />
+
+@if (subscriptionStore.stateCounts().pastDue > 0) {
+  <app-notice tone="warning">
+    <svg noticeIcon lucideCircleAlert [size]="20" aria-hidden="true"></svg>
+    {{
+      'subscriptions.pastDueNotice'
+        | translate
+          : {
+              count: subscriptionStore.stateCounts().pastDue,
+              amount: (subscriptionStore.pastDueMrr() | currency: undefined : 'symbol' : '1.0-0'),
+            }
+    }}
+    @if (subscriptionStore.stateFilter() !== 'pastDue') {
+      <button noticeAction appButton type="button" size="sm" (click)="subscriptionStore.setStateFilter('pastDue')">
+        {{ 'subscriptions.showPastDue' | translate }}
+      </button>
+    }
+  </app-notice>
+}
+
+<app-panel>
+  <app-list-filters
+    idPrefix="subscription"
+    [searchLabel]="'subscriptions.filters.search' | translate"
+    [searchExample]="'subscriptions.filters.searchExample' | translate"
+    [filterLabel]="'subscriptions.filters.state' | translate"
+    [options]="stateOptions()"
+    [query]="subscriptionStore.query()"
+    (queryChange)="subscriptionStore.setQuery($event)"
+    [filter]="subscriptionStore.stateFilter()"
+    (filterChange)="subscriptionStore.setStateFilter($event)"
+  />
+
+  @switch (subscriptionStore.status()) {
+    @case ('failed') {
+      <app-empty-state [heading]="'subscriptions.error.heading' | translate" [message]="'subscriptions.error.message' | translate">
+        <button appButton type="button" variant="primary" (click)="subscriptionStore.load()">{{ 'common.retry' | translate }}</button>
+      </app-empty-state>
+    }
+    @case ('loaded') {
+      @let window = subscriptionStore.pageWindow();
+      @if (window.total === 0) {
+        @if (subscriptionStore.hasFilters()) {
+          <app-empty-state [heading]="'subscriptions.noMatch.heading' | translate" [message]="'subscriptions.noMatch.message' | translate">
+            <button appButton type="button" (click)="subscriptionStore.clearFilters()">
+              {{ 'subscriptions.noMatch.action' | translate }}
+            </button>
+          </app-empty-state>
+        } @else {
+          <app-empty-state [heading]="'subscriptions.empty.heading' | translate" [message]="'subscriptions.empty.message' | translate" />
+        }
+      } @else {
+        <ul class="compact-list">
+          @for (subscription of window.items; track subscription.id) {
+            <li>
+              <app-list-row
+                [name]="subscription.customerName"
+                [meta]="
+                  'subscriptions.compactMeta'
+                    | translate
+                      : {
+                          plan: ('plans.' + subscription.plan | translate),
+                          interval: ('subscriptions.interval.' + subscription.interval | translate),
+                        }
+                "
+              >
+                <span class="amount">{{ subscription.mrr | currency: undefined : 'symbol' : '1.0-0' }}</span>
+                <app-subscription-state-badge [state]="subscription.state" />
+              </app-list-row>
+            </li>
+          }
+        </ul>
+        <div class="table-scroll">
+          <table appTable>
+            <caption class="visually-hidden">
+              {{
+                'subscriptions.table.caption' | translate
+              }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'subscriptions.table.customer' | translate }}</th>
+                <th scope="col">{{ 'subscriptions.table.plan' | translate }}</th>
+                <th scope="col" class="numeric">{{ 'subscriptions.table.mrr' | translate }}</th>
+                <th scope="col" class="col-started">{{ 'subscriptions.table.started' | translate }}</th>
+                <th scope="col" class="col-renews">{{ 'subscriptions.table.renews' | translate }}</th>
+                <th scope="col">{{ 'subscriptions.table.state' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (subscription of window.items; track subscription.id) {
+                <tr>
+                  <td><app-list-row [name]="subscription.customerName" [meta]="subscription.customerEmail" /></td>
+                  <td class="nowrap">
+                    {{ 'plans.' + subscription.plan | translate }}
+                    <span class="interval">{{ 'subscriptions.interval.' + subscription.interval | translate }}</span>
+                  </td>
+                  <td class="numeric amount">{{ subscription.mrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                  <td class="nowrap col-started">{{ subscription.startedOn | date: 'mediumDate' }}</td>
+                  <td class="nowrap col-renews">
+                    @if (subscription.renewsOn; as renewsOn) {
+                      {{ renewsOn | date: 'mediumDate' }}
+                    } @else {
+                      <span class="muted">{{ 'subscriptions.noRenewal' | translate }}</span>
+                    }
+                  </td>
+                  <td><app-subscription-state-badge [state]="subscription.state" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [page]="window.page"
+          [pageCount]="window.pageCount"
+          [firstIndex]="window.firstIndex"
+          [lastIndex]="window.lastIndex"
+          [total]="window.total"
+          (pageChange)="subscriptionStore.setPage($event)"
+        />
+      }
+    }
+    @default {
+      <div class="skeleton-rows" aria-hidden="true">
+        @for (row of skeletonRows; track row) {
+          <app-skeleton class="row-skeleton" />
+        }
+      </div>
+    }
+  }
+</app-panel>

@@ -31,6 +31,17 @@ export const routes: Routes = [
           import('./components/invoices/invoice-form-page/invoice-form-page.component').then(m => m.InvoiceFormPageComponent),
       },
       {
+        path: 'subscriptions',
+        title: 'subscriptions.title',
+        loadComponent: () =>
+          import('./components/subscriptions/subscriptions-page/subscriptions-page.component').then(m => m.SubscriptionsPageComponent),
+      },
+      {
+        path: 'pricing',
+        title: 'pricing.title',
+        loadComponent: () => import('./components/pricing/pricing-page/pricing-page.component').then(m => m.PricingPageComponent),
+      },
+      {
         path: '**',
         title: 'notFound.title',
         loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent),

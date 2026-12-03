@@ -1,0 +1,63 @@
+<app-page-header [heading]="'pricing.title' | translate" [description]="'pricing.description' | translate">
+  <app-segmented-control
+    [label]="'pricing.interval.label' | translate"
+    [options]="intervalOptions"
+    [value]="pricingStore.interval()"
+    (valueChange)="pricingStore.setInterval($event)"
+  />
+</app-page-header>
+
+@switch (pricingStore.status()) {
+  @case ('failed') {
+    <app-panel>
+      <app-empty-state [heading]="'pricing.error.heading' | translate" [message]="'pricing.error.message' | translate">
+        <button appButton type="button" variant="primary" (click)="pricingStore.load()">{{ 'common.retry' | translate }}</button>
+      </app-empty-state>
+    </app-panel>
+  }
+  @case ('loaded') {
+    <ul class="plans">
+      @for (plan of pricingStore.planCards(); track plan.id) {
+        <li>
+          <app-panel class="plan" [heading]="'plans.' + plan.id | translate" [subheading]="'pricing.tagline.' + plan.id | translate">
+            <div class="price">
+              <span class="amount">{{ plan.price.perMonth | currency: undefined : 'symbol' : '1.0-0' }}</span>
+              <span class="per">{{ 'pricing.perMonth' | translate }}</span>
+            </div>
+            <p class="billing">
+              {{
+                'pricing.billed.' + pricingStore.interval()
+                  | translate: { amount: (plan.price.billedAmount | currency: undefined : 'symbol' : '1.0-0') }
+              }}
+            </p>
+            <ul class="features">
+              @for (featureKey of plan.featureKeys; track featureKey) {
+                <li class="feature">
+                  <svg class="check" lucideCheck aria-hidden="true"></svg>
+                  {{ featureKey | translate }}
+                </li>
+              }
+            </ul>
+            <dl class="usage">
+              <div>
+                <dt>{{ 'pricing.subscribers' | translate }}</dt>
+                <dd>{{ plan.subscriberCount | number }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'pricing.mrr' | translate }}</dt>
+                <dd>{{ plan.mrr | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+              </div>
+            </dl>
+          </app-panel>
+        </li>
+      }
+    </ul>
+  }
+  @default {
+    <div class="plans" aria-hidden="true">
+      @for (card of skeletonCards; track card) {
+        <app-skeleton class="card-skeleton" />
+      }
+    </div>
+  }
+}

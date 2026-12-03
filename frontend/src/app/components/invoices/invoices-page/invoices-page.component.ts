@@ -11,6 +11,7 @@ import { EmptyStateComponent } from '../../shared/empty-state/empty-state.compon
 import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
 import { ListFiltersComponent } from '../../shared/list-filters/list-filters.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { NoticeComponent } from '../../shared/notice/notice.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { PanelComponent } from '../../shared/panel/panel.component';
@@ -35,6 +36,7 @@ const SKELETON_ROWS = [1, 2, 3, 4, 5];
     InvoiceStatusBadgeComponent,
     ListFiltersComponent,
     ListRowComponent,
+    NoticeComponent,
     PageHeaderComponent,
     PaginationComponent,
     PanelComponent,

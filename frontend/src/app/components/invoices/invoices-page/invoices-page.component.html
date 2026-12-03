@@ -6,9 +6,10 @@
 </app-page-header>
 
 @if (invoiceStore.lastCreated(); as created) {
-  <div class="notice" role="status">
-    <p>{{ 'invoices.createdNotice.' + created.status | translate: { number: created.number, customer: created.customerName } }}</p>
+  <app-notice>
+    {{ 'invoices.createdNotice.' + created.status | translate: { number: created.number, customer: created.customerName } }}
     <button
+      noticeAction
       appIconButton
       type="button"
       variant="ghost"
@@ -17,7 +18,7 @@
     >
       <svg lucideX aria-hidden="true"></svg>
     </button>
-  </div>
+  </app-notice>
 }
 
 <app-panel>
