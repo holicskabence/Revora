@@ -138,6 +138,8 @@
   --gauge-max-width: 16rem;
   --hairline: 1px;
   --opacity-dimmed: 0.4;
+  --opacity-area: 0.1;
+  --chart-dot-size: 0.5rem;
 
   --duration-fast: 120ms;
   --duration-normal: 200ms;

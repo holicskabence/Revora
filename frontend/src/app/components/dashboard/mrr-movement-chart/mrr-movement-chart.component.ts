@@ -1,9 +1,11 @@
-import { formatCurrency, formatDate, getCurrencySymbol } from '@angular/common';
+import { formatDate } from '@angular/common';
 import { Component, DEFAULT_CURRENCY_CODE, LOCALE_ID, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DashboardRange, MrrMovement, MrrMovementPoint } from '../../../models/dashboard';
-import { CompactCurrencyPipe } from '../../../pipes/compact-currency.pipe';
 import { LinearScale, buildLinearScale, positionPercent } from '../../../utils/chart-scale';
+import { formatWholeCurrency } from '../../../utils/currency-format';
+import { ChartFrameComponent } from '../../shared/chart-frame/chart-frame.component';
+import { ChartTooltipComponent, ChartTooltipRow } from '../../shared/chart-tooltip/chart-tooltip.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { MRR_SERIES, MrrSeries } from '../mrr-series';
 
@@ -23,16 +25,16 @@ interface ChartSegment {
 
 interface ChartColumn {
   readonly key: string;
-  readonly axisLabel: string;
   readonly periodLabel: string;
   readonly topPercent: number;
   readonly segments: readonly ChartSegment[];
   readonly values: Readonly<Record<string, string>>;
+  readonly tooltipRows: readonly ChartTooltipRow[];
 }
 
 @Component({
   selector: 'app-mrr-movement-chart',
-  imports: [TranslatePipe, CompactCurrencyPipe, SkeletonComponent],
+  imports: [TranslatePipe, ChartFrameComponent, ChartTooltipComponent, SkeletonComponent],
   templateUrl: './mrr-movement-chart.component.html',
   styleUrl: './mrr-movement-chart.component.css',
 })
@@ -49,7 +51,10 @@ export class MrrMovementChartComponent {
     const lowest = Math.min(0, ...points.map(point => -point.churnedMrr));
     return buildLinearScale(lowest, highest);
   });
-  protected readonly ticks = computed(() => this.scale().ticks.map(value => ({ value, topPercent: positionPercent(value, this.scale()) })));
+  protected readonly axisLabels = computed(() => {
+    const movement = this.movement();
+    return movement ? movement.points.map(point => formatDate(point.periodStart, AXIS_DATE_FORMATS[movement.range], this.locale)) : [];
+  });
   protected readonly columns = computed(() => {
     const movement = this.movement();
     return movement ? movement.points.map(point => this.toColumn(point, movement.range, this.scale())) : [];
@@ -63,22 +68,25 @@ export class MrrMovementChartComponent {
       this.segment(CHURNED_SERIES, 0, -point.churnedMrr, scale, 'bottom'),
     ].filter(segment => segment.heightPercent > 0);
 
+    const tooltipRows = MRR_SERIES.map(series => ({
+      key: series.key,
+      color: series.color,
+      value: formatWholeCurrency(point[series.key], this.locale, this.currencyCode),
+      labelKey: series.labelKey,
+    }));
+
     return {
       key: point.periodStart,
-      axisLabel: formatDate(point.periodStart, AXIS_DATE_FORMATS[range], this.locale),
       periodLabel: formatDate(point.periodStart, PERIOD_DATE_FORMATS[range], this.locale),
       topPercent: positionPercent(positiveTop, scale),
       segments,
-      values: Object.fromEntries(MRR_SERIES.map(series => [series.key, this.formatAmount(point[series.key])])),
+      values: Object.fromEntries(tooltipRows.map(row => [row.key, row.value])),
+      tooltipRows,
     };
   }
 
   private segment(series: MrrSeries, upper: number, lower: number, scale: LinearScale, cap: SegmentCap): ChartSegment {
     const topPercent = positionPercent(upper, scale);
     return { key: series.key, color: series.color, topPercent, heightPercent: positionPercent(lower, scale) - topPercent, cap };
-  }
-
-  private formatAmount(value: number): string {
-    return formatCurrency(value, this.locale, getCurrencySymbol(this.currencyCode, 'narrow', this.locale), this.currencyCode, '1.0-0');
   }
 }

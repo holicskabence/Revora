@@ -82,6 +82,38 @@
       "message": "Customers appear here when they start their first subscription."
     }
   },
+  "revenue": {
+    "title": "Revenue",
+    "description": "How monthly recurring revenue grew this year and what moved it each month.",
+    "chart": {
+      "heading": "Monthly recurring revenue",
+      "label": "MRR at the end of each month",
+      "mrr": "MRR",
+      "netChange": "Net change",
+      "pointLabel": "{{month}}: MRR {{mrr}}, net change {{change}}"
+    },
+    "summary": {
+      "heading": "Key figures",
+      "arr": "Annual recurring revenue",
+      "netNewMrr": "Net new MRR this year",
+      "netRevenueRetention": "Net revenue retention",
+      "grossChurnRate": "Gross MRR churn, last full month",
+      "arpa": "Average revenue per account"
+    },
+    "bridge": {
+      "heading": "MRR bridge",
+      "subheading": "What each month started with, gained, lost and ended with",
+      "caption": "MRR bridge by month",
+      "month": "Month",
+      "starting": "Starting MRR",
+      "netChange": "Net change",
+      "ending": "Ending MRR"
+    },
+    "error": {
+      "heading": "Revenue history did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    }
+  },
   "subscriptions": {
     "title": "Subscriptions",
     "description": "Every subscription with its plan, billing interval, recurring revenue and renewal.",

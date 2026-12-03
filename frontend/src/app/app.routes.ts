@@ -42,6 +42,11 @@ export const routes: Routes = [
         loadComponent: () => import('./components/pricing/pricing-page/pricing-page.component').then(m => m.PricingPageComponent),
       },
       {
+        path: 'revenue',
+        title: 'revenue.title',
+        loadComponent: () => import('./components/revenue/revenue-page/revenue-page.component').then(m => m.RevenuePageComponent),
+      },
+      {
         path: '**',
         title: 'notFound.title',
         loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent),

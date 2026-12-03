@@ -8,6 +8,7 @@ The screens are being rebuilt in Angular; this list grows with them.
 
 - **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components (button, icon button, badge, avatar, panel, field, input, select, segmented control, progress bar, skeleton, empty state). In development, `/dev/ui` shows every component in all its variants and states, with a theme switch.
 - **Dashboard:** current MRR with a new, expansion and churned MRR chart (hover or focus a bar for its values), the movement totals against the previous period, upcoming renewals, the quarterly new MRR target, outstanding invoices, revenue by plan, the collection rate, revenue goals and recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
+- **Revenue:** month-end MRR over the year as a line chart, the key figures (ARR, net new MRR, net revenue retention, gross churn, revenue per account) and the MRR bridge: what each month started with, gained, lost and ended with. The dashboard's 12-month chart uses the same history.
 - **Customers:** every account with plan, MRR, lifetime value, start date and health, searchable by name or email and filterable by health.
 - **Subscriptions:** plan, billing interval, MRR, start and renewal date and state (active, trialing, past due, canceled), with a notice and a one-click filter when payments are past due.
 - **Pricing and plans:** the four plans with their features, subscribers and MRR, priced monthly or yearly (two months free).

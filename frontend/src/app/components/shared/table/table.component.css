@@ -3,7 +3,7 @@
   font-size: var(--font-size-sm);
 }
 
-.app-table th {
+.app-table thead th {
   padding: var(--space-3) var(--space-4);
   background: var(--clr-surface-muted);
   color: var(--clr-text-muted);
@@ -13,23 +13,30 @@
   white-space: nowrap;
 }
 
-.app-table th:first-child {
+.app-table thead th:first-child {
   border-start-start-radius: var(--radius-md);
   border-end-start-radius: var(--radius-md);
 }
 
-.app-table th:last-child {
+.app-table thead th:last-child {
   border-start-end-radius: var(--radius-md);
   border-end-end-radius: var(--radius-md);
 }
 
-.app-table td {
+.app-table tbody td,
+.app-table tbody th {
   padding: var(--space-3) var(--space-4);
   border-block-end: var(--hairline) solid var(--clr-border);
   vertical-align: middle;
 }
 
-.app-table tbody tr:last-child td {
+.app-table tbody th {
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+.app-table tbody tr:last-child td,
+.app-table tbody tr:last-child th {
   border-block-end: 0;
 }
 
@@ -39,7 +46,8 @@
 }
 
 @media (hover: hover) {
-  .app-table tbody tr:hover td {
+  .app-table tbody tr:hover td,
+  .app-table tbody tr:hover th {
     background: var(--clr-surface-muted);
   }
 }

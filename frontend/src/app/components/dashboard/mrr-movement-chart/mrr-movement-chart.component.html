@@ -1,70 +1,43 @@
 @if (movement(); as movement) {
-  <div class="chart" [class.dense]="columns().length > 7">
-    <div class="y-axis" aria-hidden="true">
-      @for (tick of ticks(); track tick.value) {
-        <span class="tick-label" [style.top.%]="tick.topPercent">{{ tick.value | compactCurrency }}</span>
-      }
-    </div>
-
-    <div class="plot">
-      @for (tick of ticks(); track tick.value) {
-        <span class="gridline" [class.baseline]="tick.value === 0" [style.top.%]="tick.topPercent"></span>
-      }
-      <ol class="columns" [attr.aria-label]="'dashboard.chart.label' | translate">
-        @for (column of columns(); track column.key; let first = $first, last = $last) {
-          @let period = 'dashboard.chart.period.' + movement.range | translate: { date: column.periodLabel };
-          <li class="column">
-            <button
-              class="hit"
-              type="button"
-              [attr.aria-label]="
-                'dashboard.chart.columnLabel'
-                  | translate
-                    : {
-                        period: period,
-                        newMrr: column.values['newMrr'],
-                        expansionMrr: column.values['expansionMrr'],
-                        churnedMrr: column.values['churnedMrr'],
-                      }
-              "
-            >
-              @for (segment of column.segments; track segment.key) {
-                <span
-                  class="segment"
-                  [class]="'cap-' + segment.cap"
-                  [style.background]="segment.color"
-                  [style.top.%]="segment.topPercent"
-                  [style.height.%]="segment.heightPercent"
-                ></span>
-              }
+  <app-chart-frame [scale]="scale()" [xLabels]="axisLabels()">
+    <ol class="columns" [attr.aria-label]="'dashboard.chart.label' | translate">
+      @for (column of columns(); track column.key; let first = $first, last = $last) {
+        @let period = 'dashboard.chart.period.' + movement.range | translate: { date: column.periodLabel };
+        <li class="column">
+          <button
+            class="hit"
+            type="button"
+            [attr.aria-label]="
+              'dashboard.chart.columnLabel'
+                | translate
+                  : {
+                      period: period,
+                      newMrr: column.values['newMrr'],
+                      expansionMrr: column.values['expansionMrr'],
+                      churnedMrr: column.values['churnedMrr'],
+                    }
+            "
+          >
+            @for (segment of column.segments; track segment.key) {
               <span
-                class="tooltip"
-                aria-hidden="true"
-                [class.align-start]="first"
-                [class.align-end]="last"
-                [style.top.%]="column.topPercent"
-              >
-                <span class="tooltip-title">{{ period }}</span>
-                @for (item of series; track item.key) {
-                  <span class="tooltip-row">
-                    <span class="tooltip-key" [style.background]="item.color"></span>
-                    <span class="tooltip-value">{{ column.values[item.key] }}</span>
-                    <span class="tooltip-label">{{ item.labelKey | translate }}</span>
-                  </span>
-                }
-              </span>
-            </button>
-          </li>
-        }
-      </ol>
-    </div>
-
-    <ol class="x-axis" aria-hidden="true">
-      @for (column of columns(); track column.key) {
-        <li>{{ column.axisLabel }}</li>
+                class="segment"
+                [class]="'cap-' + segment.cap"
+                [style.background]="segment.color"
+                [style.top.%]="segment.topPercent"
+                [style.height.%]="segment.heightPercent"
+              ></span>
+            }
+            <app-chart-tooltip
+              [title]="period"
+              [topPercent]="column.topPercent"
+              [alignment]="first ? 'start' : last ? 'end' : 'center'"
+              [rows]="column.tooltipRows"
+            />
+          </button>
+        </li>
       }
     </ol>
-  </div>
+  </app-chart-frame>
 } @else {
   <app-skeleton class="chart-skeleton" />
 }
