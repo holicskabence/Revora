@@ -10,6 +10,7 @@ import { EmptyStateComponent } from '../../shared/empty-state/empty-state.compon
 import { FieldComponent } from '../../shared/field/field.component';
 import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
 import { InputComponent } from '../../shared/input/input.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PanelComponent } from '../../shared/panel/panel.component';
 import { PROGRESS_TONES, ProgressBarComponent } from '../../shared/progress-bar/progress-bar.component';
 import { SegmentOption, SegmentedControlComponent } from '../../shared/segmented-control/segmented-control.component';
@@ -33,6 +34,7 @@ type Range = (typeof RANGES)[number];
     FieldComponent,
     IconButtonComponent,
     InputComponent,
+    PageHeaderComponent,
     PanelComponent,
     ProgressBarComponent,
     SegmentedControlComponent,

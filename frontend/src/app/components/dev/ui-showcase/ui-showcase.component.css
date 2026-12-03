@@ -7,18 +7,6 @@
   padding: var(--space-5) var(--space-4);
 }
 
-.page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.page-header h1 {
-  font-size: var(--font-size-2xl);
-}
-
 .section {
   display: flex;
   flex-direction: column;

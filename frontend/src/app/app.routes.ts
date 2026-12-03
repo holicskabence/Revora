@@ -1,4 +1,19 @@
 import { Routes } from '@angular/router';
+import { ShellComponent } from './components/layout/shell/shell.component';
 import { devRoutes } from './dev.routes';
 
-export const routes: Routes = [...devRoutes];
+export const routes: Routes = [
+  ...devRoutes,
+  {
+    path: '',
+    component: ShellComponent,
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      {
+        path: '**',
+        title: 'notFound.title',
+        loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent),
+      },
+    ],
+  },
+];

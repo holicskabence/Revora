@@ -1,13 +1,12 @@
 <main class="page">
-  <header class="page-header">
-    <h1>{{ 'devUi.title' | translate }}</h1>
+  <app-page-header [heading]="'devUi.title' | translate" [description]="'devUi.description' | translate">
     <app-segmented-control
       [label]="'theme.label' | translate"
       [options]="themeOptions"
       [value]="themeStore.preference()"
       (valueChange)="themeStore.setPreference($event)"
     />
-  </header>
+  </app-page-header>
 
   <section class="section">
     <h2>{{ 'devUi.buttons' | translate }}</h2>

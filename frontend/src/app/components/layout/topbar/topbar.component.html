@@ -1,0 +1,32 @@
+<button
+  appIconButton
+  class="menu-button"
+  type="button"
+  variant="ghost"
+  aria-controls="app-sidebar"
+  [attr.aria-expanded]="layoutStore.mobileNavOpen()"
+  [label]="'nav.open' | translate"
+  (click)="layoutStore.openMobileNav()"
+>
+  <svg lucideMenu [size]="20" aria-hidden="true"></svg>
+</button>
+
+<search class="search">
+  <label class="visually-hidden" for="global-search">{{ 'topbar.searchLabel' | translate }}</label>
+  <svg class="search-icon" lucideSearch aria-hidden="true"></svg>
+  <input appInput id="global-search" class="search-input" type="search" [placeholder]="'topbar.searchPlaceholder' | translate" />
+</search>
+
+<div class="actions">
+  <button appIconButton type="button" [label]="'topbar.notifications' | translate">
+    <svg lucideBell [size]="20" aria-hidden="true"></svg>
+  </button>
+  @let user = sessionStore.currentUser();
+  <a class="user" routerLink="/settings" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
+    <app-avatar size="sm" [name]="user.fullName" />
+    <span class="user-text">
+      <span class="user-name">{{ user.fullName }}</span>
+      <span class="user-email">{{ user.email }}</span>
+    </span>
+  </a>
+</div>

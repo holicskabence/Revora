@@ -71,6 +71,7 @@
   --clr-success-subtle: light-dark(var(--green-50), var(--green-950));
   --clr-focus: var(--clr-accent);
   --clr-skeleton: light-dark(var(--gray-200), var(--gray-800));
+  --clr-backdrop: light-dark(oklch(20% 0.01 var(--neutral-hue) / 40%), oklch(0% 0 0 / 60%));
 
   --clr-chart-1: light-dark(var(--accent-600), var(--chart-purple-dark));
   --clr-chart-2: light-dark(var(--chart-orange-light), var(--chart-orange-dark));
@@ -127,6 +128,7 @@
   --sidebar-width-collapsed: 4.5rem;
   --content-max-width: 100rem;
   --panel-min-width: 18rem;
+  --search-max-width: 28rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
 

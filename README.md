@@ -7,6 +7,7 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 The screens are being rebuilt in Angular; this list grows with them.
 
 - **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components (button, icon button, badge, avatar, panel, field, input, select, segmented control, progress bar, skeleton, empty state). In development, `/dev/ui` shows every component in all its variants and states, with a theme switch.
+- **App shell:** a sidebar with a collapsible billing group that folds down to icons on desktop and opens as a drawer on phones, a top bar with search, notifications and the signed-in user, translated page titles and a not-found page.
 
 ## Tech stack
 

@@ -1,0 +1,102 @@
+<div class="brand">
+  <a class="brand-link" routerLink="/dashboard" (click)="layoutStore.closeMobileNav()">
+    <span class="brand-mark" aria-hidden="true"><svg lucideTrendingUp [size]="20"></svg></span>
+    <span class="brand-name">Revora</span>
+  </a>
+  <button
+    #closeButton
+    appIconButton
+    class="close-button"
+    type="button"
+    variant="ghost"
+    [label]="'nav.close' | translate"
+    (click)="layoutStore.closeMobileNav()"
+  >
+    <svg lucideX [size]="20" aria-hidden="true"></svg>
+  </button>
+</div>
+
+<nav class="nav" [attr.aria-label]="'nav.label' | translate">
+  <ul class="nav-list">
+    @for (item of mainItems; track item.labelKey) {
+      <li>
+        @if (isNavGroup(item)) {
+          <button
+            class="nav-item group-toggle"
+            type="button"
+            [attr.aria-expanded]="isGroupOpen(item)"
+            [attr.aria-controls]="item.labelKey + '-children'"
+            (click)="toggleGroup(item)"
+          >
+            <svg class="nav-icon" [lucideIcon]="item.icon" [size]="20" aria-hidden="true"></svg>
+            <span class="nav-label">{{ item.labelKey | translate }}</span>
+            <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
+          </button>
+          @if (isGroupOpen(item)) {
+            <ul class="sub-list" [id]="item.labelKey + '-children'">
+              @for (child of item.children; track child.route) {
+                <li>
+                  <a
+                    class="nav-item sub-item"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page"
+                    [routerLink]="child.route"
+                    [title]="child.labelKey | translate"
+                    (click)="layoutStore.closeMobileNav()"
+                  >
+                    <svg class="nav-icon sub-icon" [lucideIcon]="child.icon" [size]="20" aria-hidden="true"></svg>
+                    <span class="nav-label">{{ child.labelKey | translate }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        } @else {
+          <a
+            class="nav-item"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLink]="item.route"
+            [title]="item.labelKey | translate"
+            (click)="layoutStore.closeMobileNav()"
+          >
+            <svg class="nav-icon" [lucideIcon]="item.icon" [size]="20" aria-hidden="true"></svg>
+            <span class="nav-label">{{ item.labelKey | translate }}</span>
+          </a>
+        }
+      </li>
+    }
+  </ul>
+
+  <ul class="nav-list secondary">
+    @for (item of secondaryItems; track item.route) {
+      <li>
+        <a
+          class="nav-item"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLink]="item.route"
+          [title]="item.labelKey | translate"
+          (click)="layoutStore.closeMobileNav()"
+        >
+          <svg class="nav-icon" [lucideIcon]="item.icon" [size]="20" aria-hidden="true"></svg>
+          <span class="nav-label">{{ item.labelKey | translate }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<button
+  class="nav-item collapse-toggle"
+  type="button"
+  [attr.aria-pressed]="layoutStore.sidebarCollapsed()"
+  (click)="layoutStore.toggleSidebar()"
+>
+  @if (layoutStore.sidebarCollapsed()) {
+    <svg class="nav-icon" lucideChevronsRight [size]="20" aria-hidden="true"></svg>
+  } @else {
+    <svg class="nav-icon" lucideChevronsLeft [size]="20" aria-hidden="true"></svg>
+  }
+  <span class="nav-label">{{ 'nav.collapse' | translate }}</span>
+</button>
