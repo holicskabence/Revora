@@ -52,6 +52,16 @@ export const routes: Routes = [
         loadComponent: () => import('./components/reports/reports-page/reports-page.component').then(m => m.ReportsPageComponent),
       },
       {
+        path: 'settings',
+        title: 'settings.title',
+        loadComponent: () => import('./components/settings/settings-page/settings-page.component').then(m => m.SettingsPageComponent),
+      },
+      {
+        path: 'support',
+        title: 'support.title',
+        loadComponent: () => import('./components/support/support-page/support-page.component').then(m => m.SupportPageComponent),
+      },
+      {
         path: '**',
         title: 'notFound.title',
         loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent),

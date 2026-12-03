@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { NewInvoiceStatus } from '../../../models/invoice';
 import { InvoiceStoreService } from '../../../services/invoice-store.service';
 import { dateNotBeforeValidator } from '../../../utils/date-validators';
+import { firstErrorKey } from '../../../utils/form-errors';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { FieldComponent } from '../../shared/field/field.component';
 import { InputComponent } from '../../shared/input/input.component';
@@ -57,9 +58,9 @@ export class InvoiceFormPageComponent {
     if (!control.touched && !this.submitted()) {
       return null;
     }
-    const errorCode = Object.keys(control.errors ?? {})[0];
-    if (errorCode) {
-      return `invoices.form.errors.${field}.${errorCode}`;
+    const controlError = firstErrorKey(control, `invoices.form.errors.${field}`);
+    if (controlError) {
+      return controlError;
     }
     return field === 'dueOn' && this.form.hasError('dateBefore') ? 'invoices.form.errors.dueOn.dateBefore' : null;
   }

@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { LucideBell, LucidePlus, LucideSettings } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { THEME_PREFERENCES, ThemePreference } from '../../../models/theme';
+import { THEME_OPTIONS } from '../../../models/theme';
 import { ThemeStoreService } from '../../../services/theme-store.service';
 import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { BADGE_TONES, BadgeComponent } from '../../shared/badge/badge.component';
@@ -60,10 +60,7 @@ export class UiShowcaseComponent {
   protected readonly progressTones = PROGRESS_TONES;
   protected readonly avatarNames = ['Notion Labs', 'Maximiliana Oyelaran-Whitfield', 'Q'];
 
-  protected readonly themeOptions: readonly SegmentOption<ThemePreference>[] = THEME_PREFERENCES.map(preference => ({
-    value: preference,
-    labelKey: `theme.${preference}`,
-  }));
+  protected readonly themeOptions = THEME_OPTIONS;
 
   protected readonly rangeOptions: readonly SegmentOption<Range>[] = RANGES.map(range => ({
     value: range,

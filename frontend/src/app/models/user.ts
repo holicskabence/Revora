@@ -4,3 +4,9 @@ export interface UserProfile {
   readonly role: string;
   readonly location: string;
 }
+
+export interface UpdateProfileRequest {
+  readonly fullName: string;
+  readonly email: string;
+  readonly location: string;
+}

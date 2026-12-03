@@ -1,0 +1,29 @@
+<app-page-header [heading]="'support.title' | translate" [description]="'support.description' | translate" />
+
+<div class="layout">
+  <app-panel [heading]="'support.faq.heading' | translate">
+    <div class="faq">
+      @for (key of faqKeys; track key) {
+        <details class="question">
+          <summary>
+            {{ 'support.faq.items.' + key + '.question' | translate }}
+            <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
+          </summary>
+          <p class="answer">{{ 'support.faq.items.' + key + '.answer' | translate }}</p>
+          @if (key === 'exports') {
+            <a class="link" routerLink="/reports">{{ 'support.faq.openReports' | translate }}</a>
+          }
+        </details>
+      }
+    </div>
+  </app-panel>
+
+  <app-panel [heading]="'support.contact.heading' | translate">
+    <p class="contact-text">{{ 'support.contact.text' | translate }}</p>
+    <a appButton variant="primary" [href]="'mailto:' + supportEmail">
+      <svg lucideMail aria-hidden="true"></svg>
+      {{ 'support.contact.action' | translate }}
+    </a>
+    <p class="address">{{ supportEmail }}</p>
+  </app-panel>
+</div>

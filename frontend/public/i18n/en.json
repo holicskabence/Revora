@@ -82,6 +82,73 @@
       "message": "Customers appear here when they start their first subscription."
     }
   },
+  "settings": {
+    "title": "Settings",
+    "description": "Your profile and how Revora looks on this device.",
+    "profile": {
+      "heading": "Profile",
+      "subheading": "Shown in the top bar and on invoices you send",
+      "fullName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Ask a workspace owner to change your role.",
+      "location": "Location",
+      "save": "Save profile",
+      "saved": "Profile saved.",
+      "errors": {
+        "fullName": {
+          "required": "Enter your name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter your email.",
+          "email": "Enter an email address such as alex@company.com."
+        },
+        "location": {
+          "maxlength": "Keep the location under 120 characters."
+        }
+      }
+    },
+    "appearance": {
+      "heading": "Appearance",
+      "subheading": "System follows the light or dark setting of this device"
+    }
+  },
+  "support": {
+    "title": "Support",
+    "description": "Answers to common questions, and how to reach the Revora team.",
+    "faq": {
+      "heading": "Common questions",
+      "openReports": "Open reports",
+      "items": {
+        "mrr": {
+          "question": "How is monthly recurring revenue calculated?",
+          "answer": "MRR adds up the monthly value of every active and past due subscription. Yearly plans count as one twelfth of their yearly price; trials count once they convert."
+        },
+        "overdue": {
+          "question": "When does an invoice become overdue?",
+          "answer": "An invoice is overdue the day after its due date if it has not been paid. Overdue invoices show on the dashboard and can be filtered on the invoices page."
+        },
+        "churn": {
+          "question": "What counts as churned MRR?",
+          "answer": "Churned MRR is the monthly value lost from subscriptions that were canceled or moved to a cheaper plan in the period."
+        },
+        "exports": {
+          "question": "How do I get my data into a spreadsheet?",
+          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files."
+        },
+        "theme": {
+          "question": "Can I use Revora in dark mode?",
+          "answer": "Yes. Revora follows the setting of your device, or you can choose light or dark in Settings."
+        }
+      }
+    },
+    "contact": {
+      "heading": "Contact support",
+      "text": "Email the Revora team and include the invoice number or customer your question is about.",
+      "action": "Email support"
+    }
+  },
   "reports": {
     "title": "Reports",
     "description": "Download Revora data as CSV to open in a spreadsheet or hand to your accountant.",
