@@ -1,0 +1,22 @@
+<app-page-header [heading]="'reports.title' | translate" [description]="'reports.description' | translate" />
+
+<app-panel [heading]="'reports.exports.heading' | translate" [subheading]="'reports.exports.subheading' | translate">
+  <ul class="reports">
+    @for (reportId of reportIds; track reportId) {
+      @let exporting = reportStore.exporting() === reportId;
+      <li class="report">
+        <div class="text">
+          <h3 class="name">{{ 'reports.items.' + reportId + '.name' | translate }}</h3>
+          <p class="details">{{ 'reports.items.' + reportId + '.details' | translate }}</p>
+          @if (reportStore.failed() === reportId) {
+            <p class="error" role="alert">{{ 'reports.failed' | translate }}</p>
+          }
+        </div>
+        <button appButton type="button" [disabled]="reportStore.exporting() !== null" (click)="reportStore.export(reportId)">
+          <svg lucideDownload aria-hidden="true"></svg>
+          {{ (exporting ? 'reports.preparing' : 'reports.download') | translate }}
+        </button>
+      </li>
+    }
+  </ul>
+</app-panel>

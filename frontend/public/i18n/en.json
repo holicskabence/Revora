@@ -82,6 +82,39 @@
       "message": "Customers appear here when they start their first subscription."
     }
   },
+  "reports": {
+    "title": "Reports",
+    "description": "Download Revora data as CSV to open in a spreadsheet or hand to your accountant.",
+    "download": "Download CSV",
+    "preparing": "Preparing…",
+    "failed": "This export failed. Try again in a moment.",
+    "exports": {
+      "heading": "Data exports",
+      "subheading": "Amounts are in USD, dates in year-month-day order"
+    },
+    "columns": {
+      "email": "Email",
+      "interval": "Billing interval"
+    },
+    "items": {
+      "invoices": {
+        "name": "Invoices",
+        "details": "Every invoice with customer, issue and due date, amount and status."
+      },
+      "customers": {
+        "name": "Customers",
+        "details": "Every customer with plan, MRR, lifetime value, start date and health."
+      },
+      "subscriptions": {
+        "name": "Subscriptions",
+        "details": "Every subscription with plan, billing interval, MRR, start, renewal and state."
+      },
+      "mrrBridge": {
+        "name": "MRR bridge",
+        "details": "Starting MRR, new, expansion and churned MRR and ending MRR for each month this year."
+      }
+    }
+  },
   "revenue": {
     "title": "Revenue",
     "description": "How monthly recurring revenue grew this year and what moved it each month.",
