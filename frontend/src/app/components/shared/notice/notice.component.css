@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--control-height-md);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+:host(.tone-success) {
+  background: var(--clr-success-subtle);
+  color: var(--clr-success);
+}
+
+:host(.tone-warning) {
+  background: var(--clr-warning-subtle);
+  color: var(--clr-warning);
+}
+
+:host(.tone-danger) {
+  background: var(--clr-danger-subtle);
+  color: var(--clr-danger);
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+}

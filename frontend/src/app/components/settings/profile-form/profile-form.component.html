@@ -1,0 +1,61 @@
+<form class="form" novalidate [formGroup]="form" (ngSubmit)="save()" (input)="markEdited()">
+  <div class="fields">
+    @let nameError = errorKey('fullName');
+    <app-field
+      controlId="profile-full-name"
+      [label]="'settings.profile.fullName' | translate"
+      [error]="nameError ? (nameError | translate) : undefined"
+    >
+      <input
+        appInput
+        id="profile-full-name"
+        type="text"
+        autocomplete="name"
+        formControlName="fullName"
+        [attr.aria-invalid]="nameError ? true : null"
+        [attr.aria-describedby]="nameError ? 'profile-full-name-error' : null"
+      />
+    </app-field>
+    @let emailError = errorKey('email');
+    <app-field
+      controlId="profile-email"
+      [label]="'settings.profile.email' | translate"
+      [error]="emailError ? (emailError | translate) : undefined"
+    >
+      <input
+        appInput
+        id="profile-email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+        [attr.aria-invalid]="emailError ? true : null"
+        [attr.aria-describedby]="emailError ? 'profile-email-error' : null"
+      />
+    </app-field>
+    <app-field controlId="profile-role" [label]="'settings.profile.role' | translate" [hint]="'settings.profile.roleHint' | translate">
+      <input appInput id="profile-role" type="text" readonly aria-describedby="profile-role-hint" [value]="role" />
+    </app-field>
+    @let locationError = errorKey('location');
+    <app-field
+      controlId="profile-location"
+      [label]="'settings.profile.location' | translate"
+      [error]="locationError ? (locationError | translate) : undefined"
+    >
+      <input
+        appInput
+        id="profile-location"
+        type="text"
+        autocomplete="address-level2"
+        formControlName="location"
+        [attr.aria-invalid]="locationError ? true : null"
+        [attr.aria-describedby]="locationError ? 'profile-location-error' : null"
+      />
+    </app-field>
+  </div>
+  <div class="actions">
+    @if (saved()) {
+      <p class="saved" role="status">{{ 'settings.profile.saved' | translate }}</p>
+    }
+    <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'settings.profile.save' | translate }}</button>
+  </div>
+</form>

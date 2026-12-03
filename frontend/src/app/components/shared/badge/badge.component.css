@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--clr-surface-muted);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+:host(.tone-accent) {
+  background: var(--clr-accent-subtle);
+  color: var(--clr-accent);
+}
+
+:host(.tone-success) {
+  background: var(--clr-success-subtle);
+  color: var(--clr-success);
+}
+
+:host(.tone-warning) {
+  background: var(--clr-warning-subtle);
+  color: var(--clr-warning);
+}
+
+:host(.tone-danger) {
+  background: var(--clr-danger-subtle);
+  color: var(--clr-danger);
+}

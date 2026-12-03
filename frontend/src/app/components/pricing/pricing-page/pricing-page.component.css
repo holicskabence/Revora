@@ -1,0 +1,90 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  container: pricing / inline-size;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.plan {
+  block-size: 100%;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.amount {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.per,
+.billing {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.features {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.check {
+  flex-shrink: 0;
+  margin-block-start: var(--space-1);
+  color: var(--clr-accent);
+}
+
+.usage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--hairline) solid var(--clr-border);
+}
+
+.usage dt {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.usage dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.card-skeleton {
+  block-size: calc(var(--chart-height) + var(--space-7));
+}
+
+@container pricing (min-width: 40rem) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container pricing (min-width: 72rem) {
+  .plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

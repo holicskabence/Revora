@@ -1,0 +1,39 @@
+<p class="summary">
+  {{ 'pagination.summary' | translate: { first: firstIndex(), last: lastIndex(), total: total() } }}
+</p>
+@if (pageCount() > 1) {
+  <nav class="pages" [attr.aria-label]="'pagination.label' | translate">
+    <button
+      appIconButton
+      type="button"
+      variant="ghost"
+      [label]="'pagination.previous' | translate"
+      [disabled]="page() === 1"
+      (click)="pageChange.emit(page() - 1)"
+    >
+      <svg lucideChevronLeft [size]="20" aria-hidden="true"></svg>
+    </button>
+    @for (pageNumber of pages(); track pageNumber) {
+      <button
+        class="page"
+        type="button"
+        [class.current]="pageNumber === page()"
+        [attr.aria-current]="pageNumber === page() ? 'page' : null"
+        [attr.aria-label]="'pagination.page' | translate: { page: pageNumber }"
+        (click)="pageChange.emit(pageNumber)"
+      >
+        {{ pageNumber }}
+      </button>
+    }
+    <button
+      appIconButton
+      type="button"
+      variant="ghost"
+      [label]="'pagination.next' | translate"
+      [disabled]="page() === pageCount()"
+      (click)="pageChange.emit(page() + 1)"
+    >
+      <svg lucideChevronRight [size]="20" aria-hidden="true"></svg>
+    </button>
+  </nav>
+}

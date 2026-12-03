@@ -1,0 +1,28 @@
+:host {
+  min-height: var(--control-height-md);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+}
+
+:host(.size-sm) {
+  min-height: var(--control-height-sm);
+  padding: var(--space-1) var(--space-2);
+  border-color: var(--clr-border);
+}
+
+:host(:disabled) {
+  background: var(--clr-surface-muted);
+  color: var(--clr-text-muted);
+  cursor: not-allowed;
+}
+
+@media (min-width: 40rem) {
+  :host(.size-sm) {
+    font-size: var(--font-size-xs);
+  }
+}

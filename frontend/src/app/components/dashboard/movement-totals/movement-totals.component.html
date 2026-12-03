@@ -1,0 +1,27 @@
+<dl class="stats">
+  @if (stats(); as stats) {
+    @for (stat of stats; track stat.key) {
+      <div class="stat">
+        <dt class="label">
+          <span class="swatch" [style.background]="stat.color"></span>
+          {{ stat.labelKey | translate }}
+        </dt>
+        <dd class="value">{{ stat.value | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+        <dd>
+          <app-trend
+            [changeRatio]="stat.changeRatio"
+            [polarity]="stat.polarity"
+            [comparison]="'dashboard.comparison.' + range() | translate"
+          />
+        </dd>
+      </div>
+    }
+  } @else {
+    @for (item of series; track item.key) {
+      <div class="stat">
+        <dt class="label">{{ item.labelKey | translate }}</dt>
+        <dd><app-skeleton class="value-skeleton" /></dd>
+      </div>
+    }
+  }
+</dl>

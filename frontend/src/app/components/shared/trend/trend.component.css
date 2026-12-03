@@ -1,0 +1,28 @@
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+:host(.tone-good) .change {
+  color: var(--clr-success);
+}
+
+:host(.tone-bad) .change {
+  color: var(--clr-danger);
+}
+
+.comparison {
+  color: var(--clr-text-muted);
+}

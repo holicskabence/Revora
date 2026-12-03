@@ -1,0 +1,68 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.total {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.bar {
+  display: flex;
+  gap: var(--chart-gap);
+  block-size: var(--meter-height);
+}
+
+.part {
+  flex-basis: 0;
+  border-radius: var(--radius-full);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.swatch {
+  inline-size: var(--space-3);
+  block-size: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.amount,
+.share {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.share {
+  min-inline-size: 4ch;
+  color: var(--clr-text-muted);
+}
+
+.total-skeleton {
+  inline-size: 10ch;
+  block-size: var(--font-size-2xl);
+}
+
+.bar-skeleton {
+  block-size: var(--meter-height);
+}

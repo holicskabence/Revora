@@ -1,0 +1,27 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--avatar-size-md);
+  block-size: var(--avatar-size-md);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--clr-accent-subtle);
+  color: var(--clr-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+  user-select: none;
+}
+
+:host(.size-sm) {
+  inline-size: var(--avatar-size-sm);
+  block-size: var(--avatar-size-sm);
+  font-size: var(--font-size-xs);
+}
+
+img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

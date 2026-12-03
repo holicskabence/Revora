@@ -1,0 +1,6 @@
+:host {
+  display: block;
+  min-block-size: var(--font-size-md);
+  border-radius: var(--radius-sm);
+  background: var(--clr-skeleton);
+}

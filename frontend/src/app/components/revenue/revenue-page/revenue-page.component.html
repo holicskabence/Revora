@@ -1,0 +1,92 @@
+<app-page-header [heading]="'revenue.title' | translate" [description]="'revenue.description' | translate" />
+
+@switch (revenueStore.status()) {
+  @case ('failed') {
+    <app-panel>
+      <app-empty-state [heading]="'revenue.error.heading' | translate" [message]="'revenue.error.message' | translate">
+        <button appButton type="button" variant="primary" (click)="revenueStore.load()">{{ 'common.retry' | translate }}</button>
+      </app-empty-state>
+    </app-panel>
+  }
+  @case ('loaded') {
+    @let summary = revenueStore.summary();
+    <div class="grid">
+      <app-panel class="chart-panel">
+        <div class="hero">
+          <h2 class="hero-label">{{ 'revenue.chart.heading' | translate }}</h2>
+          <p class="hero-value">{{ summary?.currentMrr | currency: undefined : 'symbol' : '1.0-0' }}</p>
+        </div>
+        <app-mrr-trend-chart [rows]="revenueStore.bridge()" />
+      </app-panel>
+
+      <app-panel [heading]="'revenue.summary.heading' | translate">
+        @if (summary) {
+          <dl class="metrics">
+            <div class="metric">
+              <dt>{{ 'revenue.summary.arr' | translate }}</dt>
+              <dd>{{ summary.arr | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+            </div>
+            <div class="metric">
+              <dt>{{ 'revenue.summary.netNewMrr' | translate }}</dt>
+              <dd>{{ summary.netNewMrr | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+            </div>
+            <div class="metric">
+              <dt>{{ 'revenue.summary.netRevenueRetention' | translate }}</dt>
+              <dd>{{ summary.netRevenueRetention | percent }}</dd>
+            </div>
+            <div class="metric">
+              <dt>{{ 'revenue.summary.grossChurnRate' | translate }}</dt>
+              <dd>{{ summary.grossChurnRate | percent: '1.1-1' }}</dd>
+            </div>
+            <div class="metric">
+              <dt>{{ 'revenue.summary.arpa' | translate }}</dt>
+              <dd>{{ summary.averageRevenuePerAccount | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+            </div>
+          </dl>
+        }
+      </app-panel>
+    </div>
+
+    <app-panel [heading]="'revenue.bridge.heading' | translate" [subheading]="'revenue.bridge.subheading' | translate">
+      <div class="table-scroll">
+        <table appTable>
+          <caption class="visually-hidden">
+            {{
+              'revenue.bridge.caption' | translate
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'revenue.bridge.month' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'revenue.bridge.starting' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'dashboard.series.new' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'dashboard.series.expansion' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'dashboard.series.churned' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'revenue.bridge.netChange' | translate }}</th>
+              <th scope="col" class="numeric">{{ 'revenue.bridge.ending' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of revenueStore.bridge(); track row.periodStart) {
+              <tr>
+                <th scope="row" class="month">{{ row.periodStart | date: 'MMMM y' }}</th>
+                <td class="numeric">{{ row.startingMrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                <td class="numeric">{{ row.newMrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                <td class="numeric">{{ row.expansionMrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                <td class="numeric">−{{ row.churnedMrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                <td class="numeric">{{ row.netChange >= 0 ? '+' : '' }}{{ row.netChange | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                <td class="numeric ending">{{ row.endingMrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-panel>
+  }
+  @default {
+    <div class="grid" aria-hidden="true">
+      <app-skeleton class="chart-skeleton" />
+      <app-skeleton class="chart-skeleton" />
+    </div>
+  }
+}

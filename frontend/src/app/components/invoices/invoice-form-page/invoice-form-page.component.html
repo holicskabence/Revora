@@ -1,0 +1,101 @@
+<app-page-header [heading]="'invoices.form.title' | translate" [description]="'invoices.form.description' | translate" />
+
+<app-panel>
+  <form class="form" novalidate [formGroup]="form" (ngSubmit)="save('pending')">
+    <fieldset class="group">
+      <legend class="group-title">{{ 'invoices.form.customerSection' | translate }}</legend>
+      @let nameError = errorKey('customerName');
+      <app-field
+        controlId="invoice-customer-name"
+        [label]="'invoices.form.customerName' | translate"
+        [error]="nameError ? (nameError | translate) : undefined"
+      >
+        <input
+          appInput
+          id="invoice-customer-name"
+          type="text"
+          autocomplete="organization"
+          formControlName="customerName"
+          [attr.aria-invalid]="nameError ? true : null"
+          [attr.aria-describedby]="nameError ? 'invoice-customer-name-error' : null"
+        />
+      </app-field>
+      @let emailError = errorKey('customerEmail');
+      <app-field
+        controlId="invoice-customer-email"
+        [label]="'invoices.form.customerEmail' | translate"
+        [hint]="'invoices.form.customerEmailHint' | translate"
+        [error]="emailError ? (emailError | translate) : undefined"
+      >
+        <input
+          appInput
+          id="invoice-customer-email"
+          type="email"
+          autocomplete="email"
+          formControlName="customerEmail"
+          [attr.aria-invalid]="emailError ? true : null"
+          [attr.aria-describedby]="emailError ? 'invoice-customer-email-error' : 'invoice-customer-email-hint'"
+        />
+      </app-field>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend class="group-title">{{ 'invoices.form.billingSection' | translate }}</legend>
+      @let amountError = errorKey('amount');
+      <app-field
+        controlId="invoice-amount"
+        [label]="'invoices.form.amount' | translate"
+        [error]="amountError ? (amountError | translate) : undefined"
+      >
+        <input
+          appInput
+          id="invoice-amount"
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          step="0.01"
+          formControlName="amount"
+          [attr.aria-invalid]="amountError ? true : null"
+          [attr.aria-describedby]="amountError ? 'invoice-amount-error' : null"
+        />
+      </app-field>
+      @let issuedError = errorKey('issuedOn');
+      <app-field
+        controlId="invoice-issued-on"
+        [label]="'invoices.form.issuedOn' | translate"
+        [error]="issuedError ? (issuedError | translate) : undefined"
+      >
+        <input
+          appInput
+          id="invoice-issued-on"
+          type="date"
+          formControlName="issuedOn"
+          [attr.aria-invalid]="issuedError ? true : null"
+          [attr.aria-describedby]="issuedError ? 'invoice-issued-on-error' : null"
+        />
+      </app-field>
+      @let dueError = errorKey('dueOn');
+      <app-field
+        controlId="invoice-due-on"
+        [label]="'invoices.form.dueOn' | translate"
+        [hint]="'invoices.form.dueOnHint' | translate"
+        [error]="dueError ? (dueError | translate) : undefined"
+      >
+        <input
+          appInput
+          id="invoice-due-on"
+          type="date"
+          formControlName="dueOn"
+          [attr.aria-invalid]="dueError ? true : null"
+          [attr.aria-describedby]="dueError ? 'invoice-due-on-error' : 'invoice-due-on-hint'"
+        />
+      </app-field>
+    </fieldset>
+
+    <div class="actions">
+      <a appButton variant="ghost" routerLink="/invoices">{{ 'invoices.form.cancel' | translate }}</a>
+      <button appButton type="button" [disabled]="saving()" (click)="save('draft')">{{ 'invoices.form.saveDraft' | translate }}</button>
+      <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'invoices.form.createAndSend' | translate }}</button>
+    </div>
+  </form>
+</app-panel>

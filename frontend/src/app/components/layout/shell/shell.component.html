@@ -1,0 +1,20 @@
+<a class="skip-link" href="#main-content">{{ 'nav.skipToContent' | translate }}</a>
+
+<app-sidebar id="app-sidebar" />
+
+@if (layoutStore.mobileNavOpen()) {
+  <button
+    class="backdrop"
+    type="button"
+    tabindex="-1"
+    [attr.aria-label]="'nav.close' | translate"
+    (click)="layoutStore.closeMobileNav()"
+  ></button>
+}
+
+<div class="main" [inert]="layoutStore.mobileNavOpen()">
+  <app-topbar />
+  <main id="main-content" class="content" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

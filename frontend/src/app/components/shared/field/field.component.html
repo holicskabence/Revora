@@ -1,0 +1,7 @@
+<label class="label" [for]="controlId()">{{ label() }}</label>
+<ng-content />
+@if (error()) {
+  <p class="error" [id]="controlId() + '-error'" role="alert">{{ error() }}</p>
+} @else if (hint()) {
+  <p class="hint" [id]="controlId() + '-hint'">{{ hint() }}</p>
+}

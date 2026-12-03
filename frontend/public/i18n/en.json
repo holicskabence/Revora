@@ -1,0 +1,565 @@
+{
+  "nav": {
+    "label": "Main",
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "skipToContent": "Skip to content",
+    "collapse": "Collapse sidebar",
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "billing": "Billing",
+    "invoices": "Invoices",
+    "subscriptions": "Subscriptions",
+    "pricing": "Pricing and plans",
+    "revenue": "Revenue",
+    "reports": "Reports",
+    "settings": "Settings",
+    "support": "Support"
+  },
+  "topbar": {
+    "searchLabel": "Search customers and invoices",
+    "searchPlaceholder": "Search customers and invoices",
+    "notifications": "Notifications",
+    "profile": "Profile settings for {{name}}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "This page does not exist",
+    "message": "The link may be old or mistyped. Go back to the dashboard to find what you need.",
+    "action": "Open dashboard"
+  },
+  "common": {
+    "retry": "Try again"
+  },
+  "pagination": {
+    "label": "Pages",
+    "summary": "Showing {{first}}–{{last}} of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}}"
+  },
+  "customers": {
+    "title": "Customers",
+    "description": "Every account with its plan, recurring revenue and how healthy the relationship is.",
+    "perMonth": "{{amount}}/mo",
+    "compactMeta": "{{plan}} · since {{date}}",
+    "health": {
+      "healthy": "Healthy",
+      "atRisk": "At risk",
+      "churned": "Churned"
+    },
+    "filters": {
+      "search": "Search customers",
+      "searchExample": "Northwind or billing@",
+      "health": "Health",
+      "option": {
+        "all": "All customers ({{count}})",
+        "healthy": "Healthy ({{count}})",
+        "atRisk": "At risk ({{count}})",
+        "churned": "Churned ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Customers with their plan, recurring revenue and health",
+      "customer": "Customer",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "lifetimeValue": "Lifetime value",
+      "since": "Customer since",
+      "health": "Health"
+    },
+    "error": {
+      "heading": "Customers did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No customers match these filters",
+      "message": "Check the spelling or choose another health status.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No customers yet",
+      "message": "Customers appear here when they start their first subscription."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Your profile and how Revora looks on this device.",
+    "profile": {
+      "heading": "Profile",
+      "subheading": "Shown in the top bar and on invoices you send",
+      "fullName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Ask a workspace owner to change your role.",
+      "location": "Location",
+      "save": "Save profile",
+      "saved": "Profile saved.",
+      "errors": {
+        "fullName": {
+          "required": "Enter your name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter your email.",
+          "email": "Enter an email address such as alex@company.com."
+        },
+        "location": {
+          "maxlength": "Keep the location under 120 characters."
+        }
+      }
+    },
+    "appearance": {
+      "heading": "Appearance",
+      "subheading": "System follows the light or dark setting of this device"
+    }
+  },
+  "support": {
+    "title": "Support",
+    "description": "Answers to common questions, and how to reach the Revora team.",
+    "faq": {
+      "heading": "Common questions",
+      "openReports": "Open reports",
+      "items": {
+        "mrr": {
+          "question": "How is monthly recurring revenue calculated?",
+          "answer": "MRR adds up the monthly value of every active and past due subscription. Yearly plans count as one twelfth of their yearly price; trials count once they convert."
+        },
+        "overdue": {
+          "question": "When does an invoice become overdue?",
+          "answer": "An invoice is overdue the day after its due date if it has not been paid. Overdue invoices show on the dashboard and can be filtered on the invoices page."
+        },
+        "churn": {
+          "question": "What counts as churned MRR?",
+          "answer": "Churned MRR is the monthly value lost from subscriptions that were canceled or moved to a cheaper plan in the period."
+        },
+        "exports": {
+          "question": "How do I get my data into a spreadsheet?",
+          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files."
+        },
+        "theme": {
+          "question": "Can I use Revora in dark mode?",
+          "answer": "Yes. Revora follows the setting of your device, or you can choose light or dark in Settings."
+        }
+      }
+    },
+    "contact": {
+      "heading": "Contact support",
+      "text": "Email the Revora team and include the invoice number or customer your question is about.",
+      "action": "Email support"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Download Revora data as CSV to open in a spreadsheet or hand to your accountant.",
+    "download": "Download CSV",
+    "preparing": "Preparing…",
+    "failed": "This export failed. Try again in a moment.",
+    "exports": {
+      "heading": "Data exports",
+      "subheading": "Amounts are in USD, dates in year-month-day order"
+    },
+    "columns": {
+      "email": "Email",
+      "interval": "Billing interval"
+    },
+    "items": {
+      "invoices": {
+        "name": "Invoices",
+        "details": "Every invoice with customer, issue and due date, amount and status."
+      },
+      "customers": {
+        "name": "Customers",
+        "details": "Every customer with plan, MRR, lifetime value, start date and health."
+      },
+      "subscriptions": {
+        "name": "Subscriptions",
+        "details": "Every subscription with plan, billing interval, MRR, start, renewal and state."
+      },
+      "mrrBridge": {
+        "name": "MRR bridge",
+        "details": "Starting MRR, new, expansion and churned MRR and ending MRR for each month this year."
+      }
+    }
+  },
+  "revenue": {
+    "title": "Revenue",
+    "description": "How monthly recurring revenue grew this year and what moved it each month.",
+    "chart": {
+      "heading": "Monthly recurring revenue",
+      "label": "MRR at the end of each month",
+      "mrr": "MRR",
+      "netChange": "Net change",
+      "pointLabel": "{{month}}: MRR {{mrr}}, net change {{change}}"
+    },
+    "summary": {
+      "heading": "Key figures",
+      "arr": "Annual recurring revenue",
+      "netNewMrr": "Net new MRR this year",
+      "netRevenueRetention": "Net revenue retention",
+      "grossChurnRate": "Gross MRR churn, last full month",
+      "arpa": "Average revenue per account"
+    },
+    "bridge": {
+      "heading": "MRR bridge",
+      "subheading": "What each month started with, gained, lost and ended with",
+      "caption": "MRR bridge by month",
+      "month": "Month",
+      "starting": "Starting MRR",
+      "netChange": "Net change",
+      "ending": "Ending MRR"
+    },
+    "error": {
+      "heading": "Revenue history did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    }
+  },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "description": "Every subscription with its plan, billing interval, recurring revenue and renewal.",
+    "pastDueNotice": "{{count}} subscriptions are past due, with {{amount}} MRR waiting on a failed payment.",
+    "showPastDue": "Show past due",
+    "compactMeta": "{{plan}} · {{interval}}",
+    "noRenewal": "Ended",
+    "state": {
+      "active": "Active",
+      "trialing": "Trialing",
+      "pastDue": "Past due",
+      "canceled": "Canceled"
+    },
+    "interval": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "filters": {
+      "search": "Search subscriptions",
+      "searchExample": "Customer name or email",
+      "state": "State",
+      "option": {
+        "all": "All subscriptions ({{count}})",
+        "active": "Active ({{count}})",
+        "trialing": "Trialing ({{count}})",
+        "pastDue": "Past due ({{count}})",
+        "canceled": "Canceled ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Subscriptions with plan, MRR, start, renewal and state",
+      "customer": "Customer",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "started": "Started",
+      "renews": "Renews",
+      "state": "State"
+    },
+    "error": {
+      "heading": "Subscriptions did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No subscriptions match these filters",
+      "message": "Check the spelling or choose another state.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No subscriptions yet",
+      "message": "Subscriptions appear here as soon as a customer starts a plan."
+    }
+  },
+  "pricing": {
+    "title": "Pricing and plans",
+    "description": "The plans customers can choose, what each includes, and how many customers are on it.",
+    "perMonth": "/mo",
+    "subscribers": "Subscribers",
+    "mrr": "MRR",
+    "interval": {
+      "label": "Billing interval",
+      "monthly": "Monthly",
+      "yearly": "Yearly, 2 months free"
+    },
+    "billed": {
+      "monthly": "Billed {{amount}} every month",
+      "yearly": "Billed {{amount}} once a year"
+    },
+    "tagline": {
+      "starter": "For small teams sending their first invoices",
+      "growth": "For growing teams that chase payments automatically",
+      "scale": "For companies that plan with revenue forecasts",
+      "enterprise": "For large organisations with security reviews"
+    },
+    "features": {
+      "seats3": "3 team seats",
+      "seats10": "10 team seats",
+      "seats25": "25 team seats",
+      "unlimitedSeats": "Unlimited team seats",
+      "invoicing": "Invoices and subscriptions",
+      "emailSupport": "Email support",
+      "dunning": "Automatic payment reminders",
+      "revenueReports": "MRR and churn reports",
+      "everythingGrowth": "Everything in Growth",
+      "everythingScale": "Everything in Scale",
+      "forecasting": "Revenue forecasting",
+      "prioritySupport": "Priority support",
+      "sso": "Single sign-on",
+      "accountManager": "Dedicated account manager"
+    },
+    "error": {
+      "heading": "Plans did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Billing history for every customer, with what is still open.",
+    "create": "Create invoice",
+    "dismiss": "Dismiss",
+    "compactMeta": "{{number}} · due {{date}}",
+    "createdNotice": {
+      "draft": "{{number}} for {{customer}} was saved as a draft.",
+      "pending": "{{number}} was created and sent to {{customer}}."
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Pending",
+      "paid": "Paid",
+      "overdue": "Overdue"
+    },
+    "filters": {
+      "search": "Search invoices",
+      "searchExample": "INV-2026-0142 or Luna Media",
+      "status": "Status",
+      "option": {
+        "all": "All statuses ({{count}})",
+        "draft": "Draft ({{count}})",
+        "pending": "Pending ({{count}})",
+        "paid": "Paid ({{count}})",
+        "overdue": "Overdue ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Invoices, newest first",
+      "number": "Invoice",
+      "customer": "Customer",
+      "issued": "Issued",
+      "due": "Due",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "error": {
+      "heading": "Invoices did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No invoices match these filters",
+      "message": "Check the spelling or choose another status.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No invoices yet",
+      "message": "Create the first invoice for a customer and it shows up here."
+    },
+    "form": {
+      "title": "Create invoice",
+      "description": "Save it as a draft to finish later, or create it and send it to the customer.",
+      "customerSection": "Customer",
+      "billingSection": "Amount and dates",
+      "customerName": "Customer name",
+      "customerEmail": "Billing email",
+      "customerEmailHint": "The invoice is sent to this address.",
+      "amount": "Amount (USD)",
+      "issuedOn": "Issue date",
+      "dueOn": "Due date",
+      "dueOnHint": "Payment terms are 14 days by default.",
+      "cancel": "Cancel",
+      "saveDraft": "Save draft",
+      "createAndSend": "Create and send",
+      "errors": {
+        "customerName": {
+          "required": "Enter the customer's name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "customerEmail": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com."
+        },
+        "amount": {
+          "required": "Enter the amount.",
+          "min": "Enter an amount greater than zero."
+        },
+        "issuedOn": {
+          "required": "Choose the issue date."
+        },
+        "dueOn": {
+          "required": "Choose the due date.",
+          "dateBefore": "The due date cannot be before the issue date."
+        }
+      }
+    }
+  },
+  "trend": {
+    "up": "Up",
+    "down": "Down"
+  },
+  "plans": {
+    "starter": "Starter",
+    "growth": "Growth",
+    "scale": "Scale",
+    "enterprise": "Enterprise",
+    "addOns": "Add-ons"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "range": {
+      "label": "Period",
+      "7d": "7 days",
+      "12w": "12 weeks",
+      "12m": "12 months"
+    },
+    "comparison": {
+      "lastMonth": "from last month",
+      "7d": "vs previous 7 days",
+      "12w": "vs previous 12 weeks",
+      "12m": "vs previous 12 months"
+    },
+    "error": {
+      "heading": "Some dashboard data did not load",
+      "message": "The figures below may be incomplete. Try again, and if it keeps failing, check your connection."
+    },
+    "mrr": {
+      "label": "Monthly recurring revenue"
+    },
+    "series": {
+      "new": "New MRR",
+      "expansion": "Expansion MRR",
+      "churned": "Churned MRR"
+    },
+    "chart": {
+      "label": "MRR movement by period",
+      "legend": "Chart legend",
+      "columnLabel": "{{period}}: new {{newMrr}}, expansion {{expansionMrr}}, churned {{churnedMrr}}",
+      "period": {
+        "7d": "{{date}}",
+        "12w": "Week of {{date}}",
+        "12m": "{{date}}"
+      }
+    },
+    "totals": {
+      "heading": "MRR movement"
+    },
+    "renewals": {
+      "heading": "Upcoming renewals",
+      "subheading": "Next 30 days",
+      "renewsOn": "Renews {{date}}",
+      "perMonth": "{{amount}}/mo",
+      "outlook": {
+        "likely": "Likely",
+        "atRisk": "At risk"
+      },
+      "emptyHeading": "No renewals in the next 30 days",
+      "emptyMessage": "Subscriptions that renew soon show up here with their outlook."
+    },
+    "target": {
+      "heading": "Quarterly new MRR target",
+      "progressLabel": "New MRR towards the quarterly target",
+      "reached": "{{share}} reached"
+    },
+    "outstanding": {
+      "heading": "Outstanding invoices",
+      "action": "Review invoices",
+      "awaiting": "{{count}} invoices awaiting payment",
+      "overdue": "{{count}} overdue, {{amount}} in total"
+    },
+    "plans": {
+      "heading": "Revenue by plan",
+      "subheading": "Share of current MRR",
+      "barLabel": "Share of MRR by plan, listed below"
+    },
+    "collection": {
+      "heading": "Collection rate",
+      "subheading": "Invoices issued in the last 30 days",
+      "rateLabel": "Share of billed revenue collected",
+      "caption": "of billed revenue collected",
+      "note": "{{billed}} billed in the same period."
+    },
+    "goals": {
+      "heading": "Revenue goals",
+      "arr": "Annual recurring revenue",
+      "newCustomers": "New customers this quarter",
+      "enterprise": "Enterprise customers",
+      "due": "Due {{date}}"
+    },
+    "payments": {
+      "heading": "Recent payments",
+      "status": {
+        "succeeded": "Paid",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "emptyHeading": "No payments yet",
+      "emptyMessage": "Payments appear here as soon as customers pay an invoice."
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "range": {
+    "label": "Time range",
+    "7d": "7 days",
+    "30d": "30 days",
+    "90d": "90 days"
+  },
+  "devUi": {
+    "title": "UI components",
+    "description": "Every shared component in its variants and states. Switch the theme to check both.",
+    "buttons": "Buttons",
+    "iconButtons": "Icon buttons",
+    "badges": "Badges",
+    "avatars": "Avatars",
+    "panels": "Panels",
+    "fields": "Fields",
+    "selection": "Selection",
+    "progress": "Progress",
+    "loading": "Loading",
+    "trends": "Trends",
+    "listRows": "List rows",
+    "tables": "Tables and pagination",
+    "empty": "Empty state",
+    "withIcon": "Create invoice",
+    "disabled": "Disabled",
+    "link": "Link styled as button",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "variant": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "ghost": "Ghost",
+      "danger": "Danger"
+    },
+    "tone": {
+      "neutral": "Draft",
+      "accent": "Trialing",
+      "success": "Paid",
+      "warning": "Pending",
+      "danger": "Overdue"
+    },
+    "panelHeading": "Monthly revenue target",
+    "panelSubheading": "December 2026",
+    "panelAction": "Edit target",
+    "panelBody": "Panel content sits here, spaced by the panel.",
+    "panelWithoutHeading": "A panel without a heading holds a single figure or chart.",
+    "fieldName": "Business name",
+    "fieldEmail": "Billing email",
+    "fieldEmailHint": "Invoices are sent from this address.",
+    "fieldVat": "VAT number",
+    "fieldVatError": "Enter a VAT number such as HU12345678.",
+    "fieldRole": "Role",
+    "fieldCurrency": "Currency",
+    "fieldNotes": "Notes",
+    "emptyHeading": "No invoices yet",
+    "emptyMessage": "Create the first invoice for a customer and it shows up here.",
+    "emptyAction": "Create invoice"
+  }
+}

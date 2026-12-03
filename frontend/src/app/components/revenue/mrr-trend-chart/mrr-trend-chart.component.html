@@ -1,0 +1,22 @@
+<app-chart-frame [scale]="scale()" [xLabels]="axisLabels()">
+  <svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="area" [attr.d]="areaPath()" [style.fill]="lineColor" />
+    <path class="stroke" [attr.d]="linePath()" [style.stroke]="lineColor" />
+  </svg>
+  <ol class="columns" [attr.aria-label]="'revenue.chart.label' | translate">
+    @for (point of points(); track point.key; let first = $first, last = $last) {
+      <li class="column" [class.latest]="last">
+        <button class="hit" type="button" [attr.aria-label]="'revenue.chart.pointLabel' | translate: point.ariaValues">
+          <span class="crosshair"></span>
+          <span class="dot" [style.top.%]="point.yPercent" [style.background]="lineColor"></span>
+          <app-chart-tooltip
+            [title]="point.monthLabel"
+            [topPercent]="point.yPercent"
+            [alignment]="first ? 'start' : last ? 'end' : 'center'"
+            [rows]="point.tooltipRows"
+          />
+        </button>
+      </li>
+    }
+  </ol>
+</app-chart-frame>
