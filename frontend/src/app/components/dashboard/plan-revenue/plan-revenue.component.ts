@@ -1,7 +1,8 @@
 import { CurrencyPipe, PercentPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PlanName, PlanRevenue } from '../../../models/dashboard';
+import { PlanRevenue } from '../../../models/dashboard';
+import { PlanName } from '../../../models/plan';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 
 const PLAN_COLORS: Readonly<Record<PlanName, string>> = {

@@ -38,6 +38,50 @@
     "next": "Next page",
     "page": "Page {{page}}"
   },
+  "customers": {
+    "title": "Customers",
+    "description": "Every account with its plan, recurring revenue and how healthy the relationship is.",
+    "perMonth": "{{amount}}/mo",
+    "compactMeta": "{{plan}} · since {{date}}",
+    "health": {
+      "healthy": "Healthy",
+      "atRisk": "At risk",
+      "churned": "Churned"
+    },
+    "filters": {
+      "search": "Search customers",
+      "searchExample": "Northwind or billing@",
+      "health": "Health",
+      "option": {
+        "all": "All customers ({{count}})",
+        "healthy": "Healthy ({{count}})",
+        "atRisk": "At risk ({{count}})",
+        "churned": "Churned ({{count}})"
+      }
+    },
+    "table": {
+      "caption": "Customers with their plan, recurring revenue and health",
+      "customer": "Customer",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "lifetimeValue": "Lifetime value",
+      "since": "Customer since",
+      "health": "Health"
+    },
+    "error": {
+      "heading": "Customers did not load",
+      "message": "Try again. If it keeps failing, check your connection."
+    },
+    "noMatch": {
+      "heading": "No customers match these filters",
+      "message": "Check the spelling or choose another health status.",
+      "action": "Clear filters"
+    },
+    "empty": {
+      "heading": "No customers yet",
+      "message": "Customers appear here when they start their first subscription."
+    }
+  },
   "invoices": {
     "title": "Invoices",
     "description": "Billing history for every customer, with what is still open.",

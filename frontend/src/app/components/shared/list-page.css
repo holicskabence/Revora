@@ -1,0 +1,45 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.table-scroll {
+  display: none;
+  overflow-x: auto;
+}
+
+.amount {
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row-skeleton {
+  block-size: var(--control-height-md);
+}
+
+@container (min-width: 36rem) {
+  .compact-list {
+    display: none;
+  }
+
+  .table-scroll {
+    display: block;
+  }
+}

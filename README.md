@@ -8,6 +8,7 @@ The screens are being rebuilt in Angular; this list grows with them.
 
 - **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components (button, icon button, badge, avatar, panel, field, input, select, segmented control, progress bar, skeleton, empty state). In development, `/dev/ui` shows every component in all its variants and states, with a theme switch.
 - **Dashboard:** current MRR with a new, expansion and churned MRR chart (hover or focus a bar for its values), the movement totals against the previous period, upcoming renewals, the quarterly new MRR target, outstanding invoices, revenue by plan, the collection rate, revenue goals and recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
+- **Customers:** every account with plan, MRR, lifetime value, start date and health, searchable by name or email and filterable by health.
 - **Invoices:** search by number, customer or email, filter by status (with counts), page through the list, and create an invoice as a draft or send it straight away. Wide screens show a table, narrow ones a compact list.
 - **App shell:** a sidebar with a collapsible billing group that folds down to icons on desktop and opens as a drawer on phones, a top bar with search, notifications and the signed-in user, translated page titles and a not-found page.
 

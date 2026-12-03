@@ -21,27 +21,17 @@
 }
 
 <app-panel>
-  <div class="filters">
-    <app-field class="search-field" controlId="invoice-search" [label]="'invoices.filters.search' | translate">
-      <input
-        appInput
-        id="invoice-search"
-        type="search"
-        [placeholder]="'invoices.filters.searchExample' | translate"
-        [ngModel]="invoiceStore.query()"
-        (ngModelChange)="invoiceStore.setQuery($event)"
-      />
-    </app-field>
-    <app-field controlId="invoice-status" [label]="'invoices.filters.status' | translate">
-      <select appSelect id="invoice-status" [ngModel]="invoiceStore.statusFilter()" (ngModelChange)="changeStatusFilter($event)">
-        @for (filter of statusFilters; track filter) {
-          <option [value]="filter">
-            {{ 'invoices.filters.option.' + filter | translate: { count: countFor(filter) } }}
-          </option>
-        }
-      </select>
-    </app-field>
-  </div>
+  <app-list-filters
+    idPrefix="invoice"
+    [searchLabel]="'invoices.filters.search' | translate"
+    [searchExample]="'invoices.filters.searchExample' | translate"
+    [filterLabel]="'invoices.filters.status' | translate"
+    [options]="statusOptions()"
+    [query]="invoiceStore.query()"
+    (queryChange)="invoiceStore.setQuery($event)"
+    [filter]="invoiceStore.statusFilter()"
+    (filterChange)="invoiceStore.setStatusFilter($event)"
+  />
 
   @switch (invoiceStore.status()) {
     @case ('failed') {
@@ -95,10 +85,10 @@
             <tbody>
               @for (invoice of window.items; track invoice.id) {
                 <tr>
-                  <td class="number">{{ invoice.number }}</td>
+                  <td class="number nowrap">{{ invoice.number }}</td>
                   <td><app-list-row [name]="invoice.customerName" [meta]="invoice.customerEmail" /></td>
-                  <td class="col-issued">{{ invoice.issuedOn | date: 'mediumDate' }}</td>
-                  <td class="col-due">{{ invoice.dueOn | date: 'mediumDate' }}</td>
+                  <td class="col-issued nowrap">{{ invoice.issuedOn | date: 'mediumDate' }}</td>
+                  <td class="col-due nowrap">{{ invoice.dueOn | date: 'mediumDate' }}</td>
                   <td class="numeric amount">{{ invoice.amount | currency }}</td>
                   <td><app-invoice-status-badge [status]="invoice.status" /></td>
                 </tr>

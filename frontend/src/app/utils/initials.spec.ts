@@ -25,6 +25,14 @@ describe('getInitials', () => {
     expect(initials).toBe('LM');
   });
 
+  it('getInitials_SymbolBetweenWords_SkipsTheSymbol', () => {
+    const name = 'Harbor & Finch';
+
+    const initials = getInitials(name);
+
+    expect(initials).toBe('HF');
+  });
+
   it('getInitials_EmptyName_ReturnsEmptyString', () => {
     const name = '   ';
 

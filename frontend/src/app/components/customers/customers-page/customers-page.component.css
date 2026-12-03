@@ -1,0 +1,16 @@
+.col-ltv,
+.col-since {
+  display: none;
+}
+
+@container (min-width: 48rem) {
+  .col-ltv {
+    display: table-cell;
+  }
+}
+
+@container (min-width: 60rem) {
+  .col-since {
+    display: table-cell;
+  }
+}

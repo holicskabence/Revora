@@ -1,8 +1,7 @@
+import { PlanName } from './plan';
+
 export const DASHBOARD_RANGES = ['7d', '12w', '12m'] as const;
 export type DashboardRange = (typeof DASHBOARD_RANGES)[number];
-
-export const PLAN_NAMES = ['starter', 'growth', 'scale', 'enterprise', 'addOns'] as const;
-export type PlanName = (typeof PLAN_NAMES)[number];
 
 export const RENEWAL_OUTLOOKS = ['likely', 'atRisk'] as const;
 export type RenewalOutlook = (typeof RENEWAL_OUTLOOKS)[number];

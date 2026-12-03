@@ -1,0 +1,10 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@container (min-width: 36rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

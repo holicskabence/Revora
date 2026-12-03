@@ -2,7 +2,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { CreateInvoiceRequest, Invoice, InvoiceStatus, InvoiceStatusFilter } from '../models/invoice';
 import { LoadStatus } from '../models/load-status';
-import { paginate } from '../utils/pagination';
+import { countBy } from '../utils/count-by';
+import { FilteredList } from '../utils/filtered-list';
 import { InvoiceApiService } from './invoice-api.service';
 
 const PAGE_SIZE = 8;
@@ -13,25 +14,22 @@ export class InvoiceStoreService {
   private readonly invoiceApi = inject(InvoiceApiService);
   private readonly invoicesSignal = signal<readonly Invoice[]>([]);
   private readonly statusSignal = signal<LoadStatus>('idle');
-  private readonly querySignal = signal('');
-  private readonly statusFilterSignal = signal<InvoiceStatusFilter>('all');
-  private readonly pageSignal = signal(1);
   private readonly lastCreatedSignal = signal<Invoice | null>(null);
+  private readonly list = new FilteredList<Invoice, InvoiceStatusFilter>(this.invoicesSignal, {
+    allFilter: 'all',
+    pageSize: PAGE_SIZE,
+    matchesFilter: (invoice, status) => invoice.status === status,
+    searchableText: invoice => [invoice.number, invoice.customerName, invoice.customerEmail],
+  });
 
   readonly status = this.statusSignal.asReadonly();
   readonly lastCreated = this.lastCreatedSignal.asReadonly();
-  readonly query = this.querySignal.asReadonly();
-  readonly statusFilter = this.statusFilterSignal.asReadonly();
-  readonly hasFilters = computed(() => this.querySignal().trim() !== '' || this.statusFilterSignal() !== 'all');
-  readonly statusCounts = computed(() => this.countByStatus(this.invoicesSignal()));
-  readonly filtered = computed(() => {
-    const query = this.querySignal().trim().toLocaleLowerCase();
-    const statusFilter = this.statusFilterSignal();
-    return this.invoicesSignal().filter(
-      invoice => (statusFilter === 'all' || invoice.status === statusFilter) && this.matchesQuery(invoice, query),
-    );
-  });
-  readonly pageWindow = computed(() => paginate(this.filtered(), this.pageSignal(), PAGE_SIZE));
+  readonly query = this.list.query;
+  readonly statusFilter = this.list.filter;
+  readonly hasFilters = this.list.hasFilters;
+  readonly filtered = this.list.filtered;
+  readonly pageWindow = this.list.pageWindow;
+  readonly statusCounts = computed(() => countBy(this.invoicesSignal(), invoice => invoice.status, EMPTY_STATUS_COUNTS));
 
   async load(): Promise<void> {
     this.statusSignal.set('loading');
@@ -55,34 +53,18 @@ export class InvoiceStoreService {
   }
 
   setQuery(query: string): void {
-    this.querySignal.set(query);
-    this.pageSignal.set(1);
+    this.list.setQuery(query);
   }
 
   setStatusFilter(statusFilter: InvoiceStatusFilter): void {
-    this.statusFilterSignal.set(statusFilter);
-    this.pageSignal.set(1);
+    this.list.setFilter(statusFilter);
   }
 
   setPage(page: number): void {
-    this.pageSignal.set(page);
+    this.list.setPage(page);
   }
 
   clearFilters(): void {
-    this.setQuery('');
-    this.setStatusFilter('all');
-  }
-
-  private matchesQuery(invoice: Invoice, query: string): boolean {
-    return (
-      query === '' ||
-      invoice.number.toLocaleLowerCase().includes(query) ||
-      invoice.customerName.toLocaleLowerCase().includes(query) ||
-      invoice.customerEmail.toLocaleLowerCase().includes(query)
-    );
-  }
-
-  private countByStatus(invoices: readonly Invoice[]): Readonly<Record<InvoiceStatus, number>> {
-    return invoices.reduce((counts, invoice) => ({ ...counts, [invoice.status]: counts[invoice.status] + 1 }), EMPTY_STATUS_COUNTS);
+    this.list.clear();
   }
 }
