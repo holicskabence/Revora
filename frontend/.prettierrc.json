@@ -1,0 +1,6 @@
+{
+  "printWidth": 140,
+  "singleQuote": true,
+  "arrowParens": "avoid",
+  "overrides": [{ "files": "src/**/*.html", "options": { "parser": "angular" } }]
+}

@@ -1,82 +1,55 @@
 # Revora
 
-**Revora** is a clean, modern financial management dashboard built entirely on the client side using **vanilla HTML, CSS, and JavaScript** — no frameworks, no build tools, and no dependencies.
-
-> Designed for simplicity, performance, and clarity.
-
----
+Revora is a revenue dashboard for subscription businesses: recurring revenue, invoices, subscriptions and customers in one place. This version is the Angular frontend, running on sample data until the backend exists.
 
 ## Features
 
-### Overview
-- Key revenue metrics and business KPIs at a glance
-- Clean dashboard layout for quick insights
+The screens are being rebuilt in Angular; this list grows with them.
 
-### Subscriptions
-- Track subscription states (active, trialing, past-due)
-- Monthly Recurring Revenue (MRR) visibility
+## Tech stack
 
-### Pricing & Plans
-- Multiple pricing tiers
-- Monthly / yearly billing toggle
+| Part | Technology |
+|---|---|
+| Frontend | Angular 22 (standalone, signals, zoneless), plain CSS on design tokens |
+| Tests | Vitest |
+| Lint and format | angular-eslint, Prettier |
+| CI/CD | GitHub Actions, Azure Static Web Apps |
 
-### Invoices
-- Invoice listing with:
-  - Status filtering
-  - Search functionality
-  - Pagination
+## Architecture
 
-### Revenue (MRR)
-- Monthly recurring revenue tracking
-- Visual representation of growth trends
-
-### Customers
-- Customer management system
-- Includes:
-  - Lifetime Value (LTV)
-  - Subscription plan
-  - Churn status
-
-### Reports
-- Analytical insights and reporting interface
-
-### Settings & Support
-- Application configuration
-- Support and help section
-
----
-
-## Tech Stack
-
-| Layer      | Technology |
-|------------|-----------|
-| Markup     | HTML5 |
-| Styling    | CSS3 (with custom properties & Material Design 3 color system) |
-| Logic      | Vanilla JavaScript (ES6+) |
-| Icons      | Google Material Symbols Outlined |
-| Font       | Manrope (Google Fonts) |
-
-> No npm. No build step. No backend.
-
----
-
-## Screenshots
-<img src="Images/Revora1.png" style="object-fit: cover" alt="Revora1">
-<img src="Images/Revora2.png" style="object-fit: cover" alt="Revora2">
-<img src="Images/Revora3.png" style="object-fit: cover" alt="Revora3">
-
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/holicskabence/Revora.git
-cd Revora
+```text
+docs/
+  design.md                the design brief every screen follows
+frontend/
+  public/                  static files, translations, Azure Static Web Apps config
+  src/app/
+    components/            pages by feature, shared/ UI kit
+    services/              xxx-store services holding the state
+    models/  mocks/  utils/
+  src/styles/              tokens.css and base.css
 ```
 
-## Notes
+## Getting started
 
-- All data is in-memory (mock data hardcoded in `app.js`) — changes do not persist on refresh
-- Entirely client-side, no server required
-- Tested in Chromium-based browsers and Firefox
+Requirements: Node 22.22 or 24.15 and later.
+
+```bash
+cd frontend
+npm ci
+npm start
+```
+
+The app runs at `http://localhost:4200`.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | production build into `frontend/dist/revora/browser` |
+| `npm test` | unit tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Prettier check, `npm run format` to fix |
+
+## Configuration
+
+The frontend has no configuration yet; all data is sample data in `frontend/src/app/mocks/`.
+
+Deployment runs from `master` through `.github/workflows/frontend.yml` and needs the `AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_SKY_002CC8003` repository secret.
