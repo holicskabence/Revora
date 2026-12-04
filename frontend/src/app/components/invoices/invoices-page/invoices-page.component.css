@@ -1,5 +1,24 @@
 .number {
+  display: block;
+  color: var(--clr-accent);
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.row-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .number:hover {
+    text-decoration: underline;
+  }
+
+  .row-link:hover .amount {
+    color: var(--clr-accent);
+  }
 }
 
 .col-issued,

@@ -1,4 +1,10 @@
-import { Invoice } from '../models/invoice';
+import { Invoice, InvoiceDocument, PAYMENT_TERMS, PAYMENT_TERM_DAYS, PaymentTerm } from '../models/invoice';
+import { addDays, daysBetween } from '../utils/calendar';
+import { INVOICE_DEFAULTS_MOCK } from './user.mock';
+
+const PAID_AFTER_DAYS = 3;
+const REMINDER_AFTER_DAYS = 2;
+const BILLING_MONTH_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export const INVOICES_MOCK: readonly Invoice[] = [
   {
@@ -362,3 +368,34 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     status: 'paid',
   },
 ];
+
+export const INVOICE_DOCUMENTS_MOCK: readonly InvoiceDocument[] = INVOICES_MOCK.map(toDocument);
+
+function toDocument(invoice: Invoice): InvoiceDocument {
+  return {
+    ...invoice,
+    customerId: null,
+    paymentTerm: paymentTermFor(daysBetween(invoice.issuedOn, invoice.dueOn)),
+    reference: '',
+    lines: [
+      {
+        description: `Subscription, ${BILLING_MONTH_FORMAT.format(Date.parse(invoice.issuedOn))}`,
+        quantity: 1,
+        unitPrice: invoice.amount,
+        taxRate: 0,
+      },
+    ],
+    discount: { kind: 'percent', value: 0 },
+    paymentOptions: INVOICE_DEFAULTS_MOCK.paymentOptions,
+    remindersEnabled: INVOICE_DEFAULTS_MOCK.remindersEnabled,
+    notes: INVOICE_DEFAULTS_MOCK.notes,
+    footer: INVOICE_DEFAULTS_MOCK.footer,
+    memo: '',
+    paidOn: invoice.status === 'paid' ? addDays(invoice.issuedOn, PAID_AFTER_DAYS) : null,
+    lastReminderOn: invoice.status === 'overdue' ? addDays(invoice.dueOn, REMINDER_AFTER_DAYS) : null,
+  };
+}
+
+function paymentTermFor(days: number): PaymentTerm {
+  return PAYMENT_TERMS.find(term => term !== 'custom' && PAYMENT_TERM_DAYS[term] === days) ?? 'custom';
+}

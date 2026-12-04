@@ -1,5 +1,5 @@
 import { FormControl, Validators } from '@angular/forms';
-import { firstErrorKey } from './form-errors';
+import { firstErrorKey, visibleErrorKey } from './form-errors';
 
 describe('firstErrorKey', () => {
   it('firstErrorKey_InvalidControl_ReturnsPrefixedErrorCode', () => {
@@ -16,5 +16,23 @@ describe('firstErrorKey', () => {
     const key = firstErrorKey(control, 'settings.profile.errors.fullName');
 
     expect(key).toBeNull();
+  });
+});
+
+describe('visibleErrorKey', () => {
+  it('visibleErrorKey_UntouchedAndNotSubmitted_ReturnsNull', () => {
+    const control = new FormControl('', Validators.required);
+
+    const key = visibleErrorKey(control, 'invoices.editor.errors.description', false);
+
+    expect(key).toBeNull();
+  });
+
+  it('visibleErrorKey_Submitted_ReturnsErrorKey', () => {
+    const control = new FormControl('', Validators.required);
+
+    const key = visibleErrorKey(control, 'invoices.editor.errors.description', true);
+
+    expect(key).toBe('invoices.editor.errors.description.required');
   });
 });

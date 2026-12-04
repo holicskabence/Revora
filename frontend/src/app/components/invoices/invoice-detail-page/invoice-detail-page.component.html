@@ -1,0 +1,128 @@
+@let current = invoice();
+<app-page-header
+  [heading]="current?.number ?? ('invoices.detail.title' | translate)"
+  [description]="current ? current.customerName : undefined"
+>
+  <a appButton variant="ghost" routerLink="/invoices">
+    <svg lucideArrowLeft aria-hidden="true"></svg>
+    {{ 'invoices.detail.back' | translate }}
+  </a>
+  @if (current) {
+    <button appButton type="button" (click)="print()">
+      <svg lucidePrinter aria-hidden="true"></svg>
+      {{ 'invoices.detail.print' | translate }}
+    </button>
+    @if (current.status === 'draft') {
+      <button appButton type="button" variant="primary" [disabled]="busy()" (click)="run('send')">
+        <svg lucideSend aria-hidden="true"></svg>
+        {{ 'invoices.detail.send' | translate }}
+      </button>
+    }
+    @if (isOpen()) {
+      <button appButton type="button" [disabled]="busy()" (click)="run('sendReminder')">
+        <svg lucideBellRing aria-hidden="true"></svg>
+        {{ 'invoices.detail.sendReminder' | translate }}
+      </button>
+      <button appButton type="button" variant="primary" [disabled]="busy()" (click)="run('markPaid')">
+        <svg lucideCircleCheck aria-hidden="true"></svg>
+        {{ 'invoices.detail.markPaid' | translate }}
+      </button>
+    }
+  }
+</app-page-header>
+
+@if (notice(); as kind) {
+  <app-notice [tone]="noticeTone()">
+    {{ 'invoices.detail.notice.' + kind | translate: { number: current?.number, email: current?.customerEmail } }}
+    <button noticeAction appIconButton type="button" variant="ghost" [label]="'invoices.dismiss' | translate" (click)="notice.set(null)">
+      <svg lucideX aria-hidden="true"></svg>
+    </button>
+  </app-notice>
+}
+
+@switch (invoiceStore.detailStatus()) {
+  @case ('failed') {
+    <app-panel>
+      <app-empty-state [heading]="'invoices.detail.error.heading' | translate" [message]="'invoices.detail.error.message' | translate">
+        <a appButton variant="primary" routerLink="/invoices">{{ 'invoices.detail.back' | translate }}</a>
+      </app-empty-state>
+    </app-panel>
+  }
+  @case ('loaded') {
+    @if (current) {
+      <div class="layout">
+        <app-invoice-preview class="document" [invoice]="current" [company]="company()" [status]="current.status" />
+
+        <aside class="aside" [attr.aria-label]="'invoices.detail.aside' | translate">
+          <app-panel [heading]="'invoices.detail.summary.heading' | translate">
+            <dl class="summary">
+              <div class="summary-total">
+                <dt>{{ (current.status === 'paid' ? 'invoices.detail.summary.paid' : 'invoices.detail.summary.due') | translate }}</dt>
+                <dd>{{ current.amount | currency }}</dd>
+              </div>
+              <div class="summary-row">
+                <dt>{{ 'invoices.detail.summary.status' | translate }}</dt>
+                <dd><app-invoice-status-badge [status]="current.status" /></dd>
+              </div>
+              <div class="summary-row">
+                <dt>{{ 'invoices.detail.summary.dueOn' | translate }}</dt>
+                <dd>
+                  {{ current.dueOn | date: 'mediumDate' }}
+                  @if (isOpen()) {
+                    <span class="meta" [class.tone-danger]="current.status === 'overdue'">{{ current.dueOn | relativeDay }}</span>
+                  }
+                </dd>
+              </div>
+              <div class="summary-row">
+                <dt>{{ 'invoices.detail.summary.billedTo' | translate }}</dt>
+                <dd>
+                  {{ current.customerName }}
+                  <span class="meta">{{ current.customerEmail }}</span>
+                </dd>
+              </div>
+              <div class="summary-row">
+                <dt>{{ 'invoices.detail.summary.reminders' | translate }}</dt>
+                <dd>{{ (current.remindersEnabled ? 'invoices.detail.summary.on' : 'invoices.detail.summary.off') | translate }}</dd>
+              </div>
+            </dl>
+          </app-panel>
+
+          <app-panel [heading]="'invoices.detail.activity.heading' | translate">
+            <ol class="timeline">
+              @for (entry of activity(); track entry.kind) {
+                <li class="event" [class]="'kind-' + entry.kind">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="event-text">
+                    {{ 'invoices.detail.activity.' + entry.kind | translate: { email: current.customerEmail } }}
+                    <span class="meta">{{ entry.on | date: 'mediumDate' }}</span>
+                  </span>
+                </li>
+              }
+            </ol>
+          </app-panel>
+
+          @if (current.memo) {
+            <app-panel [heading]="'invoices.detail.memo' | translate" [subheading]="'invoices.detail.memoHint' | translate">
+              <p class="memo">{{ current.memo }}</p>
+            </app-panel>
+          }
+        </aside>
+      </div>
+    } @else {
+      <app-panel>
+        <app-empty-state
+          [heading]="'invoices.detail.notFound.heading' | translate"
+          [message]="'invoices.detail.notFound.message' | translate"
+        >
+          <a appButton variant="primary" routerLink="/invoices">{{ 'invoices.detail.back' | translate }}</a>
+        </app-empty-state>
+      </app-panel>
+    }
+  }
+  @default {
+    <div class="layout" aria-hidden="true">
+      <app-skeleton class="document-skeleton" />
+      <app-skeleton class="aside-skeleton" />
+    </div>
+  }
+}

@@ -62,6 +62,7 @@
   --clr-accent-hover: light-dark(var(--accent-700), var(--accent-300));
   --clr-accent-subtle: light-dark(var(--accent-50), var(--accent-950));
   --clr-on-accent: light-dark(white, var(--gray-950));
+  --clr-switch-knob: white;
   --clr-danger: light-dark(var(--red-600), var(--red-400));
   --clr-danger-hover: light-dark(var(--red-700), var(--red-300));
   --clr-danger-subtle: light-dark(var(--red-50), var(--red-950));
@@ -130,6 +131,7 @@
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
   --letter-spacing-tight: -0.01em;
+  --letter-spacing-caps: 0.04em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -140,6 +142,7 @@
   --space-7: clamp(2rem, 1.25rem + 2.4vw, 3rem);
   --space-8: clamp(2.5rem, 1.5rem + 3.2vw, 4rem);
 
+  --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 1rem;
@@ -154,6 +157,13 @@
   --icon-size-md: 1.25rem;
   --icon-stroke: 1.5px;
   --chevron-size: 0.4rem;
+  --checkbox-size: 1rem;
+  --checkmark-width: 0.55rem;
+  --checkmark-height: 0.3rem;
+  --checkmark-stroke: 2px;
+  --switch-width: 2rem;
+  --switch-height: 1.125rem;
+  --switch-inset: 2px;
   --avatar-size-sm: 2rem;
   --avatar-size-md: 2.5rem;
   --sidebar-width: 15rem;
@@ -163,6 +173,7 @@
   --search-max-width: 28rem;
   --form-column-min-width: 28rem;
   --field-min-width: 14rem;
+  --choice-min-width: 10rem;
   --compare-min-width: 34rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
@@ -175,6 +186,10 @@
   --card-chip-height: 1.5rem;
   --count-size: 1.5rem;
   --aside-width: 22rem;
+  --invoice-preview-width: 30rem;
+  --preview-column-min-width: 11rem;
+  --preview-meta-min-width: 7rem;
+  --line-number-width: 5.5rem;
   --totals-width: 13rem;
   --mosaic-tile: 1.5rem;
   --chart-line-width: 2px;

@@ -76,3 +76,22 @@
     background: var(--clr-bg);
   }
 }
+
+@media print {
+  :host {
+    display: block;
+    background: none;
+  }
+
+  app-sidebar,
+  app-topbar,
+  .skip-link {
+    display: none;
+  }
+
+  .main {
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+}

@@ -18,6 +18,8 @@ export class PricingStoreService {
 
   readonly status = this.statusSignal.asReadonly();
   readonly interval = this.intervalSignal.asReadonly();
+  readonly plans = this.plansSignal.asReadonly();
+  readonly addOns = this.addOnsSignal.asReadonly();
   readonly comparison = this.comparisonSignal.asReadonly();
   readonly planChanges = this.planChangesSignal.asReadonly();
   readonly planCards = computed(() =>

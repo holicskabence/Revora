@@ -666,21 +666,133 @@
       "heading": "No invoices yet",
       "message": "Create the first invoice for a customer and it shows up here."
     },
-    "form": {
-      "title": "Create invoice",
-      "description": "Save it as a draft to finish later, or create it and send it to the customer.",
-      "customerSection": "Customer",
-      "billingSection": "Amount and dates",
-      "customerName": "Customer name",
-      "customerEmail": "Billing email",
-      "customerEmailHint": "The invoice is sent to this address.",
-      "amount": "Amount (USD)",
-      "issuedOn": "Issue date",
-      "dueOn": "Due date",
-      "dueOnHint": "Payment terms are 14 days by default.",
+    "paymentTerm": {
+      "dueOnReceipt": "Due on receipt",
+      "net7": "Net 7",
+      "net14": "Net 14",
+      "net30": "Net 30",
+      "net60": "Net 60",
+      "custom": "Custom date"
+    },
+    "paymentOption": {
+      "card": "Card",
+      "bankTransfer": "Bank transfer",
+      "directDebit": "Direct debit"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "discountPercent": "Discount ({{value}}%)",
+      "tax": "Tax",
+      "total": "Total"
+    },
+    "preview": {
+      "title": "Invoice",
+      "from": "From",
+      "billTo": "Bill to",
+      "taxId": "Tax ID {{taxId}}",
+      "customerPlaceholder": "Customer name",
+      "issuedOn": "Issued",
+      "dueOn": "Due",
+      "terms": "Terms",
+      "reference": "Reference",
+      "linesCaption": "Invoice items",
+      "description": "Description",
+      "descriptionPlaceholder": "Item description",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "tax": "Tax",
+      "amount": "Amount",
+      "amountDue": "Amount due by {{date}}",
+      "payWith": "Pay with",
+      "notes": "Notes",
+      "bankAccount": "Bank account {{account}}"
+    },
+    "editor": {
+      "title": "New invoice",
+      "description": "Add the customer and the items. The preview on the right shows exactly what the customer receives.",
+      "preview": "Preview",
       "cancel": "Cancel",
       "saveDraft": "Save draft",
       "createAndSend": "Create and send",
+      "customer": {
+        "heading": "Customer",
+        "subheading": "Pick an existing customer or bill someone new",
+        "select": "Bill to",
+        "someoneElse": "Someone else (enter details)",
+        "name": "Customer name",
+        "email": "Billing email",
+        "emailHint": "The invoice is sent to this address.",
+        "fromCustomer": "Taken from the customer's profile."
+      },
+      "details": {
+        "heading": "Invoice details",
+        "subheading": "Numbering, dates and payment terms",
+        "number": "Invoice number",
+        "numberHint": "Assigned in sequence when you save.",
+        "reference": "Reference or PO number",
+        "referenceHint": "Optional. Shown on the invoice.",
+        "issuedOn": "Issue date",
+        "paymentTerm": "Payment terms",
+        "dueOn": "Due date",
+        "dueOnHint": "Set by the payment terms. Choose Custom date to pick one."
+      },
+      "lines": {
+        "heading": "Items",
+        "subheading": "What you are billing for",
+        "description": "Description",
+        "descriptionPlaceholder": "For example Growth plan, December",
+        "quantity": "Qty",
+        "unitPrice": "Unit price",
+        "taxRate": "Tax %",
+        "amount": "Amount",
+        "duplicate": "Duplicate item {{position}}",
+        "remove": "Remove item {{position}}",
+        "add": "Add item"
+      },
+      "catalog": {
+        "label": "Add an item from your catalog",
+        "placeholder": "Add from catalog…",
+        "plans": "Plans",
+        "addOns": "Add-ons",
+        "planItem": "{{name}} plan, {{detail}}",
+        "addOnItem": "{{name}}, {{detail}}",
+        "monthly": "monthly",
+        "yearly": "yearly",
+        "per": {
+          "seat": "per seat, monthly",
+          "workspace": "monthly"
+        },
+        "option": "{{item}} · {{price}}"
+      },
+      "discount": {
+        "label": "Discount",
+        "kind": "Discount type",
+        "percent": "%",
+        "amount": "$"
+      },
+      "payment": {
+        "heading": "Payment",
+        "subheading": "How the customer can pay and whether Revora follows up",
+        "methods": "Accepted payment methods",
+        "hint": {
+          "card": "Visa, Mastercard and Amex through the payment page.",
+          "bankTransfer": "Your bank details are printed on the invoice.",
+          "directDebit": "Collected from the customer's account on the due date."
+        },
+        "reminders": "Automatic reminders",
+        "remindersHint": "Email the customer 3 days before the due date and again when it is late."
+      },
+      "notes": {
+        "heading": "Notes",
+        "subheading": "Messages on the invoice and for your team",
+        "notes": "Note to the customer",
+        "notesHint": "Shown on the invoice.",
+        "footer": "Footer",
+        "footerHint": "Small print at the bottom, such as company registration details.",
+        "memo": "Internal memo",
+        "memoHint": "Only your team sees this. It is never sent."
+      },
       "errors": {
         "customerName": {
           "required": "Enter the customer's name.",
@@ -690,17 +802,97 @@
           "required": "Enter a billing email.",
           "email": "Enter an email address such as billing@company.com."
         },
-        "amount": {
-          "required": "Enter the amount.",
-          "min": "Enter an amount greater than zero."
-        },
         "issuedOn": {
           "required": "Choose the issue date."
         },
         "dueOn": {
           "required": "Choose the due date.",
           "dateBefore": "The due date cannot be before the issue date."
+        },
+        "reference": {
+          "maxlength": "Keep the reference under 60 characters."
+        },
+        "description": {
+          "required": "Describe the item.",
+          "maxlength": "Keep the description under 200 characters."
+        },
+        "quantity": {
+          "required": "Enter a quantity.",
+          "min": "Enter a quantity greater than zero."
+        },
+        "unitPrice": {
+          "required": "Enter a price.",
+          "min": "The price cannot be negative."
+        },
+        "taxRate": {
+          "required": "Enter a tax rate, or 0.",
+          "min": "The tax rate cannot be negative.",
+          "max": "The tax rate cannot be over 100%."
+        },
+        "discountValue": {
+          "min": "The discount cannot be negative.",
+          "tooHigh": {
+            "percent": "The discount cannot be over 100%.",
+            "amount": "The discount cannot be more than the subtotal."
+          }
+        },
+        "paymentOptions": {
+          "required": "Choose at least one payment method."
+        },
+        "notes": {
+          "maxlength": "Keep the note under 1,000 characters."
+        },
+        "footer": {
+          "maxlength": "Keep the footer under 1,000 characters."
+        },
+        "memo": {
+          "maxlength": "Keep the memo under 1,000 characters."
         }
+      }
+    },
+    "detail": {
+      "title": "Invoice",
+      "back": "All invoices",
+      "print": "Print or save PDF",
+      "send": "Send invoice",
+      "sendReminder": "Send reminder",
+      "markPaid": "Mark as paid",
+      "aside": "Invoice summary and activity",
+      "notice": {
+        "draftSaved": "{{number}} was saved as a draft. Send it when it is ready.",
+        "sent": "{{number}} was sent to {{email}}.",
+        "reminded": "A payment reminder was sent to {{email}}.",
+        "paid": "{{number}} is marked as paid.",
+        "failed": "That did not work. Try again."
+      },
+      "summary": {
+        "heading": "Summary",
+        "due": "Amount due",
+        "paid": "Amount paid",
+        "status": "Status",
+        "dueOn": "Due date",
+        "billedTo": "Billed to",
+        "reminders": "Automatic reminders",
+        "on": "On",
+        "off": "Off"
+      },
+      "activity": {
+        "heading": "Activity",
+        "created": "Invoice created",
+        "sent": "Sent to {{email}}",
+        "overdue": "Payment became overdue",
+        "reminded": "Reminder sent to {{email}}",
+        "paid": "Payment received"
+      },
+      "memo": "Internal memo",
+      "memoHint": "Only your team sees this",
+      "error": {
+        "heading": "This invoice did not load",
+        "message": "Go back to the invoice list and try again."
+      },
+      "notFound": {
+        "heading": "Invoice not found",
+        "message": "It may have been removed, or the link is wrong."
       }
     }
   },

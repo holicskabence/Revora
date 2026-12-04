@@ -57,13 +57,15 @@
           <ul class="compact-list">
             @for (invoice of window.items; track invoice.id) {
               <li>
-                <app-list-row
-                  [name]="invoice.customerName"
-                  [meta]="'invoices.compactMeta' | translate: { number: invoice.number, date: (invoice.dueOn | date: 'MMM d') }"
-                >
-                  <span class="amount">{{ invoice.amount | currency }}</span>
-                  <app-invoice-status-badge [status]="invoice.status" />
-                </app-list-row>
+                <a class="row-link" [routerLink]="['/invoices', invoice.id]">
+                  <app-list-row
+                    [name]="invoice.customerName"
+                    [meta]="'invoices.compactMeta' | translate: { number: invoice.number, date: (invoice.dueOn | date: 'MMM d') }"
+                  >
+                    <span class="amount">{{ invoice.amount | currency }}</span>
+                    <app-invoice-status-badge [status]="invoice.status" />
+                  </app-list-row>
+                </a>
               </li>
             }
           </ul>
@@ -88,7 +90,7 @@
                 @for (invoice of window.items; track invoice.id) {
                   <tr>
                     <td class="nowrap">
-                      <span class="number">{{ invoice.number }}</span>
+                      <a class="number" [routerLink]="['/invoices', invoice.id]">{{ invoice.number }}</a>
                       <span class="cell-meta">{{
                         'invoices.terms' | translate: { days: (invoice.issuedOn | dayCount: invoice.dueOn) }
                       }}</span>

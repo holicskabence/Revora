@@ -1,24 +1,39 @@
-import { formatDate } from '@angular/common';
-import { Component, LOCALE_ID, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, ElementRef, Injector, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { NewInvoiceStatus } from '../../../models/invoice';
+import { map, merge, startWith } from 'rxjs';
+import {
+  DISCOUNT_KINDS,
+  DiscountKind,
+  INVOICE_PAYMENT_OPTIONS,
+  NewInvoiceStatus,
+  PAYMENT_TERMS,
+  PAYMENT_TERM_DAYS,
+} from '../../../models/invoice';
+import { CustomerStoreService } from '../../../services/customer-store.service';
 import { InvoiceStoreService } from '../../../services/invoice-store.service';
-import { dateNotBeforeValidator } from '../../../utils/date-validators';
-import { firstErrorKey } from '../../../utils/form-errors';
+import { SessionStoreService } from '../../../services/session-store.service';
+import { addDays } from '../../../utils/calendar';
+import { visibleErrorKey } from '../../../utils/form-errors';
+import { calculateInvoiceTotals, lineAmount } from '../../../utils/invoice-totals';
+import { TODAY } from '../../../utils/today';
 import { ButtonComponent } from '../../shared/button/button.component';
+import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
 import { FieldComponent } from '../../shared/field/field.component';
 import { InputComponent } from '../../shared/input/input.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PanelComponent } from '../../shared/panel/panel.component';
+import { SegmentOption, SegmentedControlComponent } from '../../shared/segmented-control/segmented-control.component';
+import { SelectComponent } from '../../shared/select/select.component';
+import { InvoiceLineItemsComponent } from '../invoice-line-items/invoice-line-items.component';
+import { InvoicePreviewComponent } from '../invoice-preview/invoice-preview.component';
+import { InvoiceTotalsComponent } from '../invoice-totals/invoice-totals.component';
+import { createInvoiceForm, toInvoiceContent } from './invoice-form';
 
-const ISO_DATE_FORMAT = 'yyyy-MM-dd';
-const PAYMENT_TERM_DAYS = 14;
-const MAX_NAME_LENGTH = 120;
-const MIN_AMOUNT = 0.01;
-
-type InvoiceFormField = 'customerName' | 'customerEmail' | 'amount' | 'issuedOn' | 'dueOn';
+type InvoiceFormField =
+  'customerName' | 'customerEmail' | 'issuedOn' | 'dueOn' | 'reference' | 'discountValue' | 'notes' | 'footer' | 'memo';
 
 @Component({
   selector: 'app-invoice-form-page',
@@ -27,69 +42,146 @@ type InvoiceFormField = 'customerName' | 'customerEmail' | 'amount' | 'issuedOn'
     RouterLink,
     TranslatePipe,
     ButtonComponent,
+    CheckboxComponent,
     FieldComponent,
     InputComponent,
+    InvoiceLineItemsComponent,
+    InvoicePreviewComponent,
+    InvoiceTotalsComponent,
     PageHeaderComponent,
     PanelComponent,
+    SegmentedControlComponent,
+    SelectComponent,
   ],
   templateUrl: './invoice-form-page.component.html',
   styleUrl: './invoice-form-page.component.css',
 })
-export class InvoiceFormPageComponent {
+export class InvoiceFormPageComponent implements OnInit {
   private readonly invoiceStore = inject(InvoiceStoreService);
+  private readonly sessionStore = inject(SessionStoreService);
   private readonly router = inject(Router);
-  private readonly locale = inject(LOCALE_ID);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
+  protected readonly customerStore = inject(CustomerStoreService);
+  protected readonly company = this.sessionStore.company;
+  protected readonly defaults = this.sessionStore.invoiceDefaults;
+  protected readonly paymentTerms = PAYMENT_TERMS;
+  protected readonly paymentOptions = INVOICE_PAYMENT_OPTIONS;
+  protected readonly discountOptions: readonly SegmentOption<DiscountKind>[] = DISCOUNT_KINDS.map(kind => ({
+    value: kind,
+    labelKey: `invoices.editor.discount.${kind}`,
+  }));
   protected readonly saving = signal(false);
   protected readonly submitted = signal(false);
-  protected readonly form = new FormGroup(
-    {
-      customerName: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(MAX_NAME_LENGTH)] }),
-      customerEmail: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-      amount: new FormControl<number | null>(null, { validators: [Validators.required, Validators.min(MIN_AMOUNT)] }),
-      issuedOn: new FormControl(this.isoDate(0), { nonNullable: true, validators: [Validators.required] }),
-      dueOn: new FormControl(this.isoDate(PAYMENT_TERM_DAYS), { nonNullable: true, validators: [Validators.required] }),
-    },
-    { validators: dateNotBeforeValidator('issuedOn', 'dueOn') },
+  protected readonly form = createInvoiceForm(this.defaults(), inject(TODAY));
+
+  private readonly formValue = toSignal(
+    this.form.valueChanges.pipe(
+      startWith(null),
+      map(() => this.form.getRawValue()),
+    ),
+    { requireSync: true },
   );
+  protected readonly number = computed(() => this.invoiceStore.nextNumber(this.defaults().numberPrefix));
+  protected readonly preview = computed(() => toInvoiceContent(this.formValue(), this.number()));
+  protected readonly totals = computed(() => calculateInvoiceTotals(this.preview().lines, this.preview().discount));
+  protected readonly lineAmounts = computed(() => this.preview().lines.map(lineAmount));
+  protected readonly discountKind = computed(() => this.formValue().discountKind);
+  protected readonly isOtherCustomer = computed(() => this.formValue().customerId === '');
+
+  constructor() {
+    const { customerId, issuedOn, paymentTerm } = this.form.controls;
+    customerId.valueChanges.pipe(takeUntilDestroyed()).subscribe(id => this.applyCustomer(id));
+    merge(issuedOn.valueChanges, paymentTerm.valueChanges)
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.syncDueDate());
+  }
+
+  ngOnInit(): void {
+    if (this.invoiceStore.status() === 'idle') {
+      void this.invoiceStore.load();
+    }
+    if (this.customerStore.status() === 'idle') {
+      void this.customerStore.load();
+    }
+  }
 
   protected errorKey(field: InvoiceFormField): string | null {
-    const control = this.form.controls[field];
-    if (!control.touched && !this.submitted()) {
-      return null;
-    }
-    const controlError = firstErrorKey(control, `invoices.form.errors.${field}`);
+    const controlError = visibleErrorKey(this.form.controls[field], `invoices.editor.errors.${field}`, this.submitted());
     if (controlError) {
       return controlError;
     }
-    return field === 'dueOn' && this.form.hasError('dateBefore') ? 'invoices.form.errors.dueOn.dateBefore' : null;
+    return this.formErrorKey(field);
+  }
+
+  protected groupErrorKey(control: AbstractControl, keyPrefix: string): string | null {
+    return visibleErrorKey(control, keyPrefix, this.submitted());
+  }
+
+  protected setDiscountKind(kind: DiscountKind): void {
+    this.form.controls.discountKind.setValue(kind);
   }
 
   protected async save(status: NewInvoiceStatus): Promise<void> {
     this.submitted.set(true);
-    const { amount, ...values } = this.form.getRawValue();
-    if (this.form.invalid || amount === null) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
+      afterNextRender(() => this.focusFirstInvalidField(), { injector: this.injector });
       return;
     }
     this.saving.set(true);
     try {
-      await this.invoiceStore.create({
-        ...values,
-        customerName: values.customerName.trim(),
-        customerEmail: values.customerEmail.trim().toLowerCase(),
-        amount,
-        status,
-      });
-      await this.router.navigateByUrl('/invoices');
+      const invoice = await this.invoiceStore.create({ ...this.preview(), status });
+      await this.router.navigate(['/invoices', invoice.id]);
     } finally {
       this.saving.set(false);
     }
   }
 
-  private isoDate(daysFromToday: number): string {
-    const date = new Date();
-    date.setDate(date.getDate() + daysFromToday);
-    return formatDate(date, ISO_DATE_FORMAT, this.locale);
+  private formErrorKey(field: InvoiceFormField): string | null {
+    if (!this.submitted() && !this.form.controls[field].touched) {
+      return null;
+    }
+    if (field === 'dueOn' && this.form.hasError('dateBefore')) {
+      return 'invoices.editor.errors.dueOn.dateBefore';
+    }
+    if (field === 'discountValue' && this.form.hasError('discountTooHigh')) {
+      return `invoices.editor.errors.discountValue.tooHigh.${this.discountKind()}`;
+    }
+    return null;
+  }
+
+  private focusFirstInvalidField(): void {
+    this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }
+
+  private applyCustomer(customerId: string): void {
+    const customer = this.customerStore.byName().find(candidate => candidate.id === customerId);
+    const { customerName, customerEmail } = this.form.controls;
+    if (customer) {
+      customerName.setValue(customer.name);
+      customerEmail.setValue(customer.email);
+      customerName.disable();
+      customerEmail.disable();
+      return;
+    }
+    customerName.enable();
+    customerEmail.enable();
+    customerName.reset();
+    customerEmail.reset();
+  }
+
+  private syncDueDate(): void {
+    const { issuedOn, paymentTerm, dueOn } = this.form.controls;
+    const term = paymentTerm.value;
+    if (term === 'custom') {
+      dueOn.enable();
+      return;
+    }
+    if (issuedOn.value !== '') {
+      dueOn.setValue(addDays(issuedOn.value, PAYMENT_TERM_DAYS[term]));
+    }
+    dueOn.disable();
   }
 }

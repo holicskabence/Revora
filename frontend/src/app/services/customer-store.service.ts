@@ -26,6 +26,7 @@ export class CustomerStoreService {
   readonly healthFilter = this.list.filter;
   readonly hasFilters = this.list.hasFilters;
   readonly pageWindow = this.list.pageWindow;
+  readonly byName = computed(() => [...this.customersSignal()].sort((first, second) => first.name.localeCompare(second.name)));
   readonly healthCounts = computed(() => countBy(this.customersSignal(), customer => customer.health, EMPTY_HEALTH_COUNTS));
   readonly atRisk = computed(() =>
     this.customersSignal()

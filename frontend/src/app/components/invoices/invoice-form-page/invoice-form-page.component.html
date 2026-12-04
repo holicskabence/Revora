@@ -1,101 +1,251 @@
-<app-page-header [heading]="'invoices.form.title' | translate" [description]="'invoices.form.description' | translate" />
+<app-page-header [heading]="'invoices.editor.title' | translate" [description]="'invoices.editor.description' | translate" />
 
-<app-panel>
-  <form class="form" novalidate [formGroup]="form" (ngSubmit)="save('pending')">
-    <fieldset class="group">
-      <legend class="group-title">{{ 'invoices.form.customerSection' | translate }}</legend>
-      @let nameError = errorKey('customerName');
-      <app-field
-        controlId="invoice-customer-name"
-        [label]="'invoices.form.customerName' | translate"
-        [error]="nameError ? (nameError | translate) : undefined"
-      >
-        <input
-          appInput
-          id="invoice-customer-name"
-          type="text"
-          autocomplete="organization"
-          formControlName="customerName"
-          [attr.aria-invalid]="nameError ? true : null"
-          [attr.aria-describedby]="nameError ? 'invoice-customer-name-error' : null"
-        />
-      </app-field>
-      @let emailError = errorKey('customerEmail');
-      <app-field
-        controlId="invoice-customer-email"
-        [label]="'invoices.form.customerEmail' | translate"
-        [hint]="'invoices.form.customerEmailHint' | translate"
-        [error]="emailError ? (emailError | translate) : undefined"
-      >
-        <input
-          appInput
-          id="invoice-customer-email"
-          type="email"
-          autocomplete="email"
-          formControlName="customerEmail"
-          [attr.aria-invalid]="emailError ? true : null"
-          [attr.aria-describedby]="emailError ? 'invoice-customer-email-error' : 'invoice-customer-email-hint'"
-        />
-      </app-field>
-    </fieldset>
+<form id="invoice-form" class="layout" novalidate [formGroup]="form" (ngSubmit)="save('pending')">
+  <div class="editor">
+    <app-panel [heading]="'invoices.editor.customer.heading' | translate" [subheading]="'invoices.editor.customer.subheading' | translate">
+      <div class="fields">
+        <app-field class="wide" controlId="invoice-customer" [label]="'invoices.editor.customer.select' | translate">
+          <select appSelect id="invoice-customer" formControlName="customerId">
+            <option value="">{{ 'invoices.editor.customer.someoneElse' | translate }}</option>
+            @for (customer of customerStore.byName(); track customer.id) {
+              <option [value]="customer.id">{{ customer.name }}</option>
+            }
+          </select>
+        </app-field>
+        @let nameError = errorKey('customerName');
+        <app-field
+          controlId="invoice-customer-name"
+          [label]="'invoices.editor.customer.name' | translate"
+          [error]="nameError ? (nameError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-customer-name"
+            type="text"
+            autocomplete="organization"
+            formControlName="customerName"
+            [attr.aria-invalid]="nameError ? true : null"
+            [attr.aria-describedby]="nameError ? 'invoice-customer-name-error' : null"
+          />
+        </app-field>
+        @let emailError = errorKey('customerEmail');
+        <app-field
+          controlId="invoice-customer-email"
+          [label]="'invoices.editor.customer.email' | translate"
+          [hint]="(isOtherCustomer() ? 'invoices.editor.customer.emailHint' : 'invoices.editor.customer.fromCustomer') | translate"
+          [error]="emailError ? (emailError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-customer-email"
+            type="email"
+            autocomplete="email"
+            formControlName="customerEmail"
+            [attr.aria-invalid]="emailError ? true : null"
+            [attr.aria-describedby]="emailError ? 'invoice-customer-email-error' : 'invoice-customer-email-hint'"
+          />
+        </app-field>
+      </div>
+    </app-panel>
 
-    <fieldset class="group">
-      <legend class="group-title">{{ 'invoices.form.billingSection' | translate }}</legend>
-      @let amountError = errorKey('amount');
-      <app-field
-        controlId="invoice-amount"
-        [label]="'invoices.form.amount' | translate"
-        [error]="amountError ? (amountError | translate) : undefined"
-      >
-        <input
-          appInput
-          id="invoice-amount"
-          type="number"
-          inputmode="decimal"
-          min="0.01"
-          step="0.01"
-          formControlName="amount"
-          [attr.aria-invalid]="amountError ? true : null"
-          [attr.aria-describedby]="amountError ? 'invoice-amount-error' : null"
-        />
-      </app-field>
-      @let issuedError = errorKey('issuedOn');
-      <app-field
-        controlId="invoice-issued-on"
-        [label]="'invoices.form.issuedOn' | translate"
-        [error]="issuedError ? (issuedError | translate) : undefined"
-      >
-        <input
-          appInput
-          id="invoice-issued-on"
-          type="date"
-          formControlName="issuedOn"
-          [attr.aria-invalid]="issuedError ? true : null"
-          [attr.aria-describedby]="issuedError ? 'invoice-issued-on-error' : null"
-        />
-      </app-field>
-      @let dueError = errorKey('dueOn');
-      <app-field
-        controlId="invoice-due-on"
-        [label]="'invoices.form.dueOn' | translate"
-        [hint]="'invoices.form.dueOnHint' | translate"
-        [error]="dueError ? (dueError | translate) : undefined"
-      >
-        <input
-          appInput
-          id="invoice-due-on"
-          type="date"
-          formControlName="dueOn"
-          [attr.aria-invalid]="dueError ? true : null"
-          [attr.aria-describedby]="dueError ? 'invoice-due-on-error' : 'invoice-due-on-hint'"
-        />
-      </app-field>
-    </fieldset>
+    <app-panel [heading]="'invoices.editor.details.heading' | translate" [subheading]="'invoices.editor.details.subheading' | translate">
+      <div class="fields">
+        <app-field
+          controlId="invoice-number"
+          [label]="'invoices.editor.details.number' | translate"
+          [hint]="'invoices.editor.details.numberHint' | translate"
+        >
+          <input appInput id="invoice-number" type="text" readonly aria-describedby="invoice-number-hint" [value]="number()" />
+        </app-field>
+        @let referenceError = errorKey('reference');
+        <app-field
+          controlId="invoice-reference"
+          [label]="'invoices.editor.details.reference' | translate"
+          [hint]="'invoices.editor.details.referenceHint' | translate"
+          [error]="referenceError ? (referenceError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-reference"
+            type="text"
+            formControlName="reference"
+            [attr.aria-invalid]="referenceError ? true : null"
+            [attr.aria-describedby]="referenceError ? 'invoice-reference-error' : 'invoice-reference-hint'"
+          />
+        </app-field>
+        @let issuedError = errorKey('issuedOn');
+        <app-field
+          controlId="invoice-issued-on"
+          [label]="'invoices.editor.details.issuedOn' | translate"
+          [error]="issuedError ? (issuedError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-issued-on"
+            type="date"
+            formControlName="issuedOn"
+            [attr.aria-invalid]="issuedError ? true : null"
+            [attr.aria-describedby]="issuedError ? 'invoice-issued-on-error' : null"
+          />
+        </app-field>
+        <app-field controlId="invoice-payment-term" [label]="'invoices.editor.details.paymentTerm' | translate">
+          <select appSelect id="invoice-payment-term" formControlName="paymentTerm">
+            @for (term of paymentTerms; track term) {
+              <option [value]="term">{{ 'invoices.paymentTerm.' + term | translate }}</option>
+            }
+          </select>
+        </app-field>
+        @let dueError = errorKey('dueOn');
+        <app-field
+          controlId="invoice-due-on"
+          [label]="'invoices.editor.details.dueOn' | translate"
+          [hint]="'invoices.editor.details.dueOnHint' | translate"
+          [error]="dueError ? (dueError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-due-on"
+            type="date"
+            formControlName="dueOn"
+            [attr.aria-invalid]="dueError ? true : null"
+            [attr.aria-describedby]="dueError ? 'invoice-due-on-error' : 'invoice-due-on-hint'"
+          />
+        </app-field>
+      </div>
+    </app-panel>
 
+    <app-panel [heading]="'invoices.editor.lines.heading' | translate" [subheading]="'invoices.editor.lines.subheading' | translate">
+      <app-invoice-line-items
+        [lines]="form.controls.lines"
+        [amounts]="lineAmounts()"
+        [defaultTaxRate]="defaults().taxRate"
+        [submitted]="submitted()"
+      />
+      <div class="pricing-summary">
+        @let discountError = errorKey('discountValue');
+        <div class="discount">
+          <app-field
+            controlId="invoice-discount"
+            [label]="'invoices.editor.discount.label' | translate"
+            [error]="discountError ? (discountError | translate) : undefined"
+          >
+            <div class="discount-inputs">
+              <app-segmented-control
+                [label]="'invoices.editor.discount.kind' | translate"
+                [options]="discountOptions"
+                [value]="discountKind()"
+                (valueChange)="setDiscountKind($event)"
+              />
+              <input
+                appInput
+                id="invoice-discount"
+                class="discount-value"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                formControlName="discountValue"
+                [attr.aria-invalid]="discountError ? true : null"
+                [attr.aria-describedby]="discountError ? 'invoice-discount-error' : null"
+              />
+            </div>
+          </app-field>
+        </div>
+        <app-invoice-totals class="totals" [totals]="totals()" [discount]="preview().discount" />
+      </div>
+    </app-panel>
+
+    <app-panel [heading]="'invoices.editor.payment.heading' | translate" [subheading]="'invoices.editor.payment.subheading' | translate">
+      @let paymentGroup = form.controls.paymentOptions;
+      @let paymentError = groupErrorKey(paymentGroup, 'invoices.editor.errors.paymentOptions');
+      <fieldset class="choices" formGroupName="paymentOptions" [attr.aria-describedby]="paymentError ? 'invoice-payment-error' : null">
+        <legend class="choices-legend">{{ 'invoices.editor.payment.methods' | translate }}</legend>
+        @for (option of paymentOptions; track option) {
+          <label class="choice">
+            <input appCheckbox type="checkbox" [formControlName]="option" [attr.aria-invalid]="paymentError ? true : null" />
+            <span class="choice-text">
+              <span class="choice-label">{{ 'invoices.paymentOption.' + option | translate }}</span>
+              <span class="choice-hint">{{ 'invoices.editor.payment.hint.' + option | translate }}</span>
+            </span>
+          </label>
+        }
+        @if (paymentError) {
+          <p id="invoice-payment-error" class="error" role="alert">{{ paymentError | translate }}</p>
+        }
+      </fieldset>
+      <label class="choice switch-row">
+        <span class="choice-text">
+          <span class="choice-label">{{ 'invoices.editor.payment.reminders' | translate }}</span>
+          <span class="choice-hint">{{ 'invoices.editor.payment.remindersHint' | translate }}</span>
+        </span>
+        <input appCheckbox type="checkbox" appearance="switch" formControlName="remindersEnabled" />
+      </label>
+    </app-panel>
+
+    <app-panel [heading]="'invoices.editor.notes.heading' | translate" [subheading]="'invoices.editor.notes.subheading' | translate">
+      <div class="fields">
+        @let notesError = errorKey('notes');
+        <app-field
+          class="wide"
+          controlId="invoice-notes"
+          [label]="'invoices.editor.notes.notes' | translate"
+          [hint]="'invoices.editor.notes.notesHint' | translate"
+          [error]="notesError ? (notesError | translate) : undefined"
+        >
+          <textarea
+            appInput
+            id="invoice-notes"
+            rows="3"
+            formControlName="notes"
+            [attr.aria-invalid]="notesError ? true : null"
+            [attr.aria-describedby]="notesError ? 'invoice-notes-error' : 'invoice-notes-hint'"
+          ></textarea>
+        </app-field>
+        @let footerError = errorKey('footer');
+        <app-field
+          class="wide"
+          controlId="invoice-footer"
+          [label]="'invoices.editor.notes.footer' | translate"
+          [hint]="'invoices.editor.notes.footerHint' | translate"
+          [error]="footerError ? (footerError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="invoice-footer"
+            type="text"
+            formControlName="footer"
+            [attr.aria-invalid]="footerError ? true : null"
+            [attr.aria-describedby]="footerError ? 'invoice-footer-error' : 'invoice-footer-hint'"
+          />
+        </app-field>
+        @let memoError = errorKey('memo');
+        <app-field
+          class="wide"
+          controlId="invoice-memo"
+          [label]="'invoices.editor.notes.memo' | translate"
+          [hint]="'invoices.editor.notes.memoHint' | translate"
+          [error]="memoError ? (memoError | translate) : undefined"
+        >
+          <textarea
+            appInput
+            id="invoice-memo"
+            rows="2"
+            formControlName="memo"
+            [attr.aria-invalid]="memoError ? true : null"
+            [attr.aria-describedby]="memoError ? 'invoice-memo-error' : 'invoice-memo-hint'"
+          ></textarea>
+        </app-field>
+      </div>
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'invoices.editor.preview' | translate">
+    <p class="preview-label">{{ 'invoices.editor.preview' | translate }}</p>
+    <app-invoice-preview [invoice]="preview()" [company]="company()" />
     <div class="actions">
-      <a appButton variant="ghost" routerLink="/invoices">{{ 'invoices.form.cancel' | translate }}</a>
-      <button appButton type="button" [disabled]="saving()" (click)="save('draft')">{{ 'invoices.form.saveDraft' | translate }}</button>
-      <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'invoices.form.createAndSend' | translate }}</button>
+      <a appButton variant="ghost" routerLink="/invoices">{{ 'invoices.editor.cancel' | translate }}</a>
+      <button appButton type="button" [disabled]="saving()" (click)="save('draft')">{{ 'invoices.editor.saveDraft' | translate }}</button>
+      <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'invoices.editor.createAndSend' | translate }}</button>
     </div>
-  </form>
-</app-panel>
+  </aside>
+</form>

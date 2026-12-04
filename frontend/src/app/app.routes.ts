@@ -26,9 +26,15 @@ export const routes: Routes = [
       },
       {
         path: 'invoices/new',
-        title: 'invoices.form.title',
+        title: 'invoices.editor.title',
         loadComponent: () =>
           import('./components/invoices/invoice-form-page/invoice-form-page.component').then(m => m.InvoiceFormPageComponent),
+      },
+      {
+        path: 'invoices/:id',
+        title: 'invoices.detail.title',
+        loadComponent: () =>
+          import('./components/invoices/invoice-detail-page/invoice-detail-page.component').then(m => m.InvoiceDetailPageComponent),
       },
       {
         path: 'subscriptions',
