@@ -30,4 +30,22 @@ describe('RelativeDayPipe', () => {
 
     expect(text).toBe('today');
   });
+
+  it('transform_FiveMonthsAhead_SaysInMonths', () => {
+    const text = pipe.transform('2027-05-19');
+
+    expect(text).toBe('in 5 months');
+  });
+
+  it('transform_AYearAhead_SaysNextYear', () => {
+    const text = pipe.transform('2027-12-02');
+
+    expect(text).toBe('next year');
+  });
+
+  it('transform_SeventyDaysAgo_SaysMonthsAgo', () => {
+    const text = pipe.transform('2026-09-25');
+
+    expect(text).toBe('2 months ago');
+  });
 });

@@ -1,25 +1,26 @@
-.interval,
 .muted {
   color: var(--clr-text-muted);
 }
 
-.interval {
-  display: block;
-  font-size: var(--font-size-xs);
-}
-
+.col-payment,
 .col-started,
 .col-renews {
   display: none;
 }
 
-@container (min-width: 48rem) {
+@container (min-width: 40rem) {
   .col-renews {
     display: table-cell;
   }
 }
 
-@container (min-width: 60rem) {
+@container (min-width: 52rem) {
+  .col-payment {
+    display: table-cell;
+  }
+}
+
+@container (min-width: 64rem) {
   .col-started {
     display: table-cell;
   }

@@ -255,6 +255,13 @@
     "showPastDue": "Show past due",
     "compactMeta": "{{plan}} · {{interval}}",
     "noRenewal": "Ended",
+    "trialEnds": "Trial ends {{relative}}",
+    "chargeFailed": "Last charge failed",
+    "paymentMethod": {
+      "card": "Card ending {{last4}}",
+      "bankDebit": "Bank debit ending {{last4}}",
+      "invoice": "Pays by invoice"
+    },
     "state": {
       "active": "Active",
       "trialing": "Trialing",
@@ -278,13 +285,28 @@
       }
     },
     "table": {
-      "caption": "Subscriptions with plan, MRR, start, renewal and state",
+      "caption": "Subscriptions with plan, MRR, payment method, start, renewal and state",
       "customer": "Customer",
       "plan": "Plan",
       "mrr": "MRR",
+      "payment": "Payment",
       "started": "Started",
       "renews": "Renews",
       "state": "State"
+    },
+    "aside": "Plan mix and upcoming renewals",
+    "planMix": {
+      "heading": "MRR by plan",
+      "subheading": "Active and past due subscriptions",
+      "caption": "Across {{count}} paying subscriptions"
+    },
+    "renewals": {
+      "heading": "Upcoming renewals",
+      "subheading": "{{count}} in the next 30 days",
+      "meta": "{{plan}} · {{interval}}",
+      "trialMeta": "{{plan}} · trial ends",
+      "emptyHeading": "No renewals this month",
+      "emptyMessage": "Subscriptions that renew or end a trial in the next 30 days show up here."
     },
     "error": {
       "heading": "Subscriptions did not load",

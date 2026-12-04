@@ -12,7 +12,7 @@ import { MrrOverviewComponent } from '../mrr-overview/mrr-overview.component';
 import { OverdueTipComponent } from '../overdue-tip/overdue-tip.component';
 import { PaymentListComponent } from '../payment-list/payment-list.component';
 import { PayoutAccountComponent } from '../payout-account/payout-account.component';
-import { PlanRevenueComponent } from '../plan-revenue/plan-revenue.component';
+import { PlanRevenueComponent } from '../../shared/plan-revenue/plan-revenue.component';
 import { RevenueTargetComponent } from '../revenue-target/revenue-target.component';
 
 @Component({
