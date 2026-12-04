@@ -25,6 +25,7 @@ function aCreateRequest(overrides: Partial<CreateInvoiceRequest> = {}): CreateIn
     customerId: null,
     customerName: 'Orbit Freight',
     customerEmail: 'ap@orbitfreight.co',
+    billTo: null,
     issuedOn: '2026-12-03',
     paymentTerm: 'net14',
     dueOn: '2026-12-17',

@@ -1,4 +1,28 @@
-<app-page-header [heading]="'customers.title' | translate" [description]="'customers.description' | translate" />
+<app-page-header [heading]="'customers.title' | translate" [description]="'customers.description' | translate">
+  <a appButton variant="primary" routerLink="/customers/new">
+    <svg lucideUserPlus aria-hidden="true"></svg>
+    {{ 'customers.add' | translate }}
+  </a>
+</app-page-header>
+
+@if (customerStore.lastCreated(); as created) {
+  <app-notice>
+    {{ 'customers.createdNotice' | translate: { name: created.name } }}
+    <a noticeAction appButton size="sm" routerLink="/invoices/new" [queryParams]="{ customer: created.id }">
+      {{ 'customers.createInvoice' | translate }}
+    </a>
+    <button
+      noticeAction
+      appIconButton
+      type="button"
+      variant="ghost"
+      [label]="'customers.dismiss' | translate"
+      (click)="customerStore.dismissLastCreated()"
+    >
+      <svg lucideX aria-hidden="true"></svg>
+    </button>
+  </app-notice>
+}
 
 <div class="layout">
   <app-panel>

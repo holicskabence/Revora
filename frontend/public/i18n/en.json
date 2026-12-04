@@ -113,6 +113,87 @@
     "empty": {
       "heading": "No customers yet",
       "message": "Customers appear here when they start their first subscription."
+    },
+    "add": "Add customer",
+    "createdNotice": "{{name}} was added. You can invoice them right away.",
+    "createInvoice": "Create invoice",
+    "dismiss": "Dismiss",
+    "form": {
+      "title": "Add customer",
+      "description": "Add the company you bill, who to contact and the plan they start on.",
+      "company": "Company",
+      "companyHint": "The account you invoice",
+      "contact": "Contact and address",
+      "contactHint": "Printed on their invoices",
+      "subscription": "Subscription",
+      "subscriptionHint": "The plan and billing interval they start on",
+      "notesHeading": "Notes",
+      "notesHint": "Only your team sees these",
+      "name": "Company name",
+      "email": "Billing email",
+      "taxId": "Tax ID",
+      "contactName": "Contact person",
+      "phone": "Phone",
+      "street": "Street address",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "plan": "Plan",
+      "seats": "Seats",
+      "interval": "Billing interval",
+      "notes": "Internal notes",
+      "hints": {
+        "email": "Invoices and reminders go to this address.",
+        "taxId": "Optional. Printed on invoices."
+      },
+      "summary": "Summary",
+      "summaryHint": "What this customer adds",
+      "namePlaceholder": "Company name",
+      "emailPlaceholder": "No email yet",
+      "mrr": "Monthly recurring revenue",
+      "billing": "Billing",
+      "cancel": "Cancel",
+      "save": "Add customer",
+      "errors": {
+        "name": {
+          "required": "Enter the company name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com.",
+          "taken": "Another customer already uses this email."
+        },
+        "taxId": {
+          "maxlength": "Keep the tax ID under 40 characters."
+        },
+        "contactName": {
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "phone": {
+          "maxlength": "Keep the phone number under 40 characters."
+        },
+        "street": {
+          "maxlength": "Keep the address under 120 characters."
+        },
+        "postalCode": {
+          "maxlength": "Keep the postal code under 20 characters."
+        },
+        "city": {
+          "maxlength": "Keep the city under 80 characters."
+        },
+        "country": {
+          "maxlength": "Keep the country under 80 characters."
+        },
+        "seats": {
+          "required": "Enter the number of seats.",
+          "min": "Enter at least 1 seat.",
+          "pattern": "Enter a whole number of seats."
+        },
+        "notes": {
+          "maxlength": "Keep the notes under 1,000 characters."
+        }
+      }
     }
   },
   "settings": {
@@ -706,7 +787,8 @@
       "amountDue": "Amount due by {{date}}",
       "payWith": "Pay with",
       "notes": "Notes",
-      "bankAccount": "Bank account {{account}}"
+      "bankAccount": "Bank account {{account}}",
+      "attention": "Attn. {{name}}"
     },
     "editor": {
       "title": "New invoice",

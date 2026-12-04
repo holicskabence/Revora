@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Customer, CustomerHealth, CustomerHealthFilter } from '../models/customer';
+import { CreateCustomerRequest, Customer, CustomerHealth, CustomerHealthFilter } from '../models/customer';
 import { LoadStatus } from '../models/load-status';
 import { countBy } from '../utils/count-by';
 import { FilteredList } from '../utils/filtered-list';
@@ -14,6 +14,7 @@ export class CustomerStoreService {
   private readonly customerApi = inject(CustomerApiService);
   private readonly customersSignal = signal<readonly Customer[]>([]);
   private readonly statusSignal = signal<LoadStatus>('idle');
+  private readonly lastCreatedSignal = signal<Customer | null>(null);
   private readonly list = new FilteredList<Customer, CustomerHealthFilter>(this.customersSignal, {
     allFilter: 'all',
     pageSize: PAGE_SIZE,
@@ -22,10 +23,12 @@ export class CustomerStoreService {
   });
 
   readonly status = this.statusSignal.asReadonly();
+  readonly lastCreated = this.lastCreatedSignal.asReadonly();
   readonly query = this.list.query;
   readonly healthFilter = this.list.filter;
   readonly hasFilters = this.list.hasFilters;
   readonly pageWindow = this.list.pageWindow;
+  readonly takenEmails = computed(() => new Set(this.customersSignal().map(customer => customer.email.toLowerCase())));
   readonly byName = computed(() => [...this.customersSignal()].sort((first, second) => first.name.localeCompare(second.name)));
   readonly healthCounts = computed(() => countBy(this.customersSignal(), customer => customer.health, EMPTY_HEALTH_COUNTS));
   readonly atRisk = computed(() =>
@@ -43,6 +46,17 @@ export class CustomerStoreService {
     } catch {
       this.statusSignal.set('failed');
     }
+  }
+
+  async create(request: CreateCustomerRequest): Promise<Customer> {
+    const customer = await firstValueFrom(this.customerApi.create(request));
+    this.customersSignal.update(customers => [customer, ...customers]);
+    this.lastCreatedSignal.set(customer);
+    return customer;
+  }
+
+  dismissLastCreated(): void {
+    this.lastCreatedSignal.set(null);
   }
 
   setQuery(query: string): void {

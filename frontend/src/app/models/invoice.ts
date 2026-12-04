@@ -1,3 +1,5 @@
+import { BillingDetails } from './customer';
+
 export const INVOICE_STATUSES = ['draft', 'pending', 'paid', 'overdue'] as const;
 export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
 
@@ -60,6 +62,7 @@ export interface InvoiceContent {
   readonly customerId: string | null;
   readonly customerName: string;
   readonly customerEmail: string;
+  readonly billTo: BillingDetails | null;
   readonly issuedOn: string;
   readonly paymentTerm: PaymentTerm;
   readonly dueOn: string;

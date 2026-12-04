@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, OnInit, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -84,11 +84,17 @@ export class InvoiceFormPageComponent implements OnInit {
     { requireSync: true },
   );
   protected readonly number = computed(() => this.invoiceStore.nextNumber(this.defaults().numberPrefix));
-  protected readonly preview = computed(() => toInvoiceContent(this.formValue(), this.number()));
+  private readonly selectedCustomer = computed(() => {
+    const customerId = this.formValue().customerId;
+    return this.customerStore.byName().find(customer => customer.id === customerId) ?? null;
+  });
+  protected readonly preview = computed(() => toInvoiceContent(this.formValue(), this.number(), this.selectedCustomer()?.billing ?? null));
   protected readonly totals = computed(() => calculateInvoiceTotals(this.preview().lines, this.preview().discount));
   protected readonly lineAmounts = computed(() => this.preview().lines.map(lineAmount));
   protected readonly discountKind = computed(() => this.formValue().discountKind);
   protected readonly isOtherCustomer = computed(() => this.formValue().customerId === '');
+
+  readonly customer = input<string>();
 
   constructor() {
     const { customerId, issuedOn, paymentTerm } = this.form.controls;
@@ -102,9 +108,7 @@ export class InvoiceFormPageComponent implements OnInit {
     if (this.invoiceStore.status() === 'idle') {
       void this.invoiceStore.load();
     }
-    if (this.customerStore.status() === 'idle') {
-      void this.customerStore.load();
-    }
+    void this.preselectCustomer();
   }
 
   protected errorKey(field: InvoiceFormField): string | null {
@@ -150,6 +154,16 @@ export class InvoiceFormPageComponent implements OnInit {
       return `invoices.editor.errors.discountValue.tooHigh.${this.discountKind()}`;
     }
     return null;
+  }
+
+  private async preselectCustomer(): Promise<void> {
+    if (this.customerStore.status() === 'idle') {
+      await this.customerStore.load();
+    }
+    const customerId = this.customer();
+    if (customerId) {
+      this.form.controls.customerId.setValue(customerId);
+    }
   }
 
   private focusFirstInvalidField(): void {

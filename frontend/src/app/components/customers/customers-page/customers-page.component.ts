@@ -1,5 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LucideUserPlus, LucideX } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CUSTOMER_HEALTHS, CustomerHealth } from '../../../models/customer';
 import { ChangeRatioPipe } from '../../../pipes/change-ratio.pipe';
@@ -7,8 +9,10 @@ import { CustomerStoreService } from '../../../services/customer-store.service';
 import { buildFilterOptions } from '../../../utils/filter-options';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
+import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
 import { ListFiltersComponent } from '../../shared/list-filters/list-filters.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { NoticeComponent } from '../../shared/notice/notice.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { PanelComponent } from '../../shared/panel/panel.component';
@@ -32,13 +36,18 @@ const HEALTH_COLORS: Readonly<Record<CustomerHealth, string>> = {
     ChangeRatioPipe,
     CurrencyPipe,
     DatePipe,
+    RouterLink,
     TranslatePipe,
+    LucideUserPlus,
+    LucideX,
     AttentionListComponent,
     ButtonComponent,
     CustomerHealthBadgeComponent,
     EmptyStateComponent,
+    IconButtonComponent,
     ListFiltersComponent,
     ListRowComponent,
+    NoticeComponent,
     PageHeaderComponent,
     PaginationComponent,
     PanelComponent,

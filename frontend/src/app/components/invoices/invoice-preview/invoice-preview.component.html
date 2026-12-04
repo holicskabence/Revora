@@ -33,8 +33,25 @@
       } @else {
         <strong class="placeholder">{{ 'invoices.preview.customerPlaceholder' | translate }}</strong>
       }
+      @if (doc.billTo; as billTo) {
+        @if (billTo.contactName) {
+          <span>{{ 'invoices.preview.attention' | translate: { name: billTo.contactName } }}</span>
+        }
+        @if (billTo.street) {
+          <span>{{ billTo.street }}</span>
+        }
+        @if (billTo.postalCode || billTo.city) {
+          <span>{{ billTo.postalCode }} {{ billTo.city }}</span>
+        }
+        @if (billTo.country) {
+          <span>{{ billTo.country }}</span>
+        }
+      }
       @if (doc.customerEmail) {
         <span>{{ doc.customerEmail }}</span>
+      }
+      @if (doc.billTo?.taxId; as taxId) {
+        <span>{{ 'invoices.preview.taxId' | translate: { taxId } }}</span>
       }
     </address>
   </section>

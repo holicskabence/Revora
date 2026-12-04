@@ -20,6 +20,12 @@ export const routes: Routes = [
         loadComponent: () => import('./components/customers/customers-page/customers-page.component').then(m => m.CustomersPageComponent),
       },
       {
+        path: 'customers/new',
+        title: 'customers.form.title',
+        loadComponent: () =>
+          import('./components/customers/customer-form-page/customer-form-page.component').then(m => m.CustomerFormPageComponent),
+      },
+      {
         path: 'invoices',
         title: 'invoices.title',
         loadComponent: () => import('./components/invoices/invoices-page/invoices-page.component').then(m => m.InvoicesPageComponent),

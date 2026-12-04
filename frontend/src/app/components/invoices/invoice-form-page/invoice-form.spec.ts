@@ -58,7 +58,7 @@ describe('toInvoiceContent', () => {
     const form = aFilledForm();
     form.patchValue({ customerEmail: '  AP@OrbitFreight.co ', paymentOptions: { card: false, bankTransfer: true, directDebit: true } });
 
-    const content = toInvoiceContent(form.getRawValue(), 'INV-2026-0149');
+    const content = toInvoiceContent(form.getRawValue(), 'INV-2026-0149', null);
 
     expect(content.customerEmail).toBe('ap@orbitfreight.co');
     expect(content.paymentOptions).toEqual(['bankTransfer', 'directDebit']);
@@ -70,7 +70,7 @@ describe('toInvoiceContent', () => {
     form.controls.lines.push(createLineForm({ quantity: undefined }));
     form.controls.lines.at(1).patchValue({ quantity: null, unitPrice: null, taxRate: null });
 
-    const content = toInvoiceContent(form.getRawValue(), 'INV-2026-0149');
+    const content = toInvoiceContent(form.getRawValue(), 'INV-2026-0149', null);
 
     expect(content.lines[1]).toEqual({ description: '', quantity: 0, unitPrice: 0, taxRate: 0 });
   });

@@ -1,4 +1,5 @@
 import { FormArray, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { BillingDetails } from '../../../models/customer';
 import {
   DiscountKind,
   INVOICE_PAYMENT_OPTIONS,
@@ -81,12 +82,13 @@ export function createInvoiceForm(defaults: InvoiceDefaults, issuedOn: string) {
   return form;
 }
 
-export function toInvoiceContent(value: InvoiceFormValue, number: string): InvoiceContent {
+export function toInvoiceContent(value: InvoiceFormValue, number: string, billTo: BillingDetails | null): InvoiceContent {
   return {
     number,
     customerId: value.customerId === '' ? null : value.customerId,
     customerName: value.customerName.trim(),
     customerEmail: value.customerEmail.trim().toLowerCase(),
+    billTo,
     issuedOn: value.issuedOn,
     paymentTerm: value.paymentTerm,
     dueOn: value.dueOn,

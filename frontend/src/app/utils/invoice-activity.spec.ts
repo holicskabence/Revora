@@ -8,6 +8,7 @@ function anInvoiceDocument(overrides: Partial<InvoiceDocument> = {}): InvoiceDoc
     customerId: null,
     customerName: 'Orbit Freight',
     customerEmail: 'ap@orbitfreight.co',
+    billTo: null,
     amount: 149,
     issuedOn: '2026-11-01',
     paymentTerm: 'net14',

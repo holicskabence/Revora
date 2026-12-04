@@ -1,5 +1,6 @@
 import { Invoice, InvoiceDocument, PAYMENT_TERMS, PAYMENT_TERM_DAYS, PaymentTerm } from '../models/invoice';
 import { addDays, daysBetween } from '../utils/calendar';
+import { CUSTOMERS_MOCK } from './customers.mock';
 import { INVOICE_DEFAULTS_MOCK } from './user.mock';
 
 const PAID_AFTER_DAYS = 3;
@@ -372,9 +373,11 @@ export const INVOICES_MOCK: readonly Invoice[] = [
 export const INVOICE_DOCUMENTS_MOCK: readonly InvoiceDocument[] = INVOICES_MOCK.map(toDocument);
 
 function toDocument(invoice: Invoice): InvoiceDocument {
+  const customer = CUSTOMERS_MOCK.find(candidate => candidate.name === invoice.customerName);
   return {
     ...invoice,
-    customerId: null,
+    customerId: customer?.id ?? null,
+    billTo: customer?.billing ?? null,
     paymentTerm: paymentTermFor(daysBetween(invoice.issuedOn, invoice.dueOn)),
     reference: '',
     lines: [
