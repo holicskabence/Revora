@@ -1,7 +1,9 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideCircleAlert } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
+import { isSubscriptionPlan } from '../../../models/plan';
 import { SUBSCRIPTION_STATES } from '../../../models/subscription';
 import { RelativeDayPipe } from '../../../pipes/relative-day.pipe';
 import { SubscriptionStoreService } from '../../../services/subscription-store.service';
@@ -14,6 +16,7 @@ import { NoticeComponent } from '../../shared/notice/notice.component';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { PanelComponent } from '../../shared/panel/panel.component';
+import { PLAN_COLORS } from '../../shared/plan-colors';
 import { PlanRevenueComponent } from '../../shared/plan-revenue/plan-revenue.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TableComponent } from '../../shared/table/table.component';
@@ -29,6 +32,7 @@ const RENEWAL_LIST_LIMIT = 6;
     CurrencyPipe,
     DatePipe,
     RelativeDayPipe,
+    RouterLink,
     TranslatePipe,
     LucideCircleAlert,
     ButtonComponent,
@@ -49,8 +53,11 @@ const RENEWAL_LIST_LIMIT = 6;
   styleUrls: ['../../shared/page-layout.css', '../../shared/list-page.css', './subscriptions-page.component.css'],
 })
 export class SubscriptionsPageComponent implements OnInit {
+  readonly plan = input<string>();
+
   protected readonly subscriptionStore = inject(SubscriptionStoreService);
   protected readonly skeletonRows = SKELETON_ROWS;
+  protected readonly planColors = PLAN_COLORS;
   protected readonly stateOptions = computed(() =>
     buildFilterOptions(SUBSCRIPTION_STATES, this.subscriptionStore.stateCounts(), 'subscriptions.filters.option'),
   );
@@ -60,6 +67,13 @@ export class SubscriptionsPageComponent implements OnInit {
   protected readonly renewals = computed(() =>
     this.isLoaded() ? this.subscriptionStore.upcomingRenewals().slice(0, RENEWAL_LIST_LIMIT) : null,
   );
+
+  constructor() {
+    effect(() => {
+      const plan = this.plan();
+      this.subscriptionStore.setPlanFilter(isSubscriptionPlan(plan) ? plan : null);
+    });
+  }
 
   ngOnInit(): void {
     if (this.subscriptionStore.status() !== 'loaded') {

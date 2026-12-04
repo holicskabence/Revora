@@ -103,4 +103,25 @@ describe('SubscriptionStoreService', () => {
       { plan: 'enterprise', mrr: 0 },
     ]);
   });
+
+  it('setPlanFilter_Growth_KeepsOnlyGrowthSubscriptionsAndCountsThem', async () => {
+    api.subscriptions = () => of([aSubscription({ id: 'a', plan: 'growth' }), aSubscription({ id: 'b', plan: 'scale', state: 'pastDue' })]);
+    await store.load();
+
+    store.setPlanFilter('growth');
+
+    expect(store.pageWindow().items.map(subscription => subscription.id)).toEqual(['a']);
+    expect(store.stateCounts().pastDue).toBe(0);
+  });
+
+  it('clearFilters_PlanFilterSet_ShowsEveryPlanAgain', async () => {
+    api.subscriptions = () => of([aSubscription({ id: 'a', plan: 'growth' }), aSubscription({ id: 'b', plan: 'scale' })]);
+    await store.load();
+    store.setPlanFilter('growth');
+
+    store.clearFilters();
+
+    expect(store.pageWindow().total).toBe(2);
+    expect(store.hasFilters()).toBe(false);
+  });
 });

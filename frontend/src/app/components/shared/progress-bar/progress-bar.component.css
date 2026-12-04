@@ -16,7 +16,7 @@
   inline-size: calc(var(--progress) * 1%);
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--clr-chart-1);
+  background-color: var(--progress-color, var(--clr-chart-1));
   background-image: var(--hatch-image);
   transition: inline-size var(--duration-data) var(--ease-out);
 }

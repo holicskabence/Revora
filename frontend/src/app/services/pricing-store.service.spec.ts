@@ -22,8 +22,10 @@ function anAddOn(overrides: Partial<AddOn> = {}): AddOn {
 }
 
 class FakePricingApi {
+  plans: readonly PricingPlan[] = [aPlan()];
+
   getPlans(): Observable<readonly PricingPlan[]> {
-    return of([aPlan()]);
+    return of(this.plans);
   }
 
   getComparison(): Observable<readonly PlanComparisonGroup[]> {
@@ -40,17 +42,19 @@ class FakePricingApi {
 }
 
 describe('PricingStoreService', () => {
+  let pricingApi: FakePricingApi;
   let store: PricingStoreService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [{ provide: PricingApiService, useClass: FakePricingApi }] });
+    pricingApi = new FakePricingApi();
+    TestBed.configureTestingModule({ providers: [{ provide: PricingApiService, useValue: pricingApi }] });
     store = TestBed.inject(PricingStoreService);
   });
 
   it('planCards_Monthly_ShowsTheMonthlyPrice', async () => {
     await store.load();
 
-    expect(store.planCards()[0].price).toEqual({ perMonth: 149, billedAmount: 149 });
+    expect(store.planCards()[0].price).toEqual(expect.objectContaining({ perMonth: 149, billedAmount: 149 }));
   });
 
   it('setInterval_Yearly_RepricesEveryPlan', async () => {
@@ -58,7 +62,7 @@ describe('PricingStoreService', () => {
 
     store.setInterval('yearly');
 
-    expect(store.planCards()[0].price).toEqual({ perMonth: 124, billedAmount: 1490 });
+    expect(store.planCards()[0].price).toEqual(expect.objectContaining({ perMonth: 124, billedAmount: 1490 }));
   });
 
   it('setInterval_Yearly_RepricesEveryAddOn', async () => {
@@ -66,6 +70,30 @@ describe('PricingStoreService', () => {
 
     store.setInterval('yearly');
 
-    expect(store.addOnCards()[0].price).toEqual({ perMonth: 10, billedAmount: 120 });
+    expect(store.addOnCards()[0].price).toEqual(expect.objectContaining({ perMonth: 10, billedAmount: 120 }));
+  });
+
+  it('planCards_TwoPlans_SharesTheSubscribers', async () => {
+    pricingApi.plans = [aPlan({ id: 'starter', subscriberCount: 30 }), aPlan({ id: 'growth', subscriberCount: 10 })];
+
+    await store.load();
+
+    expect(store.planCards().map(plan => plan.subscriberShare)).toEqual([0.75, 0.25]);
+  });
+
+  it('mostPopularPlan_MostSubscribersOnStarter_ReturnsStarter', async () => {
+    pricingApi.plans = [aPlan({ id: 'starter', subscriberCount: 30, mrr: 900 }), aPlan({ id: 'scale', subscriberCount: 10, mrr: 3990 })];
+
+    await store.load();
+
+    expect(store.mostPopularPlan()).toBe('starter');
+  });
+
+  it('topRevenuePlan_HighestMrrOnScale_ReturnsScale', async () => {
+    pricingApi.plans = [aPlan({ id: 'starter', subscriberCount: 30, mrr: 900 }), aPlan({ id: 'scale', subscriberCount: 10, mrr: 3990 })];
+
+    await store.load();
+
+    expect(store.topRevenuePlan()).toBe('scale');
   });
 });

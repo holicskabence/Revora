@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { LoadStatus } from '../models/load-status';
 import { AddOn, PlanChange, PlanComparisonGroup, PricingPlan } from '../models/pricing';
+import { SubscriptionPlan } from '../models/plan';
 import { BillingInterval } from '../models/subscription';
 import { planPrice } from '../utils/plan-price';
 import { PricingApiService } from './pricing-api.service';
@@ -22,9 +23,16 @@ export class PricingStoreService {
   readonly addOns = this.addOnsSignal.asReadonly();
   readonly comparison = this.comparisonSignal.asReadonly();
   readonly planChanges = this.planChangesSignal.asReadonly();
-  readonly planCards = computed(() =>
-    this.plansSignal().map(plan => ({ ...plan, price: planPrice(plan.monthlyPrice, this.intervalSignal()) })),
-  );
+  readonly planCards = computed(() => {
+    const totalSubscribers = this.plansSignal().reduce((sum, plan) => sum + plan.subscriberCount, 0);
+    return this.plansSignal().map(plan => ({
+      ...plan,
+      price: planPrice(plan.monthlyPrice, this.intervalSignal()),
+      subscriberShare: totalSubscribers === 0 ? 0 : plan.subscriberCount / totalSubscribers,
+    }));
+  });
+  readonly mostPopularPlan = computed(() => topPlanBy(this.plansSignal(), plan => plan.subscriberCount));
+  readonly topRevenuePlan = computed(() => topPlanBy(this.plansSignal(), plan => plan.mrr));
   readonly addOnCards = computed(() =>
     this.addOnsSignal().map(addOn => ({ ...addOn, price: planPrice(addOn.monthlyPrice, this.intervalSignal()) })),
   );
@@ -51,4 +59,9 @@ export class PricingStoreService {
   setInterval(interval: BillingInterval): void {
     this.intervalSignal.set(interval);
   }
+}
+
+function topPlanBy(plans: readonly PricingPlan[], value: (plan: PricingPlan) => number): SubscriptionPlan | null {
+  const top = plans.reduce<PricingPlan | null>((best, plan) => (best === null || value(plan) > value(best) ? plan : best), null);
+  return top?.id ?? null;
 }

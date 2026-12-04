@@ -33,6 +33,14 @@
       (filterChange)="subscriptionStore.setStateFilter($event)"
     />
 
+    @if (subscriptionStore.planFilter(); as planFilter) {
+      <p class="plan-filter">
+        <span class="plan-dot" aria-hidden="true" [style.background]="planColors[planFilter]"></span>
+        {{ 'subscriptions.planFilter.label' | translate: { plan: ('plans.' + planFilter | translate) } }}
+        <a appButton size="sm" variant="ghost" routerLink="/subscriptions">{{ 'subscriptions.planFilter.clear' | translate }}</a>
+      </p>
+    }
+
     @switch (subscriptionStore.status()) {
       @case ('failed') {
         <app-empty-state [heading]="'subscriptions.error.heading' | translate" [message]="'subscriptions.error.message' | translate">

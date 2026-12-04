@@ -16,20 +16,47 @@
     </app-panel>
   }
   @case ('loaded') {
+    @let mostPopular = pricingStore.mostPopularPlan();
+    @let topRevenue = pricingStore.topRevenuePlan();
     <ul class="plans">
       @for (plan of pricingStore.planCards(); track plan.id) {
+        @let color = planColors[plan.id];
         <li>
-          <app-panel class="plan" [heading]="'plans.' + plan.id | translate" [subheading]="'pricing.tagline.' + plan.id | translate">
-            <div class="price">
-              <span class="amount">{{ plan.price.perMonth | currency: undefined : 'symbol' : '1.0-0' }}</span>
-              <span class="per">{{ 'pricing.perMonth' | translate }}</span>
+          <app-panel
+            class="plan"
+            [class.featured]="plan.id === mostPopular"
+            [style.--plan-color]="color"
+            [heading]="'plans.' + plan.id | translate"
+            [subheading]="'pricing.tagline.' + plan.id | translate"
+          >
+            @if (plan.id === mostPopular) {
+              <app-badge panelActions tone="accent">{{ 'pricing.badge.mostPopular' | translate }}</app-badge>
+            } @else if (plan.id === topRevenue) {
+              <app-badge panelActions tone="success">{{ 'pricing.badge.topRevenue' | translate }}</app-badge>
+            }
+            <div class="pricing">
+              <p class="price">
+                @if (plan.price.yearlySaving > 0) {
+                  <s class="regular">
+                    <span class="visually-hidden">{{ 'pricing.regularPrice' | translate }}</span>
+                    {{ plan.price.regularPerMonth | currency: undefined : 'symbol' : '1.0-0' }}
+                  </s>
+                }
+                <span class="amount">{{ plan.price.perMonth | currency: undefined : 'symbol' : '1.0-0' }}</span>
+                <span class="per">{{ 'pricing.perMonth' | translate }}</span>
+              </p>
+              <p class="billing">
+                {{
+                  'pricing.billed.' + pricingStore.interval()
+                    | translate: { amount: (plan.price.billedAmount | currency: undefined : 'symbol' : '1.0-0') }
+                }}
+                @if (plan.price.yearlySaving > 0) {
+                  <app-badge tone="success">
+                    {{ 'pricing.saving' | translate: { amount: (plan.price.yearlySaving | currency: undefined : 'symbol' : '1.0-0') } }}
+                  </app-badge>
+                }
+              </p>
             </div>
-            <p class="billing">
-              {{
-                'pricing.billed.' + pricingStore.interval()
-                  | translate: { amount: (plan.price.billedAmount | currency: undefined : 'symbol' : '1.0-0') }
-              }}
-            </p>
             <ul class="features">
               @for (featureKey of plan.featureKeys; track featureKey) {
                 <li class="feature">
@@ -38,6 +65,15 @@
                 </li>
               }
             </ul>
+            <div class="share">
+              <p class="share-text">{{ 'pricing.share' | translate: { share: (plan.subscriberShare | percent) } }}</p>
+              <app-progress-bar
+                [style.--progress-color]="color"
+                [value]="plan.subscriberShare"
+                [max]="1"
+                [label]="'pricing.shareLabel' | translate: { plan: ('plans.' + plan.id | translate) }"
+              />
+            </div>
             <dl class="usage">
               <div>
                 <dt>{{ 'pricing.subscribers' | translate }}</dt>
@@ -48,6 +84,10 @@
                 <dd>{{ plan.mrr | currency: undefined : 'symbol' : '1.0-0' }}</dd>
               </div>
             </dl>
+            <a appButton size="sm" class="view-subscribers" routerLink="/subscriptions" [queryParams]="{ plan: plan.id }">
+              {{ 'pricing.viewSubscribers' | translate }}
+              <svg lucideChevronRight [size]="16" aria-hidden="true"></svg>
+            </a>
           </app-panel>
         </li>
       }
@@ -66,7 +106,12 @@
               <tr>
                 <th scope="col">{{ 'pricing.compare.feature' | translate }}</th>
                 @for (plan of planIds; track plan) {
-                  <th scope="col" class="value">{{ 'plans.' + plan | translate }}</th>
+                  <th scope="col" class="value">
+                    <span class="plan-heading">
+                      <span class="plan-dot" aria-hidden="true" [style.background]="planColors[plan]"></span>
+                      {{ 'plans.' + plan | translate }}
+                    </span>
+                  </th>
                 }
               </tr>
             </thead>
@@ -122,6 +167,12 @@
                   <span class="add-on-description">{{ addOn.descriptionKey | translate }}</span>
                 </div>
                 <p class="add-on-price">
+                  @if (addOn.price.yearlySaving > 0) {
+                    <s class="add-on-regular">
+                      <span class="visually-hidden">{{ 'pricing.regularPrice' | translate }}</span>
+                      {{ addOn.price.regularPerMonth | currency: undefined : 'symbol' : '1.0-0' }}
+                    </s>
+                  }
                   <span class="add-on-amount">{{ addOn.price.perMonth | currency: undefined : 'symbol' : '1.0-0' }}</span>
                   {{ 'pricing.addOns.per.' + addOn.unit | translate }}
                 </p>

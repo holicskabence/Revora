@@ -11,6 +11,8 @@ export interface PricingPlan {
 export interface PlanPrice {
   readonly perMonth: number;
   readonly billedAmount: number;
+  readonly regularPerMonth: number;
+  readonly yearlySaving: number;
 }
 
 export const FEATURE_VALUE_KINDS = ['included', 'excluded', 'limit', 'unlimited', 'label'] as const;

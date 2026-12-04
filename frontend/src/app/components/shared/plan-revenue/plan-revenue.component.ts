@@ -1,16 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlanRevenue } from '../../../models/dashboard';
-import { PlanName } from '../../../models/plan';
+import { PLAN_COLORS } from '../plan-colors';
 import { BreakdownSegment, ShareBreakdownComponent } from '../share-breakdown/share-breakdown.component';
-
-const PLAN_COLORS: Readonly<Record<PlanName, string>> = {
-  starter: 'var(--clr-chart-1)',
-  growth: 'var(--clr-chart-2)',
-  scale: 'var(--clr-chart-3)',
-  enterprise: 'var(--clr-chart-4)',
-  addOns: 'var(--clr-chart-5)',
-};
 
 @Component({
   selector: 'app-plan-revenue',

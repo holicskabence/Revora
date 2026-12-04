@@ -797,11 +797,15 @@
     "empty": {
       "heading": "No subscriptions yet",
       "message": "Subscriptions appear here as soon as a customer starts a plan."
+    },
+    "planFilter": {
+      "label": "Showing {{plan}} subscribers",
+      "clear": "Show all plans"
     }
   },
   "pricing": {
     "title": "Pricing and plans",
-    "description": "The plans customers can choose, what each includes, and how many customers are on it.",
+    "description": "Your price list: what each plan costs and includes, and how many of your customers pay for it. Customers choose a plan when they subscribe; switch to yearly to compare the annual prices.",
     "perMonth": "/mo",
     "subscribers": "Subscribers",
     "mrr": "MRR",
@@ -910,7 +914,16 @@
       "downgrade": "Downgrade",
       "emptyHeading": "No plan changes yet",
       "emptyMessage": "Upgrades and downgrades show up here as customers switch plans."
-    }
+    },
+    "badge": {
+      "mostPopular": "Most subscribers",
+      "topRevenue": "Most revenue"
+    },
+    "regularPrice": "Monthly price",
+    "saving": "Save {{amount}} a year",
+    "share": "{{share}} of all subscribers",
+    "shareLabel": "Share of subscribers on {{plan}}",
+    "viewSubscribers": "View subscribers"
   },
   "invoices": {
     "title": "Invoices",
