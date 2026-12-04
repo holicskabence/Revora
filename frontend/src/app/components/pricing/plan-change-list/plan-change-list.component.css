@@ -1,0 +1,7 @@
+.upgrade {
+  color: var(--clr-success);
+}
+
+.downgrade {
+  color: var(--clr-danger);
+}

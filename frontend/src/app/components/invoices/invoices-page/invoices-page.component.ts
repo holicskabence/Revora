@@ -58,7 +58,7 @@ const AGING_COLORS: Readonly<Record<AgingBucket, string>> = {
     TableComponent,
   ],
   templateUrl: './invoices-page.component.html',
-  styleUrls: ['../../shared/list-page.css', './invoices-page.component.css'],
+  styleUrls: ['../../shared/page-layout.css', '../../shared/list-page.css', './invoices-page.component.css'],
 })
 export class InvoicesPageComponent implements OnInit {
   protected readonly invoiceStore = inject(InvoiceStoreService);

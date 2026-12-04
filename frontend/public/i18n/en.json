@@ -359,9 +359,80 @@
       "sso": "Single sign-on",
       "accountManager": "Dedicated account manager"
     },
+    "compare": {
+      "heading": "Compare plans",
+      "subheading": "What each plan includes",
+      "caption": "Features included in each plan",
+      "feature": "Feature",
+      "included": "Included",
+      "excluded": "Not included",
+      "unlimited": "Unlimited",
+      "group": {
+        "usage": "Usage",
+        "billing": "Billing",
+        "reporting": "Reporting",
+        "security": "Security",
+        "support": "Support"
+      },
+      "row": {
+        "seats": "Team seats",
+        "invoices": "Invoices a month",
+        "currencies": "Currencies",
+        "reminders": "Automatic payment reminders",
+        "branding": "Invoice branding",
+        "retries": "Smart payment retries",
+        "revenueReports": "MRR and churn reports",
+        "forecasting": "Revenue forecasting",
+        "api": "API access",
+        "auditLog": "Audit log",
+        "sso": "Single sign-on",
+        "support": "Support",
+        "uptime": "Uptime commitment"
+      },
+      "value": {
+        "email": "Email",
+        "priority": "Priority",
+        "dedicated": "Dedicated manager",
+        "uptime999": "99.9%",
+        "uptime9995": "99.95%"
+      }
+    },
+    "addOns": {
+      "heading": "Add-ons",
+      "subheading": "Sold on top of any plan",
+      "per": {
+        "seat": "per seat a month",
+        "workspace": "per workspace a month"
+      },
+      "quantity": {
+        "seat": "Seats sold",
+        "workspace": "Workspaces"
+      },
+      "extraSeats": {
+        "name": "Extra seats",
+        "description": "Seats beyond what the plan includes"
+      },
+      "forecasting": {
+        "name": "Advanced forecasting",
+        "description": "Revenue forecasts on Starter and Growth"
+      },
+      "prioritySupport": {
+        "name": "Priority support",
+        "description": "Answers within four business hours"
+      }
+    },
     "error": {
       "heading": "Plans did not load",
       "message": "Try again. If it keeps failing, check your connection."
+    },
+    "changes": {
+      "heading": "Recent plan changes",
+      "subheading": "Upgrades and downgrades this month",
+      "meta": "{{from}} → {{to}} · {{date}}",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "emptyHeading": "No plan changes yet",
+      "emptyMessage": "Upgrades and downgrades show up here as customers switch plans."
     }
   },
   "invoices": {

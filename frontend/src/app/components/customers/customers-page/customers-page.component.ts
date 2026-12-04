@@ -48,7 +48,7 @@ const HEALTH_COLORS: Readonly<Record<CustomerHealth, string>> = {
     TrendComponent,
   ],
   templateUrl: './customers-page.component.html',
-  styleUrls: ['../../shared/list-page.css', './customers-page.component.css'],
+  styleUrls: ['../../shared/page-layout.css', '../../shared/list-page.css', './customers-page.component.css'],
 })
 export class CustomersPageComponent implements OnInit {
   protected readonly customerStore = inject(CustomerStoreService);

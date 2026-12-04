@@ -46,7 +46,7 @@ const RENEWAL_LIST_LIMIT = 6;
     TableComponent,
   ],
   templateUrl: './subscriptions-page.component.html',
-  styleUrls: ['../../shared/list-page.css', './subscriptions-page.component.css'],
+  styleUrls: ['../../shared/page-layout.css', '../../shared/list-page.css', './subscriptions-page.component.css'],
 })
 export class SubscriptionsPageComponent implements OnInit {
   protected readonly subscriptionStore = inject(SubscriptionStoreService);

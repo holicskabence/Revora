@@ -52,6 +52,99 @@
         </li>
       }
     </ul>
+
+    <div class="layout">
+      <app-panel [heading]="'pricing.compare.heading' | translate" [subheading]="'pricing.compare.subheading' | translate">
+        <div class="compare-scroll">
+          <table appTable class="compare">
+            <caption class="visually-hidden">
+              {{
+                'pricing.compare.caption' | translate
+              }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'pricing.compare.feature' | translate }}</th>
+                @for (plan of planIds; track plan) {
+                  <th scope="col" class="value">{{ 'plans.' + plan | translate }}</th>
+                }
+              </tr>
+            </thead>
+            @for (group of pricingStore.comparison(); track group.labelKey) {
+              <tbody>
+                <tr class="group-row">
+                  <th scope="rowgroup" [attr.colspan]="planIds.length + 1">
+                    <span class="group-label">{{ group.labelKey | translate }}</span>
+                  </th>
+                </tr>
+                @for (row of group.rows; track row.labelKey) {
+                  <tr>
+                    <th scope="row">{{ row.labelKey | translate }}</th>
+                    @for (plan of planIds; track plan) {
+                      @let value = row.values[plan];
+                      <td class="value">
+                        @switch (value.kind) {
+                          @case ('included') {
+                            <svg class="included" lucideCheck aria-hidden="true"></svg>
+                            <span class="visually-hidden">{{ 'pricing.compare.included' | translate }}</span>
+                          }
+                          @case ('excluded') {
+                            <span class="excluded" aria-hidden="true">–</span>
+                            <span class="visually-hidden">{{ 'pricing.compare.excluded' | translate }}</span>
+                          }
+                          @case ('limit') {
+                            {{ value.limit | number }}
+                          }
+                          @case ('unlimited') {
+                            {{ 'pricing.compare.unlimited' | translate }}
+                          }
+                          @case ('label') {
+                            {{ value.labelKey ?? '' | translate }}
+                          }
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+      </app-panel>
+
+      <aside class="aside" [attr.aria-label]="'pricing.addOns.heading' | translate">
+        <app-panel [heading]="'pricing.addOns.heading' | translate" [subheading]="'pricing.addOns.subheading' | translate">
+          <ul class="add-ons">
+            @for (addOn of pricingStore.addOnCards(); track addOn.id) {
+              <li class="add-on">
+                <div class="add-on-text">
+                  <span class="add-on-name">{{ addOn.nameKey | translate }}</span>
+                  <span class="add-on-description">{{ addOn.descriptionKey | translate }}</span>
+                </div>
+                <p class="add-on-price">
+                  <span class="add-on-amount">{{ addOn.price.perMonth | currency: undefined : 'symbol' : '1.0-0' }}</span>
+                  {{ 'pricing.addOns.per.' + addOn.unit | translate }}
+                </p>
+                <dl class="usage">
+                  <div>
+                    <dt>{{ 'pricing.addOns.quantity.' + addOn.unit | translate }}</dt>
+                    <dd>{{ addOn.quantity | number }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ 'pricing.mrr' | translate }}</dt>
+                    <dd>{{ addOn.mrr | currency: undefined : 'symbol' : '1.0-0' }}</dd>
+                  </div>
+                </dl>
+              </li>
+            }
+          </ul>
+        </app-panel>
+
+        <app-panel [heading]="'pricing.changes.heading' | translate" [subheading]="'pricing.changes.subheading' | translate">
+          <app-plan-change-list [changes]="pricingStore.planChanges()" />
+        </app-panel>
+      </aside>
+    </div>
   }
   @default {
     <div class="plans" aria-hidden="true">
@@ -59,5 +152,6 @@
         <app-skeleton class="card-skeleton" />
       }
     </div>
+    <app-skeleton class="compare-skeleton" aria-hidden="true" />
   }
 }
