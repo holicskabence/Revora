@@ -95,6 +95,9 @@
   --clr-contrast-hover: light-dark(var(--gray-700), var(--gray-200));
   --clr-on-contrast: light-dark(white, var(--gray-950));
   --clr-card: light-dark(var(--accent-600), var(--accent-700));
+  --clr-brand-from: var(--accent-500);
+  --clr-brand-to: var(--accent-700);
+  --clr-on-brand: white;
   --clr-on-card: white;
 
   --hatch-image: repeating-linear-gradient(-45deg, transparent 0 0.3rem, var(--clr-hatch) 0.3rem 0.4rem);
@@ -126,6 +129,7 @@
   --line-height-none: 1;
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -179,6 +183,7 @@
   --hairline: 1px;
   --opacity-dimmed: 0.4;
   --opacity-area: 0.1;
+  --opacity-sheen: 0.22;
   --chart-dot-size: 0.5rem;
 
   --duration-fast: 120ms;

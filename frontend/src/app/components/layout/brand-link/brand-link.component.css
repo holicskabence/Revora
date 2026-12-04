@@ -12,13 +12,40 @@
 }
 
 .mark {
-  display: grid;
-  place-items: center;
+  flex-shrink: 0;
   inline-size: var(--avatar-size-sm);
   block-size: var(--avatar-size-sm);
-  border-radius: var(--radius-sm);
-  background: var(--clr-accent);
-  color: var(--clr-on-accent);
+  filter: drop-shadow(var(--shadow-control));
+}
+
+.from {
+  stop-color: var(--clr-brand-from);
+}
+
+.to {
+  stop-color: var(--clr-brand-to);
+}
+
+.sheen {
+  stop-color: var(--clr-on-brand);
+  stop-opacity: var(--opacity-sheen);
+}
+
+.sheen-end {
+  stop-color: var(--clr-on-brand);
+  stop-opacity: 0;
+}
+
+.glyph {
+  fill: none;
+  stroke: var(--clr-on-brand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.name {
+  letter-spacing: var(--letter-spacing-tight);
 }
 
 @media (min-width: 64rem) {
