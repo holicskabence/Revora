@@ -95,6 +95,7 @@
 .table-scroll {
   display: none;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .month {
