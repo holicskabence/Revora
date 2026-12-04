@@ -26,10 +26,11 @@ export class CollectionGaugeComponent {
     const collection = this.collection();
     return collection && collection.billed > 0 ? Math.min(1, collection.collected / collection.billed) : 0;
   });
-  protected readonly pieces = computed(() =>
-    buildGaugePieces(this.rate(), GAUGE_GEOMETRY).map(piece => ({
+  protected readonly pieces = computed(() => {
+    const pieces = buildGaugePieces(this.rate(), GAUGE_GEOMETRY).map(piece => ({
       ...piece,
       color: piece.filled ? SEGMENT_COLORS[piece.segmentIndex] : INACTIVE_COLOR,
-    })),
-  );
+    }));
+    return [...pieces.filter(piece => !piece.filled), ...pieces.filter(piece => piece.filled)];
+  });
 }

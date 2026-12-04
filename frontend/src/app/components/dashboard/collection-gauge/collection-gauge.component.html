@@ -18,9 +18,9 @@
         </pattern>
       </defs>
       @for (piece of pieces(); track piece.key) {
-        <path class="piece" [attr.d]="piece.path" [style.color]="piece.color" [style.--piece-index]="$index" />
+        <path class="piece" [attr.d]="piece.path" [style.color]="piece.color" [style.--piece-index]="piece.segmentIndex" />
         @if (piece.filled) {
-          <path class="hatch" [attr.d]="piece.path" [attr.fill]="'url(#' + patternId + ')'" [style.--piece-index]="$index" />
+          <path class="hatch" [attr.d]="piece.path" [attr.fill]="'url(#' + patternId + ')'" [style.--piece-index]="piece.segmentIndex" />
         }
       }
     </svg>

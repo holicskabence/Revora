@@ -52,3 +52,7 @@
     visibility: hidden;
   }
 }
+
+:host(.sparse) .x-axis li:not(:nth-child(5n + 1)) {
+  visibility: hidden;
+}

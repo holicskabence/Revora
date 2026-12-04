@@ -3,7 +3,7 @@
     <ol class="columns" [attr.aria-label]="'dashboard.chart.label' | translate" [style.--baseline]="baselinePercent() + '%'">
       @for (column of columns(); track column.key; let first = $first, last = $last) {
         @let period = 'dashboard.chart.period.' + movement.range | translate: { date: column.periodLabel };
-        <li class="column" [class.latest]="last">
+        <li class="column">
           <button
             class="hit"
             type="button"

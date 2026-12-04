@@ -47,23 +47,21 @@
   inline-size: min(64%, var(--chart-bar-max-width));
   border-radius: var(--radius-sm);
   outline: calc(var(--chart-gap) / 2) solid var(--clr-surface);
-  background-color: var(--clr-chart-inactive);
+  background-color: var(--segment-color);
   translate: -50% 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .hit app-chart-tooltip {
   display: none;
 }
 
-.column.latest .segment,
 .hit:focus-visible .segment {
-  background-color: var(--segment-color);
   background-image: var(--hatch-image);
 }
 
-.columns:has(.hit:focus-visible) .column.latest:not(:has(.hit:focus-visible)) .segment {
-  background-color: var(--clr-chart-inactive);
-  background-image: none;
+.columns:has(.hit:focus-visible) .hit:not(:focus-visible) .segment {
+  opacity: var(--opacity-dimmed);
 }
 
 .hit:focus-visible app-chart-tooltip {
@@ -81,13 +79,11 @@ app-chart-frame {
 
 @media (hover: none) {
   .hit:focus .segment {
-    background-color: var(--segment-color);
     background-image: var(--hatch-image);
   }
 
-  .columns:has(.hit:focus) .column.latest:not(:has(.hit:focus)) .segment {
-    background-color: var(--clr-chart-inactive);
-    background-image: none;
+  .columns:has(.hit:focus) .hit:not(:focus) .segment {
+    opacity: var(--opacity-dimmed);
   }
 
   .hit:focus app-chart-tooltip {
@@ -96,14 +92,12 @@ app-chart-frame {
 }
 
 @media (hover: hover) {
-  .columns:has(.hit:hover) .column.latest:not(:has(.hit:hover)) .segment {
-    background-color: var(--clr-chart-inactive);
-    background-image: none;
+  .hit:hover .segment {
+    background-image: var(--hatch-image);
   }
 
-  .hit:hover .segment {
-    background-color: var(--segment-color);
-    background-image: var(--hatch-image);
+  .columns:has(.hit:hover) .hit:not(:hover) .segment {
+    opacity: var(--opacity-dimmed);
   }
 
   .hit:hover app-chart-tooltip {
