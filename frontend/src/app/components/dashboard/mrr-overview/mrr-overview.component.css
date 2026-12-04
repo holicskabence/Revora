@@ -1,5 +1,7 @@
 :host {
   display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--space-6);
   container-type: inline-size;
 }
@@ -97,12 +99,18 @@
   border-radius: calc(var(--radius-sm) / 2);
 }
 
+app-mrr-movement-chart,
+app-mrr-trend-chart {
+  flex: 1;
+}
+
 .refreshing {
   opacity: var(--opacity-dimmed);
 }
 
 .chart-skeleton {
-  block-size: calc(var(--chart-height) + var(--space-5));
+  flex: 1;
+  min-block-size: calc(var(--chart-height) + var(--space-5));
 }
 
 @media (hover: hover) {
@@ -120,5 +128,6 @@
 @container (min-width: 48rem) {
   :host {
     grid-template-columns: minmax(0, 1fr) var(--totals-width);
+    grid-template-rows: minmax(0, 1fr);
   }
 }

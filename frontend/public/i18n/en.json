@@ -477,7 +477,7 @@
       "heading": "Collection rate",
       "subheading": "Invoices issued in the last 30 days",
       "rateLabel": "Share of billed revenue collected",
-      "caption": "of billed revenue collected",
+      "caption": "collected",
       "note": "{{billed}} billed in the same period."
     },
     "goals": {
@@ -488,7 +488,7 @@
       "due": "Due {{date}}",
       "thisYear": "This year",
       "longTerm": "Long term",
-      "action": "View revenue"
+      "action": "Details"
     },
     "payments": {
       "heading": "Recent payments",

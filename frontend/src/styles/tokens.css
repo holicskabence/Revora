@@ -102,6 +102,7 @@
   --shadow-md: 0 2px 4px var(--shadow-color), 0 6px 16px var(--shadow-color);
   --shadow-lg: 0 4px 8px var(--shadow-color), 0 16px 40px var(--shadow-color);
 
+  --font-size-root: clamp(100%, 62.5% + 0.4167vw, 137.5%);
   --font-sans: 'Manrope Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-size-xs: 0.75rem;
@@ -109,9 +110,9 @@
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
+  --font-size-2xl: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  --font-size-3xl: clamp(1.625rem, 1.25rem + 1.2vw, 2rem);
+  --font-size-4xl: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -123,15 +124,15 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
+  --space-5: clamp(1rem, 0.6rem + 1.25vw, 1.5rem);
+  --space-6: clamp(1.25rem, 0.75rem + 1.6vw, 2rem);
+  --space-7: clamp(2rem, 1.25rem + 2.4vw, 3rem);
+  --space-8: clamp(2.5rem, 1.5rem + 3.2vw, 4rem);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-full: 9999px;
 
   --control-height-sm: 2rem;
@@ -144,17 +145,17 @@
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 4.5rem;
   --nav-marker-width: 3px;
-  --content-max-width: 100rem;
   --panel-min-width: 18rem;
   --search-max-width: 28rem;
-  --form-max-width: 48rem;
+  --form-column-min-width: 28rem;
+  --field-min-width: 14rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
   --chart-bar-max-width: 3.5rem;
   --bar-height-lg: 1.25rem;
   --thumbnail-size: 2.5rem;
-  --payout-card-width: 17rem;
   --card-aspect-ratio: 1.6;
+  --card-max-height: 12rem;
   --aside-width: 22rem;
   --totals-width: 13rem;
   --mosaic-tile: 1.5rem;

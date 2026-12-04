@@ -1,5 +1,6 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   transition: opacity var(--duration-normal) var(--ease-out);
 }
 
@@ -55,8 +56,13 @@
   display: grid;
 }
 
+app-chart-frame {
+  flex: 1;
+}
+
 .chart-skeleton {
-  block-size: calc(var(--chart-height) + var(--space-5));
+  flex: 1;
+  min-block-size: calc(var(--chart-height) + var(--space-5));
 }
 
 @media (hover: hover) {

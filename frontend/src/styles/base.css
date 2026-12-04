@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: var(--font-size-root);
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--clr-bg);

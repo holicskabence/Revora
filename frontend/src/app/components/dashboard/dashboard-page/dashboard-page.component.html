@@ -11,55 +11,61 @@
 }
 
 <div class="layout">
-  <div class="main-grid">
-    <app-panel class="area-overview">
-      <app-mrr-overview
-        [currentMrr]="overview?.currentMrr ?? null"
-        [movement]="movement"
-        [movementStatus]="dashboardStore.movementStatus()"
-        [totals]="dashboardStore.movementTotals()"
-        [range]="dashboardStore.range()"
-        (rangeChange)="dashboardStore.setRange($event)"
-      />
-    </app-panel>
+  <div class="main">
+    <div class="main-grid">
+      <app-panel class="area-overview">
+        <app-mrr-overview
+          [currentMrr]="overview?.currentMrr ?? null"
+          [movement]="movement"
+          [movementStatus]="dashboardStore.movementStatus()"
+          [totals]="dashboardStore.movementTotals()"
+          [range]="dashboardStore.range()"
+          (rangeChange)="dashboardStore.setRange($event)"
+        />
+      </app-panel>
 
-    <app-panel
-      class="area-target"
-      [heading]="'dashboard.target.heading' | translate"
-      [subheading]="
-        overview
-          ? ('dashboard.target.period'
-            | translate
-              : {
-                  start: (overview.revenueTarget.periodStart | date: 'MMM d'),
-                  end: (overview.revenueTarget.periodEnd | date: 'mediumDate'),
-                })
-          : ''
-      "
-    >
-      <app-revenue-target [target]="overview?.revenueTarget ?? null" />
-    </app-panel>
+      <app-panel
+        class="area-target"
+        [heading]="'dashboard.target.heading' | translate"
+        [subheading]="
+          overview
+            ? ('dashboard.target.period'
+              | translate
+                : {
+                    start: (overview.revenueTarget.periodStart | date: 'MMM d'),
+                    end: (overview.revenueTarget.periodEnd | date: 'mediumDate'),
+                  })
+            : ''
+        "
+      >
+        <app-revenue-target [target]="overview?.revenueTarget ?? null" />
+      </app-panel>
 
-    <app-panel class="area-tip">
-      <app-overdue-tip [outstanding]="overview?.outstanding ?? null" />
-    </app-panel>
+      <app-panel class="area-tip">
+        <app-overdue-tip [outstanding]="overview?.outstanding ?? null" />
+      </app-panel>
 
-    <app-panel class="area-plans" [heading]="'dashboard.plans.heading' | translate" [subheading]="'dashboard.plans.subheading' | translate">
-      <app-plan-revenue [plans]="overview?.planRevenue ?? null" />
-    </app-panel>
+      <app-panel
+        class="area-plans"
+        [heading]="'dashboard.plans.heading' | translate"
+        [subheading]="'dashboard.plans.subheading' | translate"
+      >
+        <app-plan-revenue [plans]="overview?.planRevenue ?? null" />
+      </app-panel>
 
-    <app-panel
-      class="area-collection"
-      [heading]="'dashboard.collection.heading' | translate"
-      [subheading]="'dashboard.collection.subheading' | translate"
-    >
-      <app-collection-gauge [collection]="overview?.collection ?? null" />
-    </app-panel>
+      <app-panel
+        class="area-collection"
+        [heading]="'dashboard.collection.heading' | translate"
+        [subheading]="'dashboard.collection.subheading' | translate"
+      >
+        <app-collection-gauge [collection]="overview?.collection ?? null" />
+      </app-panel>
 
-    <app-panel class="area-goals" [heading]="'dashboard.goals.heading' | translate">
-      <a panelActions appButton size="sm" routerLink="/revenue">{{ 'dashboard.goals.action' | translate }}</a>
-      <app-goal-list [goals]="overview?.goals ?? null" />
-    </app-panel>
+      <app-panel class="area-goals" [heading]="'dashboard.goals.heading' | translate">
+        <a panelActions appButton size="sm" routerLink="/revenue">{{ 'dashboard.goals.action' | translate }}</a>
+        <app-goal-list [goals]="overview?.goals ?? null" />
+      </app-panel>
+    </div>
   </div>
 
   <aside class="aside" [attr.aria-label]="'dashboard.aside' | translate">
