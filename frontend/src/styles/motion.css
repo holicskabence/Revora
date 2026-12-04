@@ -1,0 +1,24 @@
+.app-table tbody tr,
+.rows > li,
+.compact-list > li {
+  transition:
+    opacity var(--duration-data) var(--ease-out),
+    translate var(--duration-data) var(--ease-out);
+}
+
+@starting-style {
+  .app-table tbody tr,
+  .rows > li,
+  .compact-list > li {
+    opacity: 0;
+    translate: 0 var(--enter-offset);
+  }
+}
+
+@supports (transition-delay: calc(sibling-index() * 1ms)) {
+  .app-table tbody tr,
+  .rows > li,
+  .compact-list > li {
+    transition-delay: calc(min(sibling-index(), var(--stagger-limit)) * var(--stagger-step));
+  }
+}

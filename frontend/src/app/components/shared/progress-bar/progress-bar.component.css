@@ -18,7 +18,7 @@
   border-radius: inherit;
   background-color: var(--clr-chart-1);
   background-image: var(--hatch-image);
-  transition: inline-size var(--duration-slow) var(--ease-out);
+  transition: inline-size var(--duration-data) var(--ease-out);
 }
 
 :host(.tone-secondary) .fill {

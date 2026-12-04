@@ -8,6 +8,16 @@
   border-radius: var(--radius-lg);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    translate var(--duration-normal) var(--ease-out);
+}
+
+@starting-style {
+  :host {
+    opacity: 0;
+    translate: 0 calc(var(--enter-offset) * -1);
+  }
 }
 
 :host(.tone-success) {

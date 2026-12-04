@@ -14,7 +14,7 @@ app-chart-frame {
   block-size: 100%;
   overflow: visible;
   clip-path: inset(0 -1% 0 -1%);
-  transition: clip-path var(--duration-slow) var(--ease-out);
+  transition: clip-path var(--duration-data) var(--ease-out);
 }
 
 @starting-style {

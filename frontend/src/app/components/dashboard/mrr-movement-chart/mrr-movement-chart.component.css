@@ -20,8 +20,8 @@
   position: relative;
   transform-origin: 50% var(--baseline);
   transition:
-    scale var(--duration-slow) var(--ease-out),
-    opacity var(--duration-slow) var(--ease-out);
+    scale var(--duration-data) var(--ease-out),
+    opacity var(--duration-data) var(--ease-out);
 }
 
 @starting-style {

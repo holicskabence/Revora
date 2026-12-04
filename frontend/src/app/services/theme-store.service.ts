@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { THEME_PREFERENCES, ThemePreference } from '../models/theme';
 
 const STORAGE_KEY = 'revora.theme';
@@ -11,11 +11,19 @@ export class ThemeStoreService {
   readonly preference = this.preferenceSignal.asReadonly();
 
   constructor() {
-    effect(() => this.applyPreference(this.preferenceSignal()));
+    this.applyPreference(this.preferenceSignal());
   }
 
   setPreference(preference: ThemePreference): void {
-    this.preferenceSignal.set(preference);
+    const update = (): void => {
+      this.preferenceSignal.set(preference);
+      this.applyPreference(preference);
+    };
+    if (this.document.startViewTransition) {
+      this.document.startViewTransition(update);
+    } else {
+      update();
+    }
   }
 
   private applyPreference(preference: ThemePreference): void {

@@ -43,6 +43,22 @@
 
 .question {
   border-block-end: var(--hairline) solid var(--clr-border);
+  interpolate-size: allow-keywords;
+}
+
+.question::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size var(--duration-normal) var(--ease-out),
+    opacity var(--duration-normal) var(--ease-out),
+    content-visibility var(--duration-normal) allow-discrete;
+}
+
+.question[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 .question:last-child {
