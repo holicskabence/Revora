@@ -85,13 +85,24 @@ app-chart-frame {
   display: none;
 }
 
-.hit:focus app-chart-tooltip {
+.hit:focus-visible app-chart-tooltip {
   display: grid;
 }
 
-.hit:focus .dot,
-.hit:focus .crosshair {
+.hit:focus-visible .dot,
+.hit:focus-visible .crosshair {
   display: block;
+}
+
+@media (hover: none) {
+  .hit:focus app-chart-tooltip {
+    display: grid;
+  }
+
+  .hit:focus .dot,
+  .hit:focus .crosshair {
+    display: block;
+  }
 }
 
 @media (hover: hover) {
