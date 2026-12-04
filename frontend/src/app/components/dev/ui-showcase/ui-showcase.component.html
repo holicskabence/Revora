@@ -134,6 +134,25 @@
   </section>
 
   <section class="section">
+    <h2>{{ 'devUi.breakdowns' | translate }}</h2>
+    <div class="grid">
+      <app-panel>
+        <app-share-breakdown
+          [segments]="breakdownSegments"
+          [barLabel]="'devUi.breakdowns' | translate"
+          [caption]="'devUi.breakdownCaption' | translate"
+        />
+      </app-panel>
+      <app-panel>
+        <app-share-breakdown unit="count" [segments]="breakdownSegments" [barLabel]="'devUi.breakdowns' | translate" />
+      </app-panel>
+      <app-panel>
+        <app-share-breakdown [segments]="null" [barLabel]="'devUi.loading' | translate" />
+      </app-panel>
+    </div>
+  </section>
+
+  <section class="section">
     <h2>{{ 'devUi.trends' | translate }}</h2>
     <div class="stack">
       <app-trend [changeRatio]="0.051" [comparison]="'dashboard.comparison.lastMonth' | translate" />

@@ -358,6 +358,28 @@
       "amount": "Amount",
       "status": "Status"
     },
+    "terms": "Net {{days}}",
+    "aside": "Receivables and upcoming payments",
+    "aging": {
+      "heading": "Receivables aging",
+      "subheading": "Open invoices by days past due",
+      "barLabel": "Share of open receivables by days past due",
+      "caption": "Open across {{count}} invoices",
+      "bucket": {
+        "notDue": "Not due yet",
+        "late1To30": "1–30 days late",
+        "late31To60": "31–60 days late",
+        "lateOver60": "Over 60 days late"
+      }
+    },
+    "dueSoon": {
+      "heading": "Due next",
+      "subheading": "Soonest first",
+      "action": "Show pending",
+      "meta": "{{number}} · due {{relative}}",
+      "emptyHeading": "Nothing due soon",
+      "emptyMessage": "Pending invoices show up here once they are sent."
+    },
     "error": {
       "heading": "Invoices did not load",
       "message": "Try again. If it keeps failing, check your connection."
@@ -554,6 +576,8 @@
     "fields": "Fields",
     "selection": "Selection",
     "progress": "Progress",
+    "breakdowns": "Breakdowns",
+    "breakdownCaption": "Monthly recurring revenue by plan",
     "loading": "Loading",
     "trends": "Trends",
     "listRows": "List rows",

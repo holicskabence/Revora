@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.amount {
+  font-weight: var(--font-weight-medium);
+}
+
+.date {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.row-skeleton {
+  block-size: var(--avatar-size-sm);
+}

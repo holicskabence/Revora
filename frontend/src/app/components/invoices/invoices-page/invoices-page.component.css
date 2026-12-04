@@ -7,13 +7,13 @@
   display: none;
 }
 
-@container (min-width: 48rem) {
+@container (min-width: 40rem) {
   .col-due {
     display: table-cell;
   }
 }
 
-@container (min-width: 60rem) {
+@container (min-width: 54rem) {
   .col-issued {
     display: table-cell;
   }

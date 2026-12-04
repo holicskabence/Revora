@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { CreateInvoiceRequest, Invoice } from '../models/invoice';
+import { TODAY } from '../utils/today';
 import { InvoiceApiService } from './invoice-api.service';
 import { InvoiceStoreService } from './invoice-store.service';
 
@@ -52,7 +53,12 @@ describe('InvoiceStoreService', () => {
 
   beforeEach(() => {
     api = new FakeInvoiceApi();
-    TestBed.configureTestingModule({ providers: [{ provide: InvoiceApiService, useValue: api }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: InvoiceApiService, useValue: api },
+        { provide: TODAY, useValue: '2026-12-04' },
+      ],
+    });
     store = TestBed.inject(InvoiceStoreService);
   });
 
@@ -108,6 +114,32 @@ describe('InvoiceStoreService', () => {
     await store.load();
 
     expect(store.statusCounts()).toEqual({ draft: 0, pending: 0, paid: 2, overdue: 1 });
+  });
+
+  it('aging_OpenInvoices_SumsAmountsPerBucket', async () => {
+    api.invoices = () =>
+      of([
+        anInvoice({ amount: 400, dueOn: '2026-12-10', status: 'pending' }),
+        anInvoice({ amount: 600, dueOn: '2026-11-20', status: 'overdue' }),
+        anInvoice({ amount: 900, dueOn: '2026-11-20', status: 'paid' }),
+      ]);
+
+    await store.load();
+
+    expect(store.aging().map(total => total.amount)).toEqual([400, 600, 0, 0]);
+  });
+
+  it('dueSoon_PendingInvoices_SortsByDueDateAndKeepsFive', async () => {
+    const dueDates = ['2026-12-20', '2026-12-08', '2026-12-30', '2026-12-12', '2026-12-09', '2026-12-25'];
+    api.invoices = () =>
+      of([
+        ...dueDates.map((dueOn, index) => anInvoice({ id: `inv-${index}`, dueOn })),
+        anInvoice({ id: 'paid', status: 'paid', dueOn: '2026-12-05' }),
+      ]);
+
+    await store.load();
+
+    expect(store.dueSoon().map(invoice => invoice.dueOn)).toEqual(['2026-12-08', '2026-12-09', '2026-12-12', '2026-12-20', '2026-12-25']);
   });
 
   it('create_ValidRequest_AddsInvoiceToTheTop', async () => {

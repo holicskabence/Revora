@@ -26,3 +26,12 @@ export interface CreateInvoiceRequest {
   readonly dueOn: string;
   readonly status: NewInvoiceStatus;
 }
+
+export const AGING_BUCKETS = ['notDue', 'late1To30', 'late31To60', 'lateOver60'] as const;
+export type AgingBucket = (typeof AGING_BUCKETS)[number];
+
+export interface AgingBucketTotal {
+  readonly bucket: AgingBucket;
+  readonly amount: number;
+  readonly count: number;
+}

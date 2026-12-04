@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { INVOICES_MOCK } from '../mocks/invoices.mock';
+import { Observable, defer, switchMap } from 'rxjs';
 import { mockResponse } from '../mocks/mock-response';
 import { CreateInvoiceRequest, Invoice } from '../models/invoice';
 
@@ -10,21 +9,28 @@ const FIRST_NEW_INVOICE_NUMBER = 149;
 
 @Injectable({ providedIn: 'root' })
 export class InvoiceApiService {
-  private invoices: readonly Invoice[] = INVOICES_MOCK;
+  private invoices: readonly Invoice[] | null = null;
   private nextInvoiceNumber = FIRST_NEW_INVOICE_NUMBER;
 
   getAll(): Observable<readonly Invoice[]> {
-    return mockResponse(this.invoices);
+    return defer(() => this.storedInvoices()).pipe(switchMap(invoices => mockResponse(invoices)));
   }
 
   create(request: CreateInvoiceRequest): Observable<Invoice> {
-    const sequence = this.nextInvoiceNumber++;
-    const invoice: Invoice = {
-      ...request,
-      id: `inv-${sequence}`,
-      number: `${INVOICE_NUMBER_PREFIX}${String(sequence).padStart(INVOICE_NUMBER_DIGITS, '0')}`,
-    };
-    this.invoices = [invoice, ...this.invoices];
-    return mockResponse(invoice);
+    return defer(async () => {
+      const sequence = this.nextInvoiceNumber++;
+      const invoice: Invoice = {
+        ...request,
+        id: `inv-${sequence}`,
+        number: `${INVOICE_NUMBER_PREFIX}${String(sequence).padStart(INVOICE_NUMBER_DIGITS, '0')}`,
+      };
+      this.invoices = [invoice, ...(await this.storedInvoices())];
+      return invoice;
+    }).pipe(switchMap(invoice => mockResponse(invoice)));
+  }
+
+  private async storedInvoices(): Promise<readonly Invoice[]> {
+    this.invoices ??= (await import('../mocks/invoices.mock')).INVOICES_MOCK;
+    return this.invoices;
   }
 }

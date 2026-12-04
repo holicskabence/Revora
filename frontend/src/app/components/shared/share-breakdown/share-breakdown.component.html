@@ -1,0 +1,40 @@
+@if (segments() !== null) {
+  <div class="summary">
+    <p class="total">
+      @if (unit() === 'currency') {
+        {{ total() | currency: undefined : 'symbol' : '1.0-0' }}
+      } @else {
+        {{ total() | number }}
+      }
+    </p>
+    @if (caption()) {
+      <p class="caption">{{ caption() }}</p>
+    }
+  </div>
+  <div class="bar" role="img" [attr.aria-label]="barLabel()">
+    @for (part of parts(); track part.key) {
+      @if (part.share > 0) {
+        <span class="part" [style.--share]="part.share" [style.background-color]="part.color"></span>
+      }
+    }
+  </div>
+  <ul class="legend">
+    @for (part of parts(); track part.key) {
+      <li class="legend-row">
+        <span class="swatch" [style.background]="part.color"></span>
+        <span class="name">{{ part.labelKey | translate }}</span>
+        <span class="value">
+          @if (unit() === 'currency') {
+            {{ part.value | currency: undefined : 'symbol' : '1.0-0' }}
+          } @else {
+            {{ part.value | number }}
+          }
+        </span>
+        <span class="share">{{ part.share | percent }}</span>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-skeleton class="total-skeleton" />
+  <app-skeleton class="bar-skeleton" />
+}

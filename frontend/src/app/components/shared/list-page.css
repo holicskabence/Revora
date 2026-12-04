@@ -2,6 +2,19 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  container: page / inline-size;
+}
+
+.layout,
+.aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.layout app-pagination {
+  margin-block-start: auto;
 }
 
 .compact-list {
@@ -24,6 +37,17 @@
   white-space: nowrap;
 }
 
+.cell-meta {
+  display: block;
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.cell-meta.tone-danger {
+  color: var(--clr-danger);
+}
+
 .skeleton-rows {
   display: flex;
   flex-direction: column;
@@ -41,5 +65,26 @@
 
   .table-scroll {
     display: block;
+  }
+}
+
+@container page (44rem <= width < 68rem) {
+  .aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container page (min-width: 68rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--aside-width);
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aside > :last-child {
+    flex: 1;
   }
 }
