@@ -117,7 +117,8 @@
   },
   "settings": {
     "title": "Settings",
-    "description": "Your profile and how Revora looks on this device.",
+    "description": "Your profile, your team, your Revora plan and how Revora looks on this device.",
+    "aside": "Plan, billing and appearance",
     "profile": {
       "heading": "Profile",
       "subheading": "Shown in the top bar and on invoices you send",
@@ -141,6 +142,41 @@
           "maxlength": "Keep the location under 120 characters."
         }
       }
+    },
+    "team": {
+      "heading": "Team members",
+      "subheading": "{{used}} of {{included}} seats used",
+      "caption": "Team members with email, role, two-step sign-in and last activity",
+      "member": "Member",
+      "roleColumn": "Role",
+      "twoStep": "Two-step sign-in",
+      "twoStepOn": "On",
+      "twoStepOff": "Off",
+      "lastActive": "Last active",
+      "invited": "Invited",
+      "twoStepHint": "Members without two-step sign-in: {{count}}. Remind them to turn it on to keep billing data safe.",
+      "role": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "member": "Member",
+        "viewer": "Viewer"
+      },
+      "error": {
+        "heading": "Team members did not load",
+        "message": "Check your connection and try again."
+      }
+    },
+    "billing": {
+      "heading": "Plan and billing",
+      "subheading": "What Revora charges this workspace",
+      "planName": "{{plan}} plan",
+      "price": "{{amount}} per month",
+      "seats": "{{used}} of {{included}} team seats used",
+      "nextInvoice": "Next invoice",
+      "nextInvoiceValue": "{{amount}} on {{date}}",
+      "paymentMethod": "Payment method",
+      "billingEmail": "Billing email",
+      "action": "Change plan or add seats"
     },
     "appearance": {
       "heading": "Appearance",

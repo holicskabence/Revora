@@ -1,0 +1,66 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.plan-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.price {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.seats-text {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block: var(--hairline) solid var(--clr-border);
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.fact dt {
+  color: var(--clr-text-muted);
+}
+
+.fact dd {
+  font-weight: var(--font-weight-medium);
+}
+
+.facts-skeleton {
+  block-size: calc(var(--control-height-md) * 2);
+}
+
+a[appButton] {
+  align-self: flex-start;
+}

@@ -1,23 +1,25 @@
-:host {
+.main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  container-type: inline-size;
+  gap: var(--space-3);
 }
 
-.sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-3);
+.secondary,
+.hint {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
 }
 
 app-segmented-control {
   align-self: flex-start;
 }
 
-@container (min-width: 64rem) {
-  .sections {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+.col-two-step {
+  display: none;
+}
+
+@container (min-width: 44rem) {
+  .col-two-step {
+    display: table-cell;
   }
 }
