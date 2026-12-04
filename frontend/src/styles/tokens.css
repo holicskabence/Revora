@@ -141,6 +141,8 @@
   --touch-target: 2.75rem;
   --icon-size-sm: 1rem;
   --icon-size-md: 1.25rem;
+  --icon-stroke: 1.5px;
+  --chevron-size: 0.4rem;
   --avatar-size-sm: 2rem;
   --avatar-size-md: 2.5rem;
   --sidebar-width: 15rem;
