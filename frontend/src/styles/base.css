@@ -82,6 +82,22 @@ table {
   white-space: nowrap;
 }
 
+.touch-target {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .touch-target::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--touch-target));
+    block-size: max(100%, var(--touch-target));
+    translate: -50% -50%;
+    content: '';
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

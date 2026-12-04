@@ -52,7 +52,6 @@
 
 .view-toggle {
   display: flex;
-  overflow: hidden;
   border: var(--hairline) solid var(--clr-border);
   border-radius: var(--radius-md);
 }
@@ -67,6 +66,16 @@
   background: var(--clr-surface);
   color: var(--clr-text-muted);
   cursor: pointer;
+}
+
+.view-button:first-child {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.view-button:last-child {
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 .view-button[aria-pressed='true'] {

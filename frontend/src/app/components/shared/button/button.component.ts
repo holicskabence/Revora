@@ -11,6 +11,7 @@ export type ButtonSize = (typeof BUTTON_SIZES)[number];
   template: '<ng-content />',
   styleUrl: './button.component.css',
   host: {
+    class: 'touch-target',
     '[class]': '"variant-" + variant() + " size-" + size()',
   },
 })

@@ -36,8 +36,8 @@
 }
 
 .chip {
-  inline-size: var(--space-6);
-  block-size: var(--space-5);
+  inline-size: var(--card-chip-width);
+  block-size: var(--card-chip-height);
   border-radius: var(--radius-sm);
   background-color: var(--clr-hatch);
   background-image: var(--hatch-image);
@@ -54,8 +54,8 @@
 }
 
 .reserve-chip {
-  inline-size: var(--space-5);
-  block-size: var(--space-4);
+  inline-size: var(--icon-size-md);
+  block-size: var(--icon-size-sm);
   border-radius: calc(var(--radius-sm) / 2);
   background-color: var(--clr-gauge-1);
   background-image: var(--hatch-image);

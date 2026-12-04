@@ -1,5 +1,4 @@
 :host {
-  position: relative;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;

@@ -8,6 +8,7 @@ export type IconButtonVariant = (typeof ICON_BUTTON_VARIANTS)[number];
   template: '<ng-content />',
   styleUrl: './icon-button.component.css',
   host: {
+    class: 'touch-target',
     '[class]': '"variant-" + variant()',
     '[attr.aria-label]': 'label()',
     '[attr.title]': 'label()',

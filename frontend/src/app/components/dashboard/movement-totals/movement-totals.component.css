@@ -35,8 +35,31 @@ dd {
   block-size: var(--font-size-3xl);
 }
 
-@container (min-width: 30rem) {
+@container (min-width: 18rem) {
   .stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .value {
+    font-size: var(--font-size-xl);
+  }
+
+  .value-skeleton {
+    block-size: var(--font-size-xl);
+  }
+}
+
+@container (min-width: 36rem) {
+  .stats {
+    gap: var(--space-6);
+  }
+
+  .value {
+    font-size: var(--font-size-3xl);
+  }
+
+  .value-skeleton {
+    block-size: var(--font-size-3xl);
   }
 }

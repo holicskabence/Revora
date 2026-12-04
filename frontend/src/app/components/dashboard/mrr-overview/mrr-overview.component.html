@@ -23,7 +23,7 @@
       <div class="view-toggle" role="group" [attr.aria-label]="'dashboard.chart.view' | translate">
         <button
           type="button"
-          class="view-button"
+          class="view-button touch-target"
           [attr.aria-pressed]="view() === 'bars'"
           [title]="'dashboard.chart.bars' | translate"
           (click)="view.set('bars')"
@@ -33,7 +33,7 @@
         </button>
         <button
           type="button"
-          class="view-button"
+          class="view-button touch-target"
           [attr.aria-pressed]="view() === 'line'"
           [title]="'dashboard.chart.line' | translate"
           (click)="view.set('line')"

@@ -216,6 +216,7 @@
       "heading": "MRR bridge",
       "subheading": "What each month started with, gained, lost and ended with",
       "caption": "MRR bridge by month",
+      "compactMovement": "+{{newMrr}} new · +{{expansionMrr}} expansion · −{{churnedMrr}} churned",
       "month": "Month",
       "starting": "Starting MRR",
       "netChange": "Net change",

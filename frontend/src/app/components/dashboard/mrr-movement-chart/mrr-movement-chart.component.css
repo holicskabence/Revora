@@ -51,9 +51,14 @@
   background-image: var(--hatch-image);
 }
 
-.columns:not(:has(.hit:focus)) .column.latest app-chart-tooltip,
 .hit:focus app-chart-tooltip {
   display: grid;
+}
+
+@container (min-width: 30rem) {
+  .columns:not(:has(.hit:focus)) .column.latest app-chart-tooltip {
+    display: grid;
+  }
 }
 
 app-chart-frame {

@@ -143,8 +143,8 @@
 .count {
   display: inline-grid;
   place-items: center;
-  min-inline-size: var(--space-5);
-  block-size: var(--space-5);
+  min-inline-size: var(--count-size);
+  block-size: var(--count-size);
   padding-inline: var(--space-1);
   border-radius: var(--radius-full);
   background: var(--clr-contrast);
