@@ -1,4 +1,4 @@
-import { UserProfile } from '../models/user';
+import { UserProfile, WorkspacePlan } from '../models/user';
 
 export const CURRENT_USER_MOCK: UserProfile = {
   fullName: 'Alex Rivera',
@@ -6,3 +6,5 @@ export const CURRENT_USER_MOCK: UserProfile = {
   role: 'Admin',
   location: 'Budapest, Hungary',
 };
+
+export const WORKSPACE_PLAN_MOCK: WorkspacePlan = { plan: 'growth', seatsUsed: 8, seatsIncluded: 10 };

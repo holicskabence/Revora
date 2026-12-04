@@ -1,8 +1,11 @@
 <div class="brand">
-  <a class="brand-link" routerLink="/dashboard" (click)="layoutStore.closeMobileNav()">
-    <span class="brand-mark" aria-hidden="true"><svg lucideTrendingUp [size]="20"></svg></span>
-    <span class="brand-name">Revora</span>
-  </a>
+  <a
+    appBrandLink
+    [attr.aria-label]="'nav.home' | translate"
+    routerLink="/dashboard"
+    [display]="layoutStore.sidebarCollapsed() ? 'mark' : 'full'"
+    (click)="layoutStore.closeMobileNav()"
+  ></a>
   <button
     #closeButton
     appIconButton
@@ -35,7 +38,8 @@
           @if (isGroupOpen(item)) {
             <ul class="sub-list" [id]="item.labelKey + '-children'">
               @for (child of item.children; track child.route) {
-                <li>
+                @let count = countFor(child.count);
+                <li class="sub-entry">
                   <a
                     class="nav-item sub-item"
                     routerLinkActive="active"
@@ -46,6 +50,12 @@
                   >
                     <svg class="nav-icon sub-icon" [lucideIcon]="child.icon" [size]="20" aria-hidden="true"></svg>
                     <span class="nav-label">{{ child.labelKey | translate }}</span>
+                    @if (count > 0) {
+                      <span class="count">
+                        {{ count }}
+                        <span class="visually-hidden">{{ 'nav.counts.' + child.count | translate }}</span>
+                      </span>
+                    }
                   </a>
                 </li>
               }
@@ -86,6 +96,10 @@
     }
   </ul>
 </nav>
+
+@if (!layoutStore.planCardDismissed()) {
+  <app-plan-card />
+}
 
 <button
   class="nav-item collapse-toggle"

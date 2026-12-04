@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { CURRENT_USER_MOCK } from '../mocks/user.mock';
+import { CURRENT_USER_MOCK, WORKSPACE_PLAN_MOCK } from '../mocks/user.mock';
 import { UpdateProfileRequest, UserProfile } from '../models/user';
 import { UserApiService } from './user-api.service';
 
@@ -10,6 +10,7 @@ export class SessionStoreService {
   private readonly currentUserSignal = signal<UserProfile>(CURRENT_USER_MOCK);
 
   readonly currentUser = this.currentUserSignal.asReadonly();
+  readonly workspacePlan = signal(WORKSPACE_PLAN_MOCK).asReadonly();
 
   async updateProfile(request: UpdateProfileRequest): Promise<UserProfile> {
     const profile = await firstValueFrom(this.userApi.updateProfile(this.currentUserSignal(), request));

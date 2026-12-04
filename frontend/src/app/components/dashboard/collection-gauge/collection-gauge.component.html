@@ -11,9 +11,18 @@
     [attr.aria-valuenow]="rate() * 100"
     [attr.aria-label]="'dashboard.collection.rateLabel' | translate"
   >
-    <svg class="ring" viewBox="0 0 200 110" aria-hidden="true">
-      <path class="track" d="M 16 100 A 84 84 0 0 1 184 100" [attr.pathLength]="pathLength" />
-      <path class="fill" d="M 16 100 A 84 84 0 0 1 184 100" [attr.pathLength]="pathLength" [attr.stroke-dasharray]="dashArray()" />
+    <svg class="ring" viewBox="0 0 200 104" aria-hidden="true">
+      <defs>
+        <pattern [attr.id]="patternId" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect class="hatch-line" width="2" height="6" />
+        </pattern>
+      </defs>
+      @for (piece of pieces(); track piece.key) {
+        <path class="piece" [attr.d]="piece.path" [style.color]="piece.color" />
+        @if (piece.filled) {
+          <path class="hatch" [attr.d]="piece.path" [attr.fill]="'url(#' + patternId + ')'" />
+        }
+      }
     </svg>
     <div class="readout">
       <span class="rate">{{ rate() | percent }}</span>

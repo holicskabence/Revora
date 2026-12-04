@@ -40,6 +40,7 @@ export interface OutstandingInvoices {
   readonly invoiceCount: number;
   readonly overdueAmount: number;
   readonly overdueCount: number;
+  readonly overdueCustomers: readonly string[];
 }
 
 export interface PlanRevenue {
@@ -78,6 +79,14 @@ export interface Payment {
   readonly status: PaymentStatus;
 }
 
+export interface PayoutAccount {
+  readonly holder: string;
+  readonly last4: string;
+  readonly currency: string;
+  readonly nextPayoutOn: string;
+  readonly reserveLast4: string;
+}
+
 export interface DashboardOverview {
   readonly currentMrr: number;
   readonly mrrChangeRatio: number;
@@ -88,4 +97,5 @@ export interface DashboardOverview {
   readonly goals: readonly RevenueGoal[];
   readonly renewals: readonly Renewal[];
   readonly payments: readonly Payment[];
+  readonly payoutAccount: PayoutAccount;
 }

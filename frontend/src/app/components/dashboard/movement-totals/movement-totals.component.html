@@ -2,10 +2,7 @@
   @if (stats(); as stats) {
     @for (stat of stats; track stat.key) {
       <div class="stat">
-        <dt class="label">
-          <span class="swatch" [style.background]="stat.color"></span>
-          {{ stat.labelKey | translate }}
-        </dt>
+        <dt class="label">{{ stat.labelKey | translate }}</dt>
         <dd class="value">{{ stat.value | currency: undefined : 'symbol' : '1.0-0' }}</dd>
         <dd>
           <app-trend

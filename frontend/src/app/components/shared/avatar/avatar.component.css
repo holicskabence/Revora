@@ -14,6 +14,10 @@
   user-select: none;
 }
 
+:host(.shape-square) {
+  border-radius: var(--radius-sm);
+}
+
 :host(.size-sm) {
   inline-size: var(--avatar-size-sm);
   block-size: var(--avatar-size-sm);

@@ -6,7 +6,7 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 
 ## Features
 
-- **Dashboard:** current MRR with a new, expansion and churned MRR chart (hover or focus a bar for its values), the movement totals against the previous period, upcoming renewals, the quarterly new MRR target, outstanding invoices, revenue by plan, the collection rate, revenue goals and recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
+- **Dashboard:** laid out after the reference design in `docs/design.md`. Current MRR with a new, expansion and churned MRR chart (bars, or a line of MRR over the period; hover or focus a bar for its values) and the movement totals against the previous period; the quarterly new MRR target; the overdue invoices to chase; revenue by plan; the collection rate gauge; revenue goals; the payout account with quick actions and the customers renewing soon; recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
 - **Customers:** every account with plan, MRR, lifetime value, start date and health, searchable by name or email and filterable by health.
 - **Invoices:** search by number, customer or email, filter by status (with counts), page through the list, and create an invoice as a draft or send it straight away. Wide screens show a table, narrow ones a compact list.
 - **Subscriptions:** plan, billing interval, MRR, start and renewal date and state (active, trialing, past due, canceled), with a notice and a one-click filter when payments are past due.
@@ -15,7 +15,7 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 - **Reports:** CSV exports of invoices, customers, subscriptions and the MRR bridge, built in the browser.
 - **Settings:** edit your profile, and choose the light, dark or system theme.
 - **Support:** answers to common questions and a way to email the team.
-- **App shell:** a sidebar with a collapsible billing group that folds down to icons on desktop and opens as a drawer on phones, a top bar with search, notifications and the signed-in user, translated page titles and a not-found page.
+- **App shell:** a sidebar with a collapsible billing group (with the number of overdue invoices), the workspace plan card, and a toggle that folds it down to icons; on phones it opens as a drawer. A top bar with search, notifications, settings, the signed-in user and a create invoice shortcut; translated page titles and a not-found page.
 - **Design system:** tokens for colour (OKLCH, light and dark theme), type, spacing and charts, and the shared components in `components/shared/`. In development, `/dev/ui` shows every shared component in all its variants and states, with a theme switch.
 
 ## Screenshots

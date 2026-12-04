@@ -1,28 +1,36 @@
-@if (goals(); as goals) {
-  <ul class="goals">
-    @for (goal of goals; track goal.id) {
-      @let label = goal.labelKey | translate;
-      <li class="goal">
-        <div class="row">
-          <span class="label">{{ label }}</span>
-          <span class="figures">
-            @if (goal.unit === 'currency') {
-              <strong>{{ goal.current | compactCurrency }}</strong> / {{ goal.target | compactCurrency }}
-            } @else {
-              <strong>{{ goal.current | number }}</strong> / {{ goal.target | number }}
-            }
-          </span>
-        </div>
-        <app-progress-bar [value]="goal.current" [max]="goal.target" [label]="label" />
-        <span class="due">{{ 'dashboard.goals.due' | translate: { date: (goal.dueDate | date: 'mediumDate') } }}</span>
-      </li>
-    }
-  </ul>
+@if (goals() !== null) {
+  @for (group of groups(); track group.labelKey) {
+    <section class="group">
+      <h3 class="group-label">{{ group.labelKey | translate }}</h3>
+      <ul class="goals">
+        @for (goal of group.goals; track goal.id) {
+          @let label = goal.labelKey | translate;
+          <li class="goal">
+            <span class="thumbnail" aria-hidden="true"><svg [lucideIcon]="goal.icon" [size]="20"></svg></span>
+            <div class="details">
+              <div class="row">
+                <span class="label">{{ label }}</span>
+                <span class="figures">
+                  @if (goal.unit === 'currency') {
+                    <strong>{{ goal.current | compactCurrency }}</strong> / {{ goal.target | compactCurrency }}
+                  } @else {
+                    <strong>{{ goal.current | number }}</strong> / {{ goal.target | number }}
+                  }
+                </span>
+              </div>
+              <app-progress-bar size="lg" [tone]="goal.tone" [value]="goal.current" [max]="goal.target" [label]="label" />
+              <span class="due">{{ 'dashboard.goals.due' | translate: { date: (goal.dueDate | date: 'mediumDate') } }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 } @else {
   <ul class="goals" aria-hidden="true">
     @for (row of skeletonRows; track row) {
       <li class="goal">
-        <app-skeleton class="label-skeleton" />
+        <app-skeleton class="thumbnail-skeleton" />
         <app-skeleton class="bar-skeleton" />
       </li>
     }

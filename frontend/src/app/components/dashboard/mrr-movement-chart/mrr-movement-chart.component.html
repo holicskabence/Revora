@@ -3,7 +3,7 @@
     <ol class="columns" [attr.aria-label]="'dashboard.chart.label' | translate">
       @for (column of columns(); track column.key; let first = $first, last = $last) {
         @let period = 'dashboard.chart.period.' + movement.range | translate: { date: column.periodLabel };
-        <li class="column">
+        <li class="column" [class.latest]="last">
           <button
             class="hit"
             type="button"
@@ -21,8 +21,7 @@
             @for (segment of column.segments; track segment.key) {
               <span
                 class="segment"
-                [class]="'cap-' + segment.cap"
-                [style.background]="segment.color"
+                [style.--segment-color]="segment.color"
                 [style.top.%]="segment.topPercent"
                 [style.height.%]="segment.heightPercent"
               ></span>

@@ -3,21 +3,31 @@
   block-size: var(--meter-height);
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--clr-chart-track);
+  background: var(--clr-chart-inactive);
+}
+
+:host(.size-lg) {
+  block-size: var(--bar-height-lg);
+  border-radius: var(--radius-sm);
 }
 
 .fill {
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background: var(--clr-accent);
+  background-color: var(--clr-chart-1);
+  background-image: var(--hatch-image);
   transition: inline-size var(--duration-slow) var(--ease-out);
 }
 
+:host(.tone-secondary) .fill {
+  background-color: var(--clr-chart-2);
+}
+
 :host(.tone-warning) .fill {
-  background: var(--clr-warning);
+  background-color: var(--clr-warning);
 }
 
 :host(.tone-danger) .fill {
-  background: var(--clr-danger);
+  background-color: var(--clr-danger);
 }

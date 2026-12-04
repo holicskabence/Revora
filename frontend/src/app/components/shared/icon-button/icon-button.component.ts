@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export const ICON_BUTTON_VARIANTS = ['secondary', 'ghost'] as const;
+export const ICON_BUTTON_VARIANTS = ['secondary', 'surface', 'ghost'] as const;
 export type IconButtonVariant = (typeof ICON_BUTTON_VARIANTS)[number];
 
 @Component({

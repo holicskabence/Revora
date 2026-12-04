@@ -2,7 +2,7 @@
   appIconButton
   class="menu-button"
   type="button"
-  variant="ghost"
+  variant="surface"
   aria-controls="app-sidebar"
   [attr.aria-expanded]="layoutStore.mobileNavOpen()"
   [label]="'nav.open' | translate"
@@ -13,14 +13,17 @@
 
 <search class="search">
   <label class="visually-hidden" for="global-search">{{ 'topbar.searchLabel' | translate }}</label>
-  <svg class="search-icon" lucideSearch aria-hidden="true"></svg>
-  <input appInput id="global-search" class="search-input" type="search" [placeholder]="'topbar.searchPlaceholder' | translate" />
+  <svg class="search-icon" lucideSearch [size]="18" aria-hidden="true"></svg>
+  <input id="global-search" class="search-input" type="search" [placeholder]="'topbar.searchPlaceholder' | translate" />
 </search>
 
 <div class="actions">
-  <button appIconButton type="button" [label]="'topbar.notifications' | translate">
+  <button appIconButton type="button" variant="surface" [label]="'topbar.notifications' | translate">
     <svg lucideBell [size]="20" aria-hidden="true"></svg>
   </button>
+  <a appIconButton variant="surface" class="settings-link" routerLink="/settings" [label]="'nav.settings' | translate">
+    <svg lucideSettings [size]="20" aria-hidden="true"></svg>
+  </a>
   @let user = sessionStore.currentUser();
   <a class="user" routerLink="/settings" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
     <app-avatar size="sm" [name]="user.fullName" />
@@ -28,5 +31,9 @@
       <span class="user-name">{{ user.fullName }}</span>
       <span class="user-email">{{ user.email }}</span>
     </span>
+  </a>
+  <a class="create" routerLink="/invoices/new">
+    <svg lucideFilePlus [size]="20" aria-hidden="true"></svg>
+    <span class="create-label">{{ 'invoices.create' | translate }}</span>
   </a>
 </div>

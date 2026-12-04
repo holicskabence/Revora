@@ -2,10 +2,15 @@ import { CurrencyPipe, PercentPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CollectionSummary } from '../../../models/dashboard';
+import { GaugeGeometry, buildGaugePieces } from '../../../utils/gauge-geometry';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TrendComponent } from '../../shared/trend/trend.component';
 
-const GAUGE_PATH_LENGTH = 100;
+const GAUGE_GEOMETRY: GaugeGeometry = { centerX: 100, centerY: 100, outerRadius: 94, innerRadius: 66, segmentCount: 5, gapDegrees: 7 };
+const SEGMENT_COLORS = ['var(--clr-gauge-1)', 'var(--clr-gauge-2)', 'var(--clr-gauge-3)', 'var(--clr-gauge-4)', 'var(--clr-gauge-5)'];
+const INACTIVE_COLOR = 'var(--clr-chart-inactive)';
+
+let nextPatternId = 0;
 
 @Component({
   selector: 'app-collection-gauge',
@@ -16,10 +21,15 @@ const GAUGE_PATH_LENGTH = 100;
 export class CollectionGaugeComponent {
   readonly collection = input.required<CollectionSummary | null>();
 
-  protected readonly pathLength = GAUGE_PATH_LENGTH;
+  protected readonly patternId = `gauge-hatch-${nextPatternId++}`;
   protected readonly rate = computed(() => {
     const collection = this.collection();
     return collection && collection.billed > 0 ? Math.min(1, collection.collected / collection.billed) : 0;
   });
-  protected readonly dashArray = computed(() => `${this.rate() * GAUGE_PATH_LENGTH} ${GAUGE_PATH_LENGTH}`);
+  protected readonly pieces = computed(() =>
+    buildGaugePieces(this.rate(), GAUGE_GEOMETRY).map(piece => ({
+      ...piece,
+      color: piece.filled ? SEGMENT_COLORS[piece.segmentIndex] : INACTIVE_COLOR,
+    })),
+  );
 }

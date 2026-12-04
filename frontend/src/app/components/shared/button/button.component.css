@@ -32,6 +32,12 @@
   color: var(--clr-on-accent);
 }
 
+:host(.variant-contrast) {
+  border-color: transparent;
+  background: var(--clr-contrast);
+  color: var(--clr-on-contrast);
+}
+
 :host(.variant-ghost) {
   border-color: transparent;
   background: transparent;
@@ -50,6 +56,10 @@
 @media (hover: hover) {
   :host(:hover:not(:disabled)) {
     background: var(--clr-surface-muted);
+  }
+
+  :host(.variant-contrast:hover:not(:disabled)) {
+    background: var(--clr-contrast-hover);
   }
 
   :host(.variant-primary:hover:not(:disabled)) {

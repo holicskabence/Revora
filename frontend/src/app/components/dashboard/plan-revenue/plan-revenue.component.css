@@ -5,7 +5,7 @@
 }
 
 .total {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
@@ -13,12 +13,13 @@
 .bar {
   display: flex;
   gap: var(--chart-gap);
-  block-size: var(--meter-height);
+  block-size: var(--bar-height-lg);
 }
 
 .part {
   flex-basis: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  background-image: var(--hatch-image);
 }
 
 .legend {
@@ -38,7 +39,7 @@
 .swatch {
   inline-size: var(--space-3);
   block-size: var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: calc(var(--radius-sm) / 2);
 }
 
 .name {
@@ -64,5 +65,5 @@
 }
 
 .bar-skeleton {
-  block-size: var(--meter-height);
+  block-size: var(--bar-height-lg);
 }

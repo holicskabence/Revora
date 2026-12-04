@@ -1,9 +1,13 @@
 import { LucideIcon } from '@lucide/angular';
 
+export const NAV_COUNTS = ['overdueInvoices'] as const;
+export type NavCount = (typeof NAV_COUNTS)[number];
+
 export interface NavLink {
   readonly labelKey: string;
   readonly route: string;
   readonly icon: LucideIcon;
+  readonly count?: NavCount;
 }
 
 export interface NavGroup {

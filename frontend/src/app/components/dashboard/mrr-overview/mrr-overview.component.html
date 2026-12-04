@@ -1,20 +1,73 @@
-<div class="summary">
-  <div class="hero">
-    <h2 class="hero-label">{{ 'dashboard.mrr.label' | translate }}</h2>
-    @if (currentMrr(); as mrr) {
-      <p class="hero-value">{{ mrr | currency: undefined : 'symbol' : '1.0-0' }}</p>
-      <app-trend [changeRatio]="changeRatio()" [comparison]="'dashboard.comparison.lastMonth' | translate" />
-    } @else {
-      <app-skeleton class="hero-skeleton" />
-    }
+<div class="chart-area">
+  <div class="head">
+    <div class="hero">
+      <h2 class="hero-label">{{ 'dashboard.mrr.label' | translate }}</h2>
+      @if (currentMrr(); as mrr) {
+        <p class="hero-value">{{ mrr | currency: undefined : 'symbol' : '1.0-0' }}</p>
+      } @else {
+        <app-skeleton class="hero-skeleton" />
+      }
+    </div>
+    <div class="controls">
+      <select
+        appSelect
+        size="sm"
+        [attr.aria-label]="'dashboard.range.label' | translate"
+        [ngModel]="range()"
+        (ngModelChange)="changeRange($event)"
+      >
+        @for (option of ranges; track option) {
+          <option [value]="option">{{ 'dashboard.range.short.' + option | translate }}</option>
+        }
+      </select>
+      <div class="view-toggle" role="group" [attr.aria-label]="'dashboard.chart.view' | translate">
+        <button
+          type="button"
+          class="view-button"
+          [attr.aria-pressed]="view() === 'bars'"
+          [title]="'dashboard.chart.bars' | translate"
+          (click)="view.set('bars')"
+        >
+          <svg lucideChartColumn aria-hidden="true"></svg>
+          <span class="visually-hidden">{{ 'dashboard.chart.bars' | translate }}</span>
+        </button>
+        <button
+          type="button"
+          class="view-button"
+          [attr.aria-pressed]="view() === 'line'"
+          [title]="'dashboard.chart.line' | translate"
+          (click)="view.set('line')"
+        >
+          <svg lucideChartLine aria-hidden="true"></svg>
+          <span class="visually-hidden">{{ 'dashboard.chart.line' | translate }}</span>
+        </button>
+      </div>
+    </div>
   </div>
-  <ul class="legend" [attr.aria-label]="'dashboard.chart.legend' | translate">
-    @for (item of series; track item.key) {
-      <li class="legend-item">
-        <span class="swatch" [style.background]="item.color"></span>
-        {{ item.labelKey | translate }}
-      </li>
+
+  @if (view() === 'bars') {
+    <ul class="legend" [attr.aria-label]="'dashboard.chart.legend' | translate">
+      @for (item of series; track item.key) {
+        <li class="legend-item">
+          <span class="swatch" [style.background]="item.color"></span>
+          {{ item.labelKey | translate }}
+        </li>
+      }
+    </ul>
+    <app-mrr-movement-chart [movement]="movement()" [class.refreshing]="movementStatus() === 'loading' && movement() !== null" />
+  } @else {
+    <p class="legend line-note">{{ 'dashboard.chart.lineNote' | translate }}</p>
+    @if (movement(); as movement) {
+      <app-mrr-trend-chart
+        [rows]="lineRows()"
+        [axisFormat]="axisFormats[movement.range]"
+        [periodFormat]="periodFormats[movement.range]"
+        [class.refreshing]="movementStatus() === 'loading'"
+      />
+    } @else {
+      <app-skeleton class="chart-skeleton" />
     }
-  </ul>
+  }
 </div>
-<app-mrr-movement-chart [movement]="movement()" [class.refreshing]="movementStatus() === 'loading' && movement() !== null" />
+
+<app-movement-totals class="totals" [totals]="totals()" [previousTotals]="movement()?.previousTotals ?? null" [range]="range()" />

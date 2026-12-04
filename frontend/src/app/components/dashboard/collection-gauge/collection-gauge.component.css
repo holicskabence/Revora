@@ -11,7 +11,7 @@
 }
 
 .value {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
@@ -26,18 +26,22 @@
 .ring {
   display: block;
   inline-size: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-width: 16;
+  overflow: visible;
 }
 
-.track {
-  stroke: var(--clr-chart-track);
+.piece {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 6;
 }
 
-.fill {
-  stroke: var(--clr-accent);
-  transition: stroke-dasharray var(--duration-slow) var(--ease-out);
+.hatch {
+  stroke: none;
+}
+
+.hatch-line {
+  fill: var(--clr-hatch);
 }
 
 .readout {
@@ -62,13 +66,12 @@
 }
 
 .note {
-  color: var(--clr-text-muted);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
 }
 
 .value-skeleton {
   inline-size: 10ch;
-  block-size: var(--font-size-2xl);
+  block-size: var(--font-size-3xl);
 }
 
 .gauge-skeleton {

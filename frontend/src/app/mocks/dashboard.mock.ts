@@ -5,7 +5,14 @@ export const DASHBOARD_OVERVIEW_MOCK: DashboardOverview = {
   currentMrr: 127450,
   mrrChangeRatio: 0.032,
   revenueTarget: { achieved: 11960, target: 16500, periodStart: '2026-10-01', periodEnd: '2026-12-31' },
-  outstanding: { amount: 14200, invoiceCount: 8, overdueAmount: 3150, overdueCount: 3 },
+  outstanding: {
+    amount: 14200,
+    invoiceCount: 8,
+    overdueAmount: 3150,
+    overdueCount: 3,
+    overdueCustomers: ['Luna Media', 'Quartz & Co', 'Hollow Pines Studio'],
+  },
+  payoutAccount: { holder: 'Revora Inc.', last4: '4821', currency: 'USD', nextPayoutOn: '2026-12-05', reserveLast4: '1207' },
   planRevenue: [
     { plan: 'starter', mrr: 14200 },
     { plan: 'growth', mrr: 38900 },

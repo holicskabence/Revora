@@ -1,7 +1,7 @@
 :host {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .search {
@@ -14,14 +14,29 @@
 .search-icon {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: var(--space-3);
-  color: var(--clr-text-muted);
+  inset-inline-start: var(--space-4);
+  color: var(--clr-text);
   translate: 0 -50%;
   pointer-events: none;
 }
 
 .search-input {
-  padding-inline-start: calc(var(--space-3) + var(--icon-size-sm) + var(--space-2));
+  inline-size: 100%;
+  min-block-size: var(--control-height-lg);
+  padding-inline: calc(var(--space-4) + var(--icon-size-md) + var(--space-2)) var(--space-4);
+  border: var(--hairline) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  font-size: var(--font-size-md);
+}
+
+.search-input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.search-input:focus-visible {
+  border-color: var(--clr-focus);
+  outline-offset: 0;
 }
 
 .actions {
@@ -31,13 +46,19 @@
   margin-inline-start: auto;
 }
 
-.user {
+.settings-link {
+  display: none;
+}
+
+.user,
+.create {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-block-size: var(--control-height-md);
-  padding: var(--space-1);
+  min-block-size: var(--control-height-lg);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
+  background: var(--clr-surface);
   color: var(--clr-text);
   text-decoration: none;
 }
@@ -58,15 +79,30 @@
   font-size: var(--font-size-xs);
 }
 
+.create {
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.create-label {
+  display: none;
+}
+
 @media (hover: hover) {
-  .user:hover {
-    background: var(--clr-surface);
+  .user:hover,
+  .create:hover {
+    background: var(--clr-surface-muted);
   }
 }
 
 @media (min-width: 40rem) {
   .search {
     display: block;
+  }
+
+  .create-label {
+    display: inline;
   }
 }
 
@@ -75,8 +111,12 @@
     display: none;
   }
 
+  .settings-link {
+    display: inline-grid;
+  }
+
   .user {
-    padding-inline-end: var(--space-3);
+    padding-inline-end: var(--space-4);
   }
 
   .user-text {

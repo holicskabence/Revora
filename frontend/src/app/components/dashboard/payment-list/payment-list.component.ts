@@ -26,10 +26,14 @@ const SKELETON_ROWS = [1, 2, 3, 4, 5, 6];
         [message]="'dashboard.payments.emptyMessage' | translate"
       />
     } @else {
+      <div class="list-head" aria-hidden="true">
+        <span>{{ 'dashboard.payments.name' | translate }}</span>
+        <span>{{ 'dashboard.payments.amount' | translate }}</span>
+      </div>
       <ul class="rows">
         @for (payment of paymentList; track payment.id) {
           <li>
-            <app-list-row [name]="payment.customerName" [meta]="payment.paidAt | date: 'mediumDate'">
+            <app-list-row avatarShape="square" [name]="payment.customerName" [meta]="payment.paidAt | date: 'mediumDate'">
               <span class="amount">{{ amountSigns[payment.status] }}{{ payment.amount | currency: undefined : 'symbol' : '1.0-0' }}</span>
               <span class="status" [class]="'status-' + payment.status">{{
                 'dashboard.payments.status.' + payment.status | translate
@@ -40,7 +44,7 @@ const SKELETON_ROWS = [1, 2, 3, 4, 5, 6];
       </ul>
     }
   `,
-  styleUrl: '../dashboard-list.css',
+  styleUrl: './payment-list.component.css',
 })
 export class PaymentListComponent {
   readonly payments = input.required<readonly Payment[] | null>();

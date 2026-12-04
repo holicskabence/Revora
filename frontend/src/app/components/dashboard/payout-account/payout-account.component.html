@@ -1,0 +1,60 @@
+@if (account(); as account) {
+  <div class="cards">
+    <div class="card primary-card">
+      <div class="card-row">
+        <span class="card-kind">{{ 'dashboard.payout.primary' | translate }}</span>
+        <span class="card-currency">{{ account.currency }}</span>
+      </div>
+      <span class="chip" aria-hidden="true"></span>
+      <div class="card-bottom">
+        <span class="card-number">•••• •••• •••• {{ account.last4 }}</span>
+        <div class="card-row">
+          <span>{{ account.holder }}</span>
+          <span>{{ 'dashboard.payout.nextPayout' | translate: { date: (account.nextPayoutOn | date: 'MMM d') } }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="card reserve-card" aria-hidden="true">
+      <span class="card-kind">{{ 'dashboard.payout.reserve' | translate }}</span>
+      <span class="chip"></span>
+      <span class="card-number">•••• {{ account.reserveLast4 }}</span>
+    </div>
+  </div>
+} @else {
+  <app-skeleton class="card-skeleton" />
+}
+
+<ul class="actions">
+  @for (action of quickActions; track action.route) {
+    <li>
+      <a class="action" [routerLink]="action.route">
+        <span class="action-icon" aria-hidden="true"><svg [lucideIcon]="action.icon" [size]="20"></svg></span>
+        <span class="action-label">{{ action.labelKey | translate }}</span>
+      </a>
+    </li>
+  }
+</ul>
+
+<section class="renewals">
+  <h3 class="renewals-title">{{ 'dashboard.payout.renewing' | translate }}</h3>
+  @if (renewals(); as renewals) {
+    <ul class="renewal-list">
+      @for (renewal of renewals; track renewal.id) {
+        <li>
+          <a
+            class="renewal"
+            routerLink="/subscriptions"
+            [attr.aria-label]="
+              'dashboard.payout.renewalLabel' | translate: { customer: renewal.customerName, date: (renewal.renewalDate | date: 'MMM d') }
+            "
+          >
+            <app-avatar shape="square" [name]="renewal.customerName" />
+            <span class="renewal-name">{{ firstName(renewal.customerName) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-skeleton class="renewals-skeleton" />
+  }
+</section>

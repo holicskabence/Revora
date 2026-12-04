@@ -1,0 +1,148 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cards {
+  display: flex;
+  gap: var(--space-3);
+  margin-inline-end: calc(-1 * var(--space-5));
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: var(--payout-card-width);
+  max-inline-size: 85%;
+  aspect-ratio: var(--card-aspect-ratio);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+}
+
+.primary-card {
+  background-color: var(--clr-card);
+  color: var(--clr-on-card);
+}
+
+.reserve-card {
+  background: var(--clr-surface-muted);
+  color: var(--clr-text-muted);
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.card-currency {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chip {
+  inline-size: var(--space-6);
+  block-size: var(--space-5);
+  border-radius: var(--radius-sm);
+  background-color: var(--clr-hatch);
+  background-image: var(--hatch-image);
+}
+
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.card-number {
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--clr-text);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  text-decoration: none;
+}
+
+.action-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  max-inline-size: var(--control-height-lg);
+  border: var(--hairline) solid var(--clr-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.action-label {
+  white-space: nowrap;
+}
+
+.renewals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.renewals-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.renewal-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.renewal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--clr-text);
+  font-size: var(--font-size-xs);
+  text-decoration: none;
+}
+
+.renewal-name {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-skeleton {
+  inline-size: var(--payout-card-width);
+  max-inline-size: 85%;
+  aspect-ratio: var(--card-aspect-ratio);
+}
+
+.renewals-skeleton {
+  block-size: var(--avatar-size-md);
+}
+
+@media (hover: hover) {
+  .action:hover .action-icon {
+    background: var(--clr-surface-muted);
+  }
+}

@@ -4,6 +4,9 @@ import { getInitials } from '../../../utils/initials';
 export const AVATAR_SIZES = ['sm', 'md'] as const;
 export type AvatarSize = (typeof AVATAR_SIZES)[number];
 
+export const AVATAR_SHAPES = ['circle', 'square'] as const;
+export type AvatarShape = (typeof AVATAR_SHAPES)[number];
+
 @Component({
   selector: 'app-avatar',
   template: `
@@ -16,13 +19,14 @@ export type AvatarSize = (typeof AVATAR_SIZES)[number];
   styleUrl: './avatar.component.css',
   host: {
     'aria-hidden': 'true',
-    '[class]': '"size-" + size()',
+    '[class]': '"size-" + size() + " shape-" + shape()',
   },
 })
 export class AvatarComponent {
   readonly name = input.required<string>();
   readonly imageUrl = input<string>();
   readonly size = input<AvatarSize>('md');
+  readonly shape = input<AvatarShape>('circle');
 
   protected readonly initials = computed(() => getInitials(this.name()));
 }

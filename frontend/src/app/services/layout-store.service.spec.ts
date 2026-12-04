@@ -31,6 +31,15 @@ describe('LayoutStoreService', () => {
     expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('true');
   });
 
+  it('dismissPlanCard_Shown_HidesItAndStoresIt', () => {
+    const store = TestBed.inject(LayoutStoreService);
+
+    store.dismissPlanCard();
+
+    expect(store.planCardDismissed()).toBe(true);
+    expect(localStorage.getItem('revora.planCardDismissed')).toBe('true');
+  });
+
   it('closeMobileNav_Open_ClosesIt', () => {
     const store = TestBed.inject(LayoutStoreService);
     store.openMobileNav();

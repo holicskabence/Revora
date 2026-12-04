@@ -14,7 +14,19 @@
     "revenue": "Revenue",
     "reports": "Reports",
     "settings": "Settings",
-    "support": "Support"
+    "support": "Support",
+    "counts": {
+      "overdueInvoices": "overdue invoices"
+    },
+    "planCard": {
+      "label": "Your Revora plan",
+      "title": "{{plan}} plan",
+      "seats": "{{used}} of {{included}} team seats used. Add seats or change plan in settings.",
+      "seatsLabel": "Team seats used",
+      "action": "Manage plan",
+      "dismiss": "Hide plan card"
+    },
+    "home": "Revora dashboard"
   },
   "topbar": {
     "searchLabel": "Search customers and invoices",
@@ -413,7 +425,12 @@
       "label": "Period",
       "7d": "7 days",
       "12w": "12 weeks",
-      "12m": "12 months"
+      "12m": "12 months",
+      "short": {
+        "7d": "7d",
+        "12w": "12w",
+        "12m": "12m"
+      }
     },
     "comparison": {
       "lastMonth": "from last month",
@@ -422,8 +439,7 @@
       "12m": "vs previous 12 months"
     },
     "error": {
-      "heading": "Some dashboard data did not load",
-      "message": "The figures below may be incomplete. Try again, and if it keeps failing, check your connection."
+      "message": "Some dashboard data did not load, so the figures below may be incomplete."
     },
     "mrr": {
       "label": "Monthly recurring revenue"
@@ -441,33 +457,16 @@
         "7d": "{{date}}",
         "12w": "Week of {{date}}",
         "12m": "{{date}}"
-      }
-    },
-    "totals": {
-      "heading": "MRR movement"
-    },
-    "renewals": {
-      "heading": "Upcoming renewals",
-      "subheading": "Next 30 days",
-      "renewsOn": "Renews {{date}}",
-      "perMonth": "{{amount}}/mo",
-      "outlook": {
-        "likely": "Likely",
-        "atRisk": "At risk"
       },
-      "emptyHeading": "No renewals in the next 30 days",
-      "emptyMessage": "Subscriptions that renew soon show up here with their outlook."
+      "view": "Chart type",
+      "bars": "Bars",
+      "line": "Line",
+      "lineNote": "MRR at the end of each period"
     },
     "target": {
       "heading": "Quarterly new MRR target",
-      "progressLabel": "New MRR towards the quarterly target",
-      "reached": "{{share}} reached"
-    },
-    "outstanding": {
-      "heading": "Outstanding invoices",
-      "action": "Review invoices",
-      "awaiting": "{{count}} invoices awaiting payment",
-      "overdue": "{{count}} overdue, {{amount}} in total"
+      "period": "{{start}} – {{end}}",
+      "progressLabel": "New MRR towards the quarterly target"
     },
     "plans": {
       "heading": "Revenue by plan",
@@ -486,7 +485,10 @@
       "arr": "Annual recurring revenue",
       "newCustomers": "New customers this quarter",
       "enterprise": "Enterprise customers",
-      "due": "Due {{date}}"
+      "due": "Due {{date}}",
+      "thisYear": "This year",
+      "longTerm": "Long term",
+      "action": "View revenue"
     },
     "payments": {
       "heading": "Recent payments",
@@ -496,7 +498,36 @@
         "refunded": "Refunded"
       },
       "emptyHeading": "No payments yet",
-      "emptyMessage": "Payments appear here as soon as customers pay an invoice."
+      "emptyMessage": "Payments appear here as soon as customers pay an invoice.",
+      "name": "Name",
+      "amount": "Amount",
+      "action": "All invoices"
+    },
+    "tip": {
+      "title": "{{count}} invoices are overdue",
+      "message": "{{customers}} owe {{amount}} in total. A short reminder now usually gets them paid this week.",
+      "action": "Review overdue invoices",
+      "clearTitle": "No overdue invoices",
+      "clearMessage": "All {{count}} open invoices are within their payment terms.",
+      "clearAction": "Open invoices"
+    },
+    "aside": "Payouts and payments",
+    "payout": {
+      "heading": "Payout account",
+      "subheading": "Quick actions",
+      "manage": "Manage",
+      "primary": "Main account",
+      "reserve": "Reserve account",
+      "nextPayout": "Next payout {{date}}",
+      "renewing": "Renewing soon",
+      "renewalLabel": "{{customer}} renews {{date}}",
+      "actions": {
+        "invoice": "Invoice",
+        "customers": "Customers",
+        "export": "Export",
+        "revenue": "Revenue",
+        "plans": "Plans"
+      }
     }
   },
   "theme": {
@@ -536,14 +567,16 @@
       "primary": "Primary",
       "secondary": "Secondary",
       "ghost": "Ghost",
-      "danger": "Danger"
+      "danger": "Danger",
+      "contrast": "Contrast"
     },
     "tone": {
       "neutral": "Draft",
       "accent": "Trialing",
       "success": "Paid",
       "warning": "Pending",
-      "danger": "Overdue"
+      "danger": "Overdue",
+      "secondary": "Second series"
     },
     "panelHeading": "Monthly revenue target",
     "panelSubheading": "December 2026",

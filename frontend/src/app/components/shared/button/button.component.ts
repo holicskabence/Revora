@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export const BUTTON_VARIANTS = ['primary', 'secondary', 'ghost', 'danger'] as const;
+export const BUTTON_VARIANTS = ['primary', 'secondary', 'contrast', 'ghost', 'danger'] as const;
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
 
 export const BUTTON_SIZES = ['sm', 'md'] as const;

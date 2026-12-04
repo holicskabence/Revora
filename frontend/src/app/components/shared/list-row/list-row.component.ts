@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
-import { AvatarComponent } from '../avatar/avatar.component';
+import { AvatarComponent, AvatarShape } from '../avatar/avatar.component';
 
 @Component({
   selector: 'app-list-row',
   imports: [AvatarComponent],
   template: `
-    <app-avatar size="sm" [name]="name()" />
+    <app-avatar size="sm" [shape]="avatarShape()" [name]="name()" />
     <div class="text">
       <span class="name">{{ name() }}</span>
       @if (meta()) {
@@ -21,4 +21,5 @@ import { AvatarComponent } from '../avatar/avatar.component';
 export class ListRowComponent {
   readonly name = input.required<string>();
   readonly meta = input<string | null>(null);
+  readonly avatarShape = input<AvatarShape>('circle');
 }

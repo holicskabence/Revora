@@ -8,19 +8,15 @@ import { ChartFrameComponent } from '../../shared/chart-frame/chart-frame.compon
 import { ChartTooltipComponent, ChartTooltipRow } from '../../shared/chart-tooltip/chart-tooltip.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { MRR_SERIES, MrrSeries } from '../mrr-series';
+import { AXIS_DATE_FORMATS, PERIOD_DATE_FORMATS } from '../range-formats';
 
-const AXIS_DATE_FORMATS: Readonly<Record<DashboardRange, string>> = { '7d': 'EEE', '12w': 'MMM d', '12m': 'MMM' };
-const PERIOD_DATE_FORMATS: Readonly<Record<DashboardRange, string>> = { '7d': 'EEEE, MMM d', '12w': 'MMM d', '12m': 'MMMM y' };
 const [NEW_SERIES, EXPANSION_SERIES, CHURNED_SERIES] = MRR_SERIES;
-
-type SegmentCap = 'top' | 'bottom' | 'none';
 
 interface ChartSegment {
   readonly key: string;
   readonly color: string;
   readonly topPercent: number;
   readonly heightPercent: number;
-  readonly cap: SegmentCap;
 }
 
 interface ChartColumn {
@@ -63,9 +59,9 @@ export class MrrMovementChartComponent {
   private toColumn(point: MrrMovementPoint, range: DashboardRange, scale: LinearScale): ChartColumn {
     const positiveTop = point.newMrr + point.expansionMrr;
     const segments = [
-      this.segment(NEW_SERIES, point.newMrr, 0, scale, point.expansionMrr === 0 ? 'top' : 'none'),
-      this.segment(EXPANSION_SERIES, positiveTop, point.newMrr, scale, 'top'),
-      this.segment(CHURNED_SERIES, 0, -point.churnedMrr, scale, 'bottom'),
+      this.segment(NEW_SERIES, point.newMrr, 0, scale),
+      this.segment(EXPANSION_SERIES, positiveTop, point.newMrr, scale),
+      this.segment(CHURNED_SERIES, 0, -point.churnedMrr, scale),
     ].filter(segment => segment.heightPercent > 0);
 
     const tooltipRows = MRR_SERIES.map(series => ({
@@ -85,8 +81,8 @@ export class MrrMovementChartComponent {
     };
   }
 
-  private segment(series: MrrSeries, upper: number, lower: number, scale: LinearScale, cap: SegmentCap): ChartSegment {
+  private segment(series: MrrSeries, upper: number, lower: number, scale: LinearScale): ChartSegment {
     const topPercent = positionPercent(upper, scale);
-    return { key: series.key, color: series.color, topPercent, heightPercent: positionPercent(lower, scale) - topPercent, cap };
+    return { key: series.key, color: series.color, topPercent, heightPercent: positionPercent(lower, scale) - topPercent };
   }
 }

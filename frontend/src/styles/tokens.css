@@ -20,6 +20,7 @@
   --accent-100: oklch(91% 0.045 283);
   --accent-300: oklch(80% 0.1 280);
   --accent-400: oklch(72% 0.14 278);
+  --accent-500: oklch(60% 0.18 277);
   --accent-600: oklch(49.2% 0.209 275);
   --accent-700: oklch(43% 0.19 275);
   --accent-950: oklch(30% 0.1 278);
@@ -81,6 +82,20 @@
   --clr-chart-track: light-dark(var(--gray-200), var(--gray-800));
   --clr-chart-grid: light-dark(var(--gray-200), var(--gray-800));
   --clr-chart-axis: light-dark(var(--gray-300), var(--gray-700));
+  --clr-chart-inactive: light-dark(var(--gray-100), var(--gray-850));
+  --clr-hatch: light-dark(oklch(100% 0 0 / 24%), oklch(0% 0 0 / 22%));
+  --clr-gauge-1: light-dark(var(--accent-300), var(--accent-700));
+  --clr-gauge-2: light-dark(var(--accent-400), var(--accent-600));
+  --clr-gauge-3: light-dark(var(--accent-500), var(--accent-500));
+  --clr-gauge-4: light-dark(var(--accent-600), var(--accent-400));
+  --clr-gauge-5: light-dark(var(--accent-700), var(--accent-300));
+  --clr-contrast: light-dark(var(--gray-900), var(--gray-50));
+  --clr-contrast-hover: light-dark(var(--gray-700), var(--gray-200));
+  --clr-on-contrast: light-dark(white, var(--gray-950));
+  --clr-card: light-dark(var(--accent-600), var(--accent-700));
+  --clr-on-card: white;
+
+  --hatch-image: repeating-linear-gradient(-45deg, transparent 0 0.3rem, var(--clr-hatch) 0.3rem 0.4rem);
 
   --shadow-color: light-dark(oklch(20% 0.01 var(--neutral-hue) / 12%), oklch(0% 0 0 / 50%));
   --shadow-sm: 0 1px 2px var(--shadow-color), 0 2px 6px var(--shadow-color);
@@ -113,28 +128,38 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   --control-height-sm: 2rem;
   --control-height-md: 2.5rem;
+  --control-height-lg: 2.75rem;
   --icon-size-sm: 1rem;
   --icon-size-md: 1.25rem;
   --avatar-size-sm: 2rem;
   --avatar-size-md: 2.5rem;
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 4.5rem;
+  --nav-marker-width: 3px;
   --content-max-width: 100rem;
   --panel-min-width: 18rem;
   --search-max-width: 28rem;
   --form-max-width: 48rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
-  --chart-bar-max-width: 1.5rem;
+  --chart-bar-max-width: 3.5rem;
+  --bar-height-lg: 1.25rem;
+  --thumbnail-size: 2.5rem;
+  --payout-card-width: 17rem;
+  --card-aspect-ratio: 1.6;
+  --aside-width: 22rem;
+  --totals-width: 13rem;
+  --mosaic-tile: 1.5rem;
   --chart-line-width: 2px;
-  --chart-gap: 2px;
+  --chart-gap: 3px;
   --gauge-max-width: 16rem;
   --hairline: 1px;
   --opacity-dimmed: 0.4;
