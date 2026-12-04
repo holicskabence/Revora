@@ -17,6 +17,7 @@
   inline-size: var(--control-height-lg);
   block-size: var(--control-height-lg);
   border-color: transparent;
+  box-shadow: var(--shadow-control);
 }
 
 :host(.variant-ghost) {
@@ -32,8 +33,14 @@
 
 @media (hover: hover) {
   :host(:hover:not(:disabled)) {
-    background: var(--clr-surface-muted);
+    border-color: var(--clr-control-hover-border);
+    background: var(--clr-control-hover);
     color: var(--clr-text);
+  }
+
+  :host(.variant-surface:hover:not(:disabled)),
+  :host(.variant-ghost:hover:not(:disabled)) {
+    border-color: transparent;
   }
 }
 

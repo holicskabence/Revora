@@ -6,6 +6,7 @@
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--clr-surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .header {

@@ -163,6 +163,7 @@
 
 @media (hover: hover) {
   .action:hover .action-icon {
-    background: var(--clr-surface-muted);
+    border-color: var(--clr-control-hover-border);
+    background: var(--clr-control-hover);
   }
 }

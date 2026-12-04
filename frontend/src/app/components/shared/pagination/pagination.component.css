@@ -44,7 +44,7 @@
 
 @media (hover: hover) {
   .page:hover:not(.current) {
-    background: var(--clr-surface-muted);
+    background: var(--clr-control-hover);
     color: var(--clr-text);
   }
 }

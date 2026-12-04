@@ -15,7 +15,10 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: var(--transition-colors), var(--transition-press);
+  transition:
+    var(--transition-colors),
+    var(--transition-press),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 :host(.size-sm) {
@@ -26,7 +29,9 @@
 
 :host(.variant-primary) {
   border-color: transparent;
-  background: var(--clr-accent);
+  background-color: var(--clr-accent);
+  background-image: var(--sheen-image);
+  box-shadow: var(--shadow-control);
   color: var(--clr-on-accent);
 }
 
@@ -54,19 +59,27 @@
 
 @media (hover: hover) {
   :host(:hover:not(:disabled)) {
-    background: var(--clr-surface-muted);
+    border-color: var(--clr-control-hover-border);
+    background-color: var(--clr-control-hover);
+  }
+
+  :host(.variant-ghost:hover:not(:disabled)) {
+    border-color: transparent;
   }
 
   :host(.variant-contrast:hover:not(:disabled)) {
-    background: var(--clr-contrast-hover);
+    border-color: transparent;
+    background-color: var(--clr-contrast-hover);
   }
 
   :host(.variant-primary:hover:not(:disabled)) {
-    background: var(--clr-accent-hover);
+    border-color: transparent;
+    background-color: var(--clr-accent-hover);
   }
 
   :host(.variant-danger:hover:not(:disabled)) {
-    background: var(--clr-danger-hover);
+    border-color: transparent;
+    background-color: var(--clr-danger-hover);
   }
 }
 
@@ -74,6 +87,7 @@
 :host([aria-disabled='true']) {
   border-color: var(--clr-border);
   background: var(--clr-surface-muted);
+  box-shadow: none;
   color: var(--clr-text-muted);
   cursor: not-allowed;
 }

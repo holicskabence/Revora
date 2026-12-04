@@ -28,7 +28,8 @@
   border: var(--hairline) solid transparent;
   border-radius: var(--radius-md);
   background: var(--clr-surface);
-  font-size: var(--font-size-md);
+  box-shadow: var(--shadow-control);
+  font-size: var(--font-size-control);
 }
 
 .search-input::placeholder {
@@ -60,6 +61,7 @@
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   background: var(--clr-surface);
+  box-shadow: var(--shadow-control);
   color: var(--clr-text);
   text-decoration: none;
   transition: var(--transition-colors), var(--transition-press);
@@ -99,7 +101,7 @@
 @media (hover: hover) {
   .user:hover,
   .create:hover {
-    background: var(--clr-surface-muted);
+    background: var(--clr-control-hover);
   }
 }
 
