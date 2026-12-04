@@ -213,6 +213,47 @@
         "name": "MRR bridge",
         "details": "Starting MRR, new, expansion and churned MRR and ending MRR for each month this year."
       }
+    },
+    "aside": "Export activity and scheduled reports",
+    "lastExport": "Last downloaded {{date}} by {{name}}",
+    "history": {
+      "heading": "Recent exports",
+      "subheading": "Latest downloads by your team",
+      "caption": "Recent CSV downloads with report, file, person, time and row count",
+      "report": "Report",
+      "exportedBy": "Exported by",
+      "exportedAt": "Exported",
+      "rows": "Rows",
+      "rowCount": "{{count}} rows",
+      "compactMeta": "{{name}} · {{date}}",
+      "emptyHeading": "No exports yet",
+      "emptyMessage": "CSV downloads from you and your team show up here.",
+      "error": {
+        "heading": "Export history did not load",
+        "message": "Check your connection and try again."
+      }
+    },
+    "activity": {
+      "heading": "Export activity",
+      "subheading": "Last 30 days",
+      "barLabel": "Share of downloads by report",
+      "caption": "CSV downloads across your team"
+    },
+    "schedules": {
+      "heading": "Scheduled reports",
+      "subheading": "{{count}} active, sent by email",
+      "meta": "{{cadence}} · {{recipient}}",
+      "emptyHeading": "No scheduled reports",
+      "emptyMessage": "Reports you schedule are emailed as CSV and show up here."
+    },
+    "cadence": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "scheduleState": {
+      "active": "Active",
+      "paused": "Paused"
     }
   },
   "revenue": {

@@ -1,22 +1,126 @@
 <app-page-header [heading]="'reports.title' | translate" [description]="'reports.description' | translate" />
 
-<app-panel [heading]="'reports.exports.heading' | translate" [subheading]="'reports.exports.subheading' | translate">
-  <ul class="reports">
-    @for (reportId of reportIds; track reportId) {
-      @let exporting = reportStore.exporting() === reportId;
-      <li class="report">
-        <div class="text">
-          <h3 class="name">{{ 'reports.items.' + reportId + '.name' | translate }}</h3>
-          <p class="details">{{ 'reports.items.' + reportId + '.details' | translate }}</p>
-          @if (reportStore.failed() === reportId) {
-            <p class="error" role="alert">{{ 'reports.failed' | translate }}</p>
+<div class="layout">
+  <div class="main">
+    <app-panel [heading]="'reports.exports.heading' | translate" [subheading]="'reports.exports.subheading' | translate">
+      <ul class="reports">
+        @for (reportId of reportIds; track reportId) {
+          @let exporting = reportStore.exporting() === reportId;
+          <li class="report">
+            <div class="text">
+              <h3 class="name">{{ 'reports.items.' + reportId + '.name' | translate }}</h3>
+              <p class="details">{{ 'reports.items.' + reportId + '.details' | translate }}</p>
+              @if (reportStore.latestExports()[reportId]; as latest) {
+                <p class="last">
+                  {{ 'reports.lastExport' | translate: { date: (latest.exportedAt | date: 'mediumDate'), name: latest.exportedBy } }}
+                </p>
+              }
+              @if (reportStore.failed() === reportId) {
+                <p class="error" role="alert">{{ 'reports.failed' | translate }}</p>
+              }
+            </div>
+            <button appButton type="button" [disabled]="reportStore.exporting() !== null" (click)="reportStore.export(reportId)">
+              <svg lucideDownload aria-hidden="true"></svg>
+              {{ (exporting ? 'reports.preparing' : 'reports.download') | translate }}
+            </button>
+          </li>
+        }
+      </ul>
+    </app-panel>
+
+    <app-panel [heading]="'reports.history.heading' | translate" [subheading]="'reports.history.subheading' | translate">
+      @switch (reportStore.status()) {
+        @case ('failed') {
+          <app-empty-state [heading]="'reports.history.error.heading' | translate" [message]="'reports.history.error.message' | translate">
+            <button appButton type="button" variant="primary" (click)="reportStore.load()">{{ 'common.retry' | translate }}</button>
+          </app-empty-state>
+        }
+        @case ('loaded') {
+          @let records = recentHistory();
+          @if (records.length === 0) {
+            <app-empty-state
+              [heading]="'reports.history.emptyHeading' | translate"
+              [message]="'reports.history.emptyMessage' | translate"
+            />
+          } @else {
+            <ul class="compact-list">
+              @for (record of records; track record.id) {
+                <li>
+                  <app-list-row
+                    avatarShape="square"
+                    [name]="'reports.items.' + record.reportId + '.name' | translate"
+                    [meta]="
+                      'reports.history.compactMeta' | translate: { name: record.exportedBy, date: (record.exportedAt | date: 'mediumDate') }
+                    "
+                  >
+                    <span class="amount">{{ 'reports.history.rowCount' | translate: { count: record.rowCount } }}</span>
+                  </app-list-row>
+                </li>
+              }
+            </ul>
+            <div class="table-scroll">
+              <table appTable>
+                <caption class="visually-hidden">
+                  {{
+                    'reports.history.caption' | translate
+                  }}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'reports.history.report' | translate }}</th>
+                    <th scope="col" class="col-by">{{ 'reports.history.exportedBy' | translate }}</th>
+                    <th scope="col">{{ 'reports.history.exportedAt' | translate }}</th>
+                    <th scope="col" class="numeric">{{ 'reports.history.rows' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (record of records; track record.id) {
+                    <tr>
+                      <td>
+                        {{ 'reports.items.' + record.reportId + '.name' | translate }}
+                        <span class="cell-meta">{{ record.fileName }}</span>
+                      </td>
+                      <td class="col-by"><app-list-row [name]="record.exportedBy" /></td>
+                      <td class="nowrap">
+                        {{ record.exportedAt | date: 'mediumDate' }}
+                        <span class="cell-meta">{{ record.exportedAt | date: 'shortTime' }}</span>
+                      </td>
+                      <td class="numeric amount">{{ record.rowCount | number }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           }
-        </div>
-        <button appButton type="button" [disabled]="reportStore.exporting() !== null" (click)="reportStore.export(reportId)">
-          <svg lucideDownload aria-hidden="true"></svg>
-          {{ (exporting ? 'reports.preparing' : 'reports.download') | translate }}
-        </button>
-      </li>
-    }
-  </ul>
-</app-panel>
+        }
+        @default {
+          <div class="skeleton-rows" aria-hidden="true">
+            @for (row of skeletonRows; track row) {
+              <app-skeleton class="row-skeleton" />
+            }
+          </div>
+        }
+      }
+    </app-panel>
+  </div>
+
+  @if (reportStore.status() !== 'failed') {
+    <aside class="aside" [attr.aria-label]="'reports.aside' | translate">
+      <app-panel [heading]="'reports.activity.heading' | translate" [subheading]="'reports.activity.subheading' | translate">
+        <app-share-breakdown
+          unit="count"
+          [segments]="activitySegments()"
+          [barLabel]="'reports.activity.barLabel' | translate"
+          [caption]="'reports.activity.caption' | translate"
+        />
+      </app-panel>
+
+      <app-panel
+        [heading]="'reports.schedules.heading' | translate"
+        [subheading]="'reports.schedules.subheading' | translate: { count: reportStore.activeScheduleCount() }"
+      >
+        <app-schedule-list [schedules]="schedules()" />
+      </app-panel>
+    </aside>
+  }
+</div>

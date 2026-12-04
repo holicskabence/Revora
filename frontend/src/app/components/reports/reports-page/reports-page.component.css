@@ -1,7 +1,7 @@
-:host {
+.main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-3);
 }
 
 .reports {
@@ -46,7 +46,22 @@
   font-size: var(--font-size-sm);
 }
 
+.last {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
 .error {
   color: var(--clr-danger);
   font-size: var(--font-size-sm);
+}
+
+.col-by {
+  display: none;
+}
+
+@container (min-width: 44rem) {
+  .col-by {
+    display: table-cell;
+  }
 }
