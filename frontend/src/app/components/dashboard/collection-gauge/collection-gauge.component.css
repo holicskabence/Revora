@@ -30,6 +30,23 @@
   overflow: visible;
 }
 
+.piece,
+.hatch {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--duration-slow) var(--ease-out) calc(var(--piece-index) * var(--stagger-step)),
+    scale var(--duration-slow) var(--ease-out) calc(var(--piece-index) * var(--stagger-step));
+}
+
+@starting-style {
+  .piece,
+  .hatch {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
 .piece {
   fill: currentColor;
   stroke: currentColor;

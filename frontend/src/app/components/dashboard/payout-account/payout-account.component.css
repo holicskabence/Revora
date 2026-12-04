@@ -107,7 +107,11 @@
   max-inline-size: var(--control-height-lg);
   border: var(--hairline) solid var(--clr-border);
   border-radius: var(--radius-md);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors), var(--transition-press);
+}
+
+.action:active .action-icon {
+  scale: var(--press-scale);
 }
 
 .action-label {

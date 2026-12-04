@@ -1,10 +1,18 @@
 :host {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
   border: var(--hairline) solid var(--clr-border);
   border-radius: var(--radius-lg);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    translate var(--duration-normal) var(--ease-out);
+}
+
+:host(.leaving) {
+  opacity: 0;
+  translate: 0 var(--enter-offset);
 }
 
 .plan-top {
@@ -40,4 +48,10 @@
 
 .plan-action {
   margin-block-start: var(--space-2);
+}
+
+@media (min-height: 56rem) {
+  :host {
+    display: flex;
+  }
 }

@@ -29,6 +29,11 @@
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: var(--transition-colors), var(--transition-press);
+}
+
+.page:active {
+  scale: var(--press-scale);
 }
 
 .page.current {

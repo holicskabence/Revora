@@ -36,6 +36,11 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.link svg {
+  transition: translate var(--duration-fast) var(--ease-out);
 }
 
 .mosaic {
@@ -85,6 +90,10 @@
 @media (hover: hover) {
   .link:hover {
     color: var(--clr-accent);
+  }
+
+  .link:hover svg {
+    translate: var(--space-1) 0;
   }
 }
 

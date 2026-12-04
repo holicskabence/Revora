@@ -36,7 +36,7 @@
             <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
           </button>
           @if (isGroupOpen(item)) {
-            <ul class="sub-list" [id]="item.labelKey + '-children'">
+            <ul class="sub-list" animate.leave="leaving" [id]="item.labelKey + '-children'">
               @for (child of item.children; track child.route) {
                 @let count = countFor(child.count);
                 <li class="sub-entry">
@@ -98,7 +98,7 @@
 </nav>
 
 @if (!layoutStore.planCardDismissed()) {
-  <app-plan-card />
+  <app-plan-card animate.leave="leaving" />
 }
 
 <button

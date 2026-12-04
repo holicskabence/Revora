@@ -47,6 +47,7 @@ export class MrrMovementChartComponent {
     const lowest = Math.min(0, ...points.map(point => -point.churnedMrr));
     return buildLinearScale(lowest, highest);
   });
+  protected readonly baselinePercent = computed(() => positionPercent(0, this.scale()));
   protected readonly axisLabels = computed(() => {
     const movement = this.movement();
     return movement ? movement.points.map(point => formatDate(point.periodStart, AXIS_DATE_FORMATS[movement.range], this.locale)) : [];

@@ -3,4 +3,11 @@
   min-block-size: var(--font-size-md);
   border-radius: var(--radius-sm);
   background: var(--clr-skeleton);
+  animation: pulse var(--duration-pulse) var(--ease-in-out) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--opacity-dimmed);
+  }
 }

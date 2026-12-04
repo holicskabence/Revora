@@ -7,7 +7,7 @@
   background: var(--clr-surface);
   color: var(--clr-text);
   font-size: var(--font-size-md);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors);
 }
 
 :host::placeholder {

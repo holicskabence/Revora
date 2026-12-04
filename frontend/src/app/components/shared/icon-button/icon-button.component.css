@@ -10,7 +10,7 @@
   background: var(--clr-surface);
   color: var(--clr-text);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors), var(--transition-press);
 }
 
 :host(.variant-surface) {
@@ -27,6 +27,7 @@
 
 :host(:active:not(:disabled)) {
   border-color: var(--clr-border-strong);
+  scale: var(--press-scale);
 }
 
 @media (hover: hover) {

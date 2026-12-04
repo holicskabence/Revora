@@ -66,6 +66,11 @@
   background: var(--clr-surface);
   color: var(--clr-text-muted);
   cursor: pointer;
+  transition: var(--transition-colors), var(--transition-press);
+}
+
+.view-button:active {
+  scale: var(--press-scale);
 }
 
 .view-button:first-child {

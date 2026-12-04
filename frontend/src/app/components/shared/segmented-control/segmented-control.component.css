@@ -17,9 +17,11 @@
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors), var(--transition-press);
+}
+
+.segment:active {
+  scale: var(--press-scale);
 }
 
 .segment:has(:checked) {

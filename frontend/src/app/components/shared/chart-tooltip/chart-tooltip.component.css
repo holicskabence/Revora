@@ -14,6 +14,15 @@
   white-space: nowrap;
   translate: -50% calc(-100% - var(--space-2));
   pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    display var(--duration-fast) allow-discrete;
+}
+
+@starting-style {
+  :host {
+    opacity: 0;
+  }
 }
 
 :host(.align-start) {

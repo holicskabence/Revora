@@ -26,6 +26,17 @@
   z-index: calc(var(--z-overlay) - 1);
   border: 0;
   background: var(--clr-backdrop);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.backdrop.leaving {
+  opacity: 0;
+}
+
+@starting-style {
+  .backdrop {
+    opacity: 0;
+  }
 }
 
 .main {
@@ -47,6 +58,7 @@
   :host {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     background: var(--clr-surface);
+    transition: grid-template-columns var(--duration-normal) var(--ease-out);
   }
 
   :host(.sidebar-collapsed) {

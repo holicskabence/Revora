@@ -13,6 +13,7 @@
 
 .fill {
   display: block;
+  inline-size: calc(var(--progress) * 1%);
   block-size: 100%;
   border-radius: inherit;
   background-color: var(--clr-chart-1);
@@ -30,4 +31,10 @@
 
 :host(.tone-danger) .fill {
   background-color: var(--clr-danger);
+}
+
+@starting-style {
+  .fill {
+    inline-size: 0;
+  }
 }

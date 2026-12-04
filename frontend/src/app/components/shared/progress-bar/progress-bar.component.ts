@@ -10,7 +10,7 @@ const PERCENT = 100;
 
 @Component({
   selector: 'app-progress-bar',
-  template: '<span class="fill" [style.inline-size.%]="percent()"></span>',
+  template: '<span class="fill" [style.--progress]="percent()"></span>',
   styleUrl: './progress-bar.component.css',
   host: {
     role: 'progressbar',

@@ -5,6 +5,7 @@
 @if (layoutStore.mobileNavOpen()) {
   <button
     class="backdrop"
+    animate.leave="leaving"
     type="button"
     tabindex="-1"
     [attr.aria-label]="'nav.close' | translate"

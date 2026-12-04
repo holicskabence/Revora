@@ -13,6 +13,14 @@ app-chart-frame {
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
+  clip-path: inset(0 -1% 0 -1%);
+  transition: clip-path var(--duration-slow) var(--ease-out);
+}
+
+@starting-style {
+  .line {
+    clip-path: inset(0 100% 0 -1%);
+  }
 }
 
 .area {

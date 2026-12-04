@@ -20,7 +20,9 @@
 }
 
 .part {
+  flex-grow: var(--share);
   flex-basis: 0;
+  transition: flex-grow var(--duration-slow) var(--ease-out);
   border-radius: var(--radius-sm);
   background-image: var(--hatch-image);
 }
@@ -82,5 +84,11 @@
 
   .amount {
     display: block;
+  }
+}
+
+@starting-style {
+  .part {
+    flex-grow: 0;
   }
 }

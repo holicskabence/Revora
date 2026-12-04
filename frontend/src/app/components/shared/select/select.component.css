@@ -7,9 +7,7 @@
   color: var(--clr-text);
   font-size: var(--font-size-md);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors);
 }
 
 .app-select.size-sm {
