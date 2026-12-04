@@ -1,23 +1,9 @@
-:host {
-  display: block;
-}
-
-.rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 .list-head {
   display: flex;
   justify-content: space-between;
   margin-block-end: var(--space-3);
   color: var(--clr-text-muted);
   font-size: var(--font-size-xs);
-}
-
-.amount {
-  font-weight: var(--font-weight-medium);
 }
 
 .status {
@@ -35,8 +21,4 @@
 
 .status-refunded {
   color: var(--clr-text-muted);
-}
-
-.row-skeleton {
-  block-size: var(--avatar-size-sm);
 }

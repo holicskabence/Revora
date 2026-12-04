@@ -10,10 +10,13 @@ function aCustomer(overrides: Partial<Customer> = {}): Customer {
     name: 'Northwind Labs',
     email: 'billing@northwindlabs.dev',
     plan: 'growth',
+    seats: 8,
     mrr: 2400,
+    previousMrr: 2400,
     lifetimeValue: 57600,
     customerSince: '2024-12-08',
     health: 'healthy',
+    riskReason: null,
     ...overrides,
   };
 }
@@ -68,5 +71,27 @@ describe('CustomerStoreService', () => {
     await store.load();
 
     expect(store.healthCounts()).toEqual({ healthy: 2, atRisk: 0, churned: 1 });
+  });
+
+  it('atRisk_MixedHealth_KeepsAtRiskSortedByMrr', async () => {
+    api.customers = () =>
+      of([
+        aCustomer({ id: 'small', health: 'atRisk', mrr: 650 }),
+        aCustomer({ id: 'healthy', health: 'healthy', mrr: 9000 }),
+        aCustomer({ id: 'large', health: 'atRisk', mrr: 9200 }),
+      ]);
+
+    await store.load();
+
+    expect(store.atRisk().map(customer => customer.id)).toEqual(['large', 'small']);
+  });
+
+  it('atRiskMrr_TwoAtRiskCustomers_SumsTheirMrr', async () => {
+    api.customers = () =>
+      of([aCustomer({ health: 'atRisk', mrr: 650 }), aCustomer({ health: 'atRisk', mrr: 1450 }), aCustomer({ mrr: 9000 })]);
+
+    await store.load();
+
+    expect(store.atRiskMrr()).toBe(2100);
   });
 });

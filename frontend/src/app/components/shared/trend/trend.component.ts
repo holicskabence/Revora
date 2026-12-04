@@ -22,7 +22,9 @@ export type TrendPolarity = (typeof TREND_POLARITIES)[number];
         }
         {{ absoluteRatio() | percent: '1.0-1' }}
       </span>
-      <span class="comparison">{{ comparison() }}</span>
+      @if (comparison()) {
+        <span class="comparison">{{ comparison() }}</span>
+      }
     }
   `,
   styleUrl: './trend.component.css',
@@ -32,7 +34,7 @@ export type TrendPolarity = (typeof TREND_POLARITIES)[number];
 })
 export class TrendComponent {
   readonly changeRatio = input.required<number | null>();
-  readonly comparison = input.required<string>();
+  readonly comparison = input('');
   readonly polarity = input<TrendPolarity>('upIsGood');
 
   protected readonly absoluteRatio = computed(() => Math.abs(this.changeRatio() ?? 0));

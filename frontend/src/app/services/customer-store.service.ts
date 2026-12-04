@@ -27,6 +27,12 @@ export class CustomerStoreService {
   readonly hasFilters = this.list.hasFilters;
   readonly pageWindow = this.list.pageWindow;
   readonly healthCounts = computed(() => countBy(this.customersSignal(), customer => customer.health, EMPTY_HEALTH_COUNTS));
+  readonly atRisk = computed(() =>
+    this.customersSignal()
+      .filter(customer => customer.health === 'atRisk')
+      .sort((first, second) => second.mrr - first.mrr),
+  );
+  readonly atRiskMrr = computed(() => this.atRisk().reduce((sum, customer) => sum + customer.mrr, 0));
 
   async load(): Promise<void> {
     this.statusSignal.set('loading');

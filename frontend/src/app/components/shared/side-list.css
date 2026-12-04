@@ -12,7 +12,7 @@
   font-weight: var(--font-weight-medium);
 }
 
-.date {
+.secondary {
   color: var(--clr-text-muted);
   font-size: var(--font-size-xs);
 }

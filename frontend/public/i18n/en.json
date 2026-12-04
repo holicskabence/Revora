@@ -80,6 +80,27 @@
       "since": "Customer since",
       "health": "Health"
     },
+    "seats": "{{count}} seats",
+    "riskReason": {
+      "paymentFailed": "Last payment failed",
+      "invoiceOverdue": "Invoice overdue",
+      "usageDown": "Usage down this month",
+      "seatsDown": "Removed seats"
+    },
+    "aside": "Customer health and accounts at risk",
+    "healthMix": {
+      "heading": "Customer health",
+      "subheading": "Accounts by health",
+      "barLabel": "Share of accounts by health",
+      "caption": "{{count}} at risk, holding {{amount}} MRR"
+    },
+    "attention": {
+      "heading": "Needs attention",
+      "subheading": "Largest first",
+      "action": "Show at risk",
+      "emptyHeading": "No accounts at risk",
+      "emptyMessage": "Accounts show up here when a payment fails, an invoice goes overdue or usage drops."
+    },
     "error": {
       "heading": "Customers did not load",
       "message": "Try again. If it keeps failing, check your connection."

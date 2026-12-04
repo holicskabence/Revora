@@ -1,15 +1,20 @@
+.cell-trend {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .col-ltv,
 .col-since {
   display: none;
 }
 
-@container (min-width: 48rem) {
+@container (min-width: 42rem) {
   .col-ltv {
     display: table-cell;
   }
 }
 
-@container (min-width: 60rem) {
+@container (min-width: 54rem) {
   .col-since {
     display: table-cell;
   }

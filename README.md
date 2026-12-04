@@ -7,7 +7,7 @@ Revora is a revenue dashboard for subscription businesses: recurring revenue, in
 ## Features
 
 - **Dashboard:** laid out after the reference design in `docs/design.md`. Current MRR with a new, expansion and churned MRR chart (bars, or a line of MRR over the period; hover or focus a bar for its values) and the movement totals against the previous period; the quarterly new MRR target; the overdue invoices to chase; revenue by plan; the collection rate gauge; revenue goals; the payout account with quick actions and the customers renewing soon; recent payments. One period switch (7 days, 12 weeks, 12 months) drives the chart and its totals.
-- **Customers:** every account with plan, MRR, lifetime value, start date and health, searchable by name or email and filterable by health.
+- **Customers:** every account with plan and seats, MRR and its change since last month, lifetime value, start date and health (with the reason when an account is at risk), searchable by name or email and filterable by health. Beside the list, the health mix and the at-risk accounts, largest first.
 - **Invoices:** search by number, customer or email, filter by status (with counts), page through the list, and create an invoice as a draft or send it straight away. Each invoice shows its payment terms and how far its due date is; beside the list, open receivables by days past due and the pending invoices due next. Wide screens show a table, narrow ones a compact list.
 - **Subscriptions:** plan, billing interval, MRR, start and renewal date and state (active, trialing, past due, canceled), with a notice and a one-click filter when payments are past due.
 - **Pricing and plans:** the four plans with their features, subscribers and MRR, priced monthly or yearly (two months free).

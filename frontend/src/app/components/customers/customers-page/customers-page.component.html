@@ -1,100 +1,143 @@
 <app-page-header [heading]="'customers.title' | translate" [description]="'customers.description' | translate" />
 
-<app-panel>
-  <app-list-filters
-    idPrefix="customer"
-    [searchLabel]="'customers.filters.search' | translate"
-    [searchExample]="'customers.filters.searchExample' | translate"
-    [filterLabel]="'customers.filters.health' | translate"
-    [options]="healthOptions()"
-    [query]="customerStore.query()"
-    (queryChange)="customerStore.setQuery($event)"
-    [filter]="customerStore.healthFilter()"
-    (filterChange)="customerStore.setHealthFilter($event)"
-  />
+<div class="layout">
+  <app-panel>
+    <app-list-filters
+      idPrefix="customer"
+      [searchLabel]="'customers.filters.search' | translate"
+      [searchExample]="'customers.filters.searchExample' | translate"
+      [filterLabel]="'customers.filters.health' | translate"
+      [options]="healthOptions()"
+      [query]="customerStore.query()"
+      (queryChange)="customerStore.setQuery($event)"
+      [filter]="customerStore.healthFilter()"
+      (filterChange)="customerStore.setHealthFilter($event)"
+    />
 
-  @switch (customerStore.status()) {
-    @case ('failed') {
-      <app-empty-state [heading]="'customers.error.heading' | translate" [message]="'customers.error.message' | translate">
-        <button appButton type="button" variant="primary" (click)="customerStore.load()">{{ 'common.retry' | translate }}</button>
-      </app-empty-state>
-    }
-    @case ('loaded') {
-      @let window = customerStore.pageWindow();
-      @if (window.total === 0) {
-        @if (customerStore.hasFilters()) {
-          <app-empty-state [heading]="'customers.noMatch.heading' | translate" [message]="'customers.noMatch.message' | translate">
-            <button appButton type="button" (click)="customerStore.clearFilters()">{{ 'customers.noMatch.action' | translate }}</button>
-          </app-empty-state>
-        } @else {
-          <app-empty-state [heading]="'customers.empty.heading' | translate" [message]="'customers.empty.message' | translate" />
-        }
-      } @else {
-        <ul class="compact-list">
-          @for (customer of window.items; track customer.id) {
-            <li>
-              <app-list-row
-                [name]="customer.name"
-                [meta]="
-                  'customers.compactMeta'
-                    | translate: { plan: ('plans.' + customer.plan | translate), date: (customer.customerSince | date: 'MMM y') }
-                "
-              >
-                <span class="amount">{{
-                  'customers.perMonth' | translate: { amount: (customer.mrr | currency: undefined : 'symbol' : '1.0-0') }
-                }}</span>
-                <app-customer-health-badge [health]="customer.health" />
-              </app-list-row>
-            </li>
+    @switch (customerStore.status()) {
+      @case ('failed') {
+        <app-empty-state [heading]="'customers.error.heading' | translate" [message]="'customers.error.message' | translate">
+          <button appButton type="button" variant="primary" (click)="customerStore.load()">{{ 'common.retry' | translate }}</button>
+        </app-empty-state>
+      }
+      @case ('loaded') {
+        @let window = customerStore.pageWindow();
+        @if (window.total === 0) {
+          @if (customerStore.hasFilters()) {
+            <app-empty-state [heading]="'customers.noMatch.heading' | translate" [message]="'customers.noMatch.message' | translate">
+              <button appButton type="button" (click)="customerStore.clearFilters()">{{ 'customers.noMatch.action' | translate }}</button>
+            </app-empty-state>
+          } @else {
+            <app-empty-state [heading]="'customers.empty.heading' | translate" [message]="'customers.empty.message' | translate" />
           }
-        </ul>
-        <div class="table-scroll">
-          <table appTable>
-            <caption class="visually-hidden">
-              {{
-                'customers.table.caption' | translate
-              }}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">{{ 'customers.table.customer' | translate }}</th>
-                <th scope="col">{{ 'customers.table.plan' | translate }}</th>
-                <th scope="col" class="numeric">{{ 'customers.table.mrr' | translate }}</th>
-                <th scope="col" class="numeric col-ltv">{{ 'customers.table.lifetimeValue' | translate }}</th>
-                <th scope="col" class="col-since">{{ 'customers.table.since' | translate }}</th>
-                <th scope="col">{{ 'customers.table.health' | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (customer of window.items; track customer.id) {
+        } @else {
+          <ul class="compact-list">
+            @for (customer of window.items; track customer.id) {
+              <li>
+                <app-list-row
+                  [name]="customer.name"
+                  [meta]="
+                    'customers.compactMeta'
+                      | translate: { plan: ('plans.' + customer.plan | translate), date: (customer.customerSince | date: 'MMM y') }
+                  "
+                >
+                  <span class="amount">{{
+                    'customers.perMonth' | translate: { amount: (customer.mrr | currency: undefined : 'symbol' : '1.0-0') }
+                  }}</span>
+                  <app-customer-health-badge [health]="customer.health" />
+                </app-list-row>
+              </li>
+            }
+          </ul>
+          <div class="table-scroll">
+            <table appTable>
+              <caption class="visually-hidden">
+                {{
+                  'customers.table.caption' | translate
+                }}
+              </caption>
+              <thead>
                 <tr>
-                  <td><app-list-row [name]="customer.name" [meta]="customer.email" /></td>
-                  <td class="nowrap">{{ 'plans.' + customer.plan | translate }}</td>
-                  <td class="numeric amount">{{ customer.mrr | currency: undefined : 'symbol' : '1.0-0' }}</td>
-                  <td class="numeric nowrap col-ltv">{{ customer.lifetimeValue | currency: undefined : 'symbol' : '1.0-0' }}</td>
-                  <td class="nowrap col-since">{{ customer.customerSince | date: 'mediumDate' }}</td>
-                  <td><app-customer-health-badge [health]="customer.health" /></td>
+                  <th scope="col">{{ 'customers.table.customer' | translate }}</th>
+                  <th scope="col">{{ 'customers.table.plan' | translate }}</th>
+                  <th scope="col" class="numeric">{{ 'customers.table.mrr' | translate }}</th>
+                  <th scope="col" class="numeric col-ltv">{{ 'customers.table.lifetimeValue' | translate }}</th>
+                  <th scope="col" class="col-since">{{ 'customers.table.since' | translate }}</th>
+                  <th scope="col">{{ 'customers.table.health' | translate }}</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (customer of window.items; track customer.id) {
+                  <tr>
+                    <td><app-list-row [name]="customer.name" [meta]="customer.email" /></td>
+                    <td class="nowrap">
+                      {{ 'plans.' + customer.plan | translate }}
+                      <span class="cell-meta">{{ 'customers.seats' | translate: { count: customer.seats } }}</span>
+                    </td>
+                    <td class="numeric amount">
+                      {{ customer.mrr | currency: undefined : 'symbol' : '1.0-0' }}
+                      @let change = customer.mrr | changeRatio: customer.previousMrr;
+                      @if (change) {
+                        <app-trend class="cell-trend" [changeRatio]="change" />
+                      }
+                    </td>
+                    <td class="numeric nowrap col-ltv">{{ customer.lifetimeValue | currency: undefined : 'symbol' : '1.0-0' }}</td>
+                    <td class="nowrap col-since">{{ customer.customerSince | date: 'mediumDate' }}</td>
+                    <td class="nowrap">
+                      <app-customer-health-badge [health]="customer.health" />
+                      @if (customer.riskReason) {
+                        <span class="cell-meta">{{ 'customers.riskReason.' + customer.riskReason | translate }}</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <app-pagination
+            [page]="window.page"
+            [pageCount]="window.pageCount"
+            [firstIndex]="window.firstIndex"
+            [lastIndex]="window.lastIndex"
+            [total]="window.total"
+            (pageChange)="customerStore.setPage($event)"
+          />
+        }
+      }
+      @default {
+        <div class="skeleton-rows" aria-hidden="true">
+          @for (row of skeletonRows; track row) {
+            <app-skeleton class="row-skeleton" />
+          }
         </div>
-        <app-pagination
-          [page]="window.page"
-          [pageCount]="window.pageCount"
-          [firstIndex]="window.firstIndex"
-          [lastIndex]="window.lastIndex"
-          [total]="window.total"
-          (pageChange)="customerStore.setPage($event)"
-        />
       }
     }
-    @default {
-      <div class="skeleton-rows" aria-hidden="true">
-        @for (row of skeletonRows; track row) {
-          <app-skeleton class="row-skeleton" />
-        }
-      </div>
-    }
+  </app-panel>
+
+  @if (customerStore.status() !== 'failed') {
+    <aside class="aside" [attr.aria-label]="'customers.aside' | translate">
+      <app-panel [heading]="'customers.healthMix.heading' | translate" [subheading]="'customers.healthMix.subheading' | translate">
+        <app-share-breakdown
+          unit="count"
+          [segments]="healthSegments()"
+          [barLabel]="'customers.healthMix.barLabel' | translate"
+          [caption]="
+            'customers.healthMix.caption'
+              | translate
+                : {
+                    count: customerStore.atRisk().length,
+                    amount: (customerStore.atRiskMrr() | currency: undefined : 'symbol' : '1.0-0'),
+                  }
+          "
+        />
+      </app-panel>
+
+      <app-panel [heading]="'customers.attention.heading' | translate" [subheading]="'customers.attention.subheading' | translate">
+        <button panelActions appButton type="button" size="sm" (click)="customerStore.setHealthFilter('atRisk')">
+          {{ 'customers.attention.action' | translate }}
+        </button>
+        <app-attention-list [customers]="atRisk()" />
+      </app-panel>
+    </aside>
   }
-</app-panel>
+</div>

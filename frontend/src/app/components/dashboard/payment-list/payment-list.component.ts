@@ -44,7 +44,7 @@ const SKELETON_ROWS = [1, 2, 3, 4, 5, 6];
       </ul>
     }
   `,
-  styleUrl: './payment-list.component.css',
+  styleUrls: ['../../shared/side-list.css', './payment-list.component.css'],
 })
 export class PaymentListComponent {
   readonly payments = input.required<readonly Payment[] | null>();

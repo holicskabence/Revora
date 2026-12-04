@@ -31,14 +31,14 @@ const SKELETON_ROWS = [1, 2, 3, 4, 5];
               [meta]="'invoices.dueSoon.meta' | translate: { number: invoice.number, relative: (invoice.dueOn | relativeDay) }"
             >
               <span class="amount">{{ invoice.amount | currency: undefined : 'symbol' : '1.0-0' }}</span>
-              <span class="date">{{ invoice.dueOn | date: 'MMM d' }}</span>
+              <span class="secondary">{{ invoice.dueOn | date: 'MMM d' }}</span>
             </app-list-row>
           </li>
         }
       </ul>
     }
   `,
-  styleUrl: './due-soon-list.component.css',
+  styleUrl: '../../shared/side-list.css',
 })
 export class DueSoonListComponent {
   readonly invoices = input.required<readonly Invoice[] | null>();
