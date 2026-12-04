@@ -166,9 +166,11 @@
   --switch-inset: 2px;
   --avatar-size-sm: 2rem;
   --avatar-size-md: 2.5rem;
+  --avatar-size-lg: 4rem;
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 4.5rem;
   --nav-marker-width: 3px;
+  --tab-indicator-height: 2px;
   --panel-min-width: 18rem;
   --search-max-width: 28rem;
   --form-column-min-width: 28rem;

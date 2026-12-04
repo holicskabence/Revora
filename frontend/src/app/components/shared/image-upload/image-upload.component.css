@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.message {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.error {
+  color: var(--clr-danger);
+}

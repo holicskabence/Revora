@@ -1,0 +1,12 @@
+.photo {
+  padding-block-end: var(--space-4);
+  border-block-end: var(--hairline) solid var(--clr-border);
+}
+
+app-segmented-control {
+  align-self: flex-start;
+}
+
+a[appButton] {
+  align-self: flex-start;
+}

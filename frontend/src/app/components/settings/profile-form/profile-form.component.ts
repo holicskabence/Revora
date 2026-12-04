@@ -15,7 +15,7 @@ type ProfileFormField = 'fullName' | 'email' | 'location';
   selector: 'app-profile-form',
   imports: [ReactiveFormsModule, TranslatePipe, ButtonComponent, FieldComponent, InputComponent],
   templateUrl: './profile-form.component.html',
-  styleUrl: './profile-form.component.css',
+  styleUrls: ['../settings-tab.css', './profile-form.component.css'],
 })
 export class ProfileFormComponent {
   private readonly sessionStore = inject(SessionStoreService);

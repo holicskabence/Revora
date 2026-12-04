@@ -1,0 +1,9 @@
+.form {
+  gap: var(--space-3);
+}
+
+@container (min-width: 30rem) {
+  .term-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--field-min-width)), 1fr));
+  }
+}

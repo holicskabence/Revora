@@ -1,0 +1,73 @@
+@let company = sessionStore.company();
+<div class="layout">
+  <div class="main">
+    <app-panel [heading]="'settings.company.heading' | translate" [subheading]="'settings.company.subheading' | translate">
+      <app-image-upload
+        class="logo-upload"
+        [imageUrl]="company.logoUrl"
+        [uploadLabel]="'settings.company.logo' | translate"
+        (imageChange)="sessionStore.setCompanyLogo($event)"
+      >
+        <app-company-mark class="mark" [name]="preview().name || company.name" [logoUrl]="company.logoUrl" />
+      </app-image-upload>
+      <form class="form" novalidate [formGroup]="form" (ngSubmit)="save()" (input)="markEdited()">
+        <div class="fields">
+          @for (field of fields; track field.name) {
+            @let controlId = 'company-' + field.name;
+            @let error = errorKey(field.name);
+            @let hintId = field.hasHint ? controlId + '-hint' : null;
+            <app-field
+              [class.wide]="field.wide"
+              [controlId]="controlId"
+              [label]="'settings.company.fields.' + field.name | translate"
+              [hint]="field.hasHint ? ('settings.company.hints.' + field.name | translate) : undefined"
+              [error]="error ? (error | translate) : undefined"
+            >
+              <input
+                appInput
+                [id]="controlId"
+                [type]="field.type"
+                [autocomplete]="field.autocomplete"
+                [formControlName]="field.name"
+                [attr.aria-invalid]="error ? true : null"
+                [attr.aria-describedby]="error ? controlId + '-error' : hintId"
+              />
+            </app-field>
+          }
+        </div>
+        <div class="actions">
+          @if (saved()) {
+            <p class="saved" role="status">{{ 'settings.company.saved' | translate }}</p>
+          }
+          <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'settings.company.save' | translate }}</button>
+        </div>
+      </form>
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.company.aside' | translate">
+    <app-panel [heading]="'settings.company.preview.heading' | translate" [subheading]="'settings.company.preview.subheading' | translate">
+      @let from = preview();
+      <div class="letterhead">
+        <div class="brand">
+          <app-company-mark class="mark" [name]="from.name || company.name" [logoUrl]="company.logoUrl" />
+          <span class="brand-name">{{ from.name || company.name }}</span>
+        </div>
+        <address class="address">
+          <span>{{ from.street }}</span>
+          <span>{{ from.postalCode }} {{ from.city }}{{ from.country ? ', ' + from.country : '' }}</span>
+          <span>{{ from.email }}</span>
+          @if (from.taxId) {
+            <span>{{ 'invoices.preview.taxId' | translate: { taxId: from.taxId } }}</span>
+          }
+        </address>
+        @if (from.bankAccount) {
+          <p class="bank">
+            <span class="bank-label">{{ 'settings.company.preview.bankAccount' | translate }}</span>
+            <span class="bank-value">{{ from.bankAccount }}</span>
+          </p>
+        }
+      </div>
+    </app-panel>
+  </aside>
+</div>

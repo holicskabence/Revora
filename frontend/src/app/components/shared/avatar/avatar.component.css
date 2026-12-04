@@ -24,6 +24,12 @@
   font-size: var(--font-size-xs);
 }
 
+:host(.size-lg) {
+  inline-size: var(--avatar-size-lg);
+  block-size: var(--avatar-size-lg);
+  font-size: var(--font-size-lg);
+}
+
 img {
   inline-size: 100%;
   block-size: 100%;

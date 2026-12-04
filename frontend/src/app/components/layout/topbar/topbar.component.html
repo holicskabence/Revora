@@ -25,8 +25,8 @@
     <svg lucideSettings [size]="20" aria-hidden="true"></svg>
   </a>
   @let user = sessionStore.currentUser();
-  <a class="user" routerLink="/settings" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
-    <app-avatar size="sm" [name]="user.fullName" />
+  <a class="user" routerLink="/settings/profile" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
+    <app-avatar size="sm" [name]="user.fullName" [imageUrl]="user.avatarUrl" />
     <span class="user-text">
       <span class="user-name">{{ user.fullName }}</span>
       <span class="user-email">{{ user.email }}</span>

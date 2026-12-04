@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { TeamMember, WorkspaceBilling } from '../models/workspace';
+import { InviteMemberRequest, TeamMember, WorkspaceBilling } from '../models/workspace';
+import { SessionStoreService } from './session-store.service';
 import { WorkspaceApiService } from './workspace-api.service';
 import { WorkspaceStoreService } from './workspace-store.service';
 
@@ -37,6 +38,10 @@ class FakeWorkspaceApi {
   getBilling(): Observable<WorkspaceBilling> {
     return this.billing();
   }
+
+  invite(request: InviteMemberRequest): Observable<TeamMember> {
+    return of(aMember({ id: 'mem-new', fullName: request.email, email: request.email, role: request.role, lastActiveOn: null }));
+  }
 }
 
 describe('WorkspaceStoreService', () => {
@@ -72,5 +77,23 @@ describe('WorkspaceStoreService', () => {
     await store.load();
 
     expect(store.withoutTwoStepCount()).toBe(2);
+  });
+
+  it('invite_NewEmail_AddsAnInvitedMember', async () => {
+    await store.load();
+
+    await store.invite({ email: 'kai@revora.io', role: 'viewer' });
+
+    expect(store.members().at(-1)).toEqual(expect.objectContaining({ email: 'kai@revora.io', role: 'viewer', lastActiveOn: null }));
+    expect(store.takenEmails().has('kai@revora.io')).toBe(true);
+  });
+
+  it('invite_NewEmail_OccupiesASeat', async () => {
+    const sessionStore = TestBed.inject(SessionStoreService);
+    const seatsUsed = sessionStore.workspacePlan().seatsUsed;
+
+    await store.invite({ email: 'kai@revora.io', role: 'member' });
+
+    expect(sessionStore.workspacePlan().seatsUsed).toBe(seatsUsed + 1);
   });
 });

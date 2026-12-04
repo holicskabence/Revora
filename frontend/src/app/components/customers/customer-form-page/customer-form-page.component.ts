@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, ElementRef, Injector, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { BILLING_INTERVALS, BillingInterval } from '../../../models/subscription
 import { CustomerStoreService } from '../../../services/customer-store.service';
 import { PricingStoreService } from '../../../services/pricing-store.service';
 import { visibleErrorKey } from '../../../utils/form-errors';
+import { injectInvalidFieldFocus } from '../../../utils/invalid-field-focus';
 import { planPrice } from '../../../utils/plan-price';
 import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { ButtonComponent } from '../../shared/button/button.component';
@@ -79,8 +80,7 @@ export class CustomerFormPageComponent implements OnInit {
   private readonly customerStore = inject(CustomerStoreService);
   private readonly pricingStore = inject(PricingStoreService);
   private readonly router = inject(Router);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly injector = inject(Injector);
+  private readonly focusFirstInvalidField = injectInvalidFieldFocus();
 
   protected readonly fieldGroups = FIELD_GROUPS;
   protected readonly plans = SUBSCRIPTION_PLANS;
@@ -128,9 +128,7 @@ export class CustomerFormPageComponent implements OnInit {
     this.submitted.set(true);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(), {
-        injector: this.injector,
-      });
+      this.focusFirstInvalidField();
       return;
     }
     this.saving.set(true);

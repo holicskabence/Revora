@@ -1,0 +1,45 @@
+@let user = sessionStore.currentUser();
+<div class="layout">
+  <div class="main">
+    <app-panel [heading]="'settings.profile.heading' | translate" [subheading]="'settings.profile.subheading' | translate">
+      <app-image-upload
+        class="photo"
+        [imageUrl]="user.avatarUrl"
+        [uploadLabel]="'settings.profile.photo' | translate"
+        (imageChange)="sessionStore.setAvatar($event)"
+      >
+        <app-avatar size="lg" [name]="user.fullName" [imageUrl]="user.avatarUrl" />
+      </app-image-upload>
+      <app-profile-form />
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.profile.aside' | translate">
+    <app-panel [heading]="'settings.appearance.heading' | translate" [subheading]="'settings.appearance.subheading' | translate">
+      <app-segmented-control
+        [label]="'theme.label' | translate"
+        [options]="themeOptions"
+        [value]="themeStore.preference()"
+        (valueChange)="themeStore.setPreference($event)"
+      />
+    </app-panel>
+
+    <app-panel [heading]="'settings.profile.signIn.heading' | translate" [subheading]="'settings.profile.signIn.subheading' | translate">
+      <dl class="facts">
+        <div class="fact">
+          <dt>{{ 'settings.security.twoStep.heading' | translate }}</dt>
+          <dd>
+            <app-badge [tone]="user.twoStepEnabled ? 'success' : 'warning'">
+              {{ (user.twoStepEnabled ? 'settings.team.twoStepOn' : 'settings.team.twoStepOff') | translate }}
+            </app-badge>
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'settings.profile.signIn.otherSessions' | translate }}</dt>
+          <dd>{{ otherSessionCount() }}</dd>
+        </div>
+      </dl>
+      <a appButton routerLink="../security">{{ 'settings.profile.signIn.action' | translate }}</a>
+    </app-panel>
+  </aside>
+</div>

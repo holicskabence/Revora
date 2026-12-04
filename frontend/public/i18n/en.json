@@ -198,11 +198,10 @@
   },
   "settings": {
     "title": "Settings",
-    "description": "Your profile, your team, your Revora plan and how Revora looks on this device.",
-    "aside": "Plan, billing and appearance",
+    "description": "Your profile, company, invoice defaults, team and account security.",
     "profile": {
       "heading": "Profile",
-      "subheading": "Shown in the top bar and on invoices you send",
+      "subheading": "Your photo and name appear in the top bar and on the invoices you send",
       "fullName": "Full name",
       "email": "Email",
       "role": "Role",
@@ -222,6 +221,14 @@
         "location": {
           "maxlength": "Keep the location under 120 characters."
         }
+      },
+      "photo": "Upload photo",
+      "aside": "Appearance and sign-in",
+      "signIn": {
+        "heading": "Sign-in",
+        "subheading": "How your account is protected",
+        "otherSessions": "Other active sessions",
+        "action": "Manage security"
       }
     },
     "team": {
@@ -245,6 +252,29 @@
       "error": {
         "heading": "Team members did not load",
         "message": "Check your connection and try again."
+      },
+      "aside": "Invite a teammate",
+      "invite": {
+        "heading": "Invite a teammate",
+        "subheading": "They get an email with a link to join this workspace",
+        "seatsLeft": "{{count}} of {{included}} seats free",
+        "email": "Email",
+        "role": "Role",
+        "roleHint": {
+          "admin": "Can manage billing, pricing and the team.",
+          "member": "Can create invoices and manage customers.",
+          "viewer": "Can see reports and invoices, but not change them."
+        },
+        "submit": "Send invitation",
+        "sent": "Invitation sent to {{email}}.",
+        "noSeats": "Every seat is taken. Add seats to invite more people.",
+        "errors": {
+          "email": {
+            "required": "Enter an email address.",
+            "email": "Enter an email address such as alex@company.com.",
+            "taken": "This person is already on the team."
+          }
+        }
       }
     },
     "billing": {
@@ -257,11 +287,218 @@
       "nextInvoiceValue": "{{amount}} on {{date}}",
       "paymentMethod": "Payment method",
       "billingEmail": "Billing email",
-      "action": "Change plan or add seats"
+      "action": "Change plan or add seats",
+      "aside": "Your Revora plan"
     },
     "appearance": {
       "heading": "Appearance",
       "subheading": "System follows the light or dark setting of this device"
+    },
+    "tabs": {
+      "label": "Settings sections",
+      "profile": "Profile",
+      "company": "Company",
+      "billing": "Billing",
+      "team": "Team",
+      "notifications": "Notifications",
+      "security": "Security"
+    },
+    "pageTitles": {
+      "profile": "Profile settings",
+      "company": "Company settings",
+      "billing": "Billing settings",
+      "team": "Team settings",
+      "notifications": "Notification settings",
+      "security": "Security settings"
+    },
+    "company": {
+      "heading": "Company details",
+      "subheading": "Printed in the header of every invoice you send",
+      "logo": "Upload logo",
+      "aside": "Invoice header preview",
+      "save": "Save company details",
+      "saved": "Company details saved.",
+      "fields": {
+        "name": "Company name",
+        "email": "Billing email",
+        "taxId": "Tax ID",
+        "street": "Street address",
+        "postalCode": "Postal code",
+        "city": "City",
+        "country": "Country",
+        "bankAccount": "Bank account"
+      },
+      "hints": {
+        "email": "Customers reply to this address.",
+        "bankAccount": "Shown when an invoice can be paid by bank transfer."
+      },
+      "preview": {
+        "heading": "On your invoices",
+        "subheading": "Updates as you type",
+        "bankAccount": "Bank account"
+      },
+      "errors": {
+        "name": {
+          "required": "Enter the company name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com."
+        },
+        "taxId": {
+          "maxlength": "Keep the tax ID under 40 characters."
+        },
+        "street": {
+          "required": "Enter the street address.",
+          "maxlength": "Keep the address under 120 characters."
+        },
+        "postalCode": {
+          "required": "Enter the postal code.",
+          "maxlength": "Keep the postal code under 40 characters."
+        },
+        "city": {
+          "required": "Enter the city.",
+          "maxlength": "Keep the city under 120 characters."
+        },
+        "country": {
+          "required": "Enter the country.",
+          "maxlength": "Keep the country under 120 characters."
+        },
+        "bankAccount": {
+          "maxlength": "Keep the bank account under 40 characters."
+        }
+      }
+    },
+    "invoiceDefaults": {
+      "heading": "Invoice defaults",
+      "subheading": "Every new invoice starts with these values; you can still change them per invoice",
+      "numberPrefix": "Number prefix",
+      "numberPrefixHint": "The next number looks like {{example}}.",
+      "paymentTerm": "Payment term",
+      "paymentTermHint": "Sets the due date from the issue date.",
+      "taxRate": "Tax rate (%)",
+      "taxRateHint": "Used for new line items.",
+      "payment": {
+        "heading": "How customers pay",
+        "subheading": "Payment methods and reminders offered on new invoices"
+      },
+      "text": {
+        "heading": "Notes and footer",
+        "subheading": "Text printed at the bottom of every new invoice"
+      },
+      "save": "Save invoice defaults",
+      "saved": "Invoice defaults saved.",
+      "errors": {
+        "numberPrefix": {
+          "required": "Enter a prefix.",
+          "maxlength": "Keep the prefix under 20 characters.",
+          "pattern": "Use letters, numbers, hyphens, slashes or underscores only."
+        },
+        "taxRate": {
+          "required": "Enter a tax rate, 0 if none.",
+          "min": "The tax rate can't be negative.",
+          "max": "The tax rate can't be over 100%."
+        },
+        "notes": {
+          "maxlength": "Keep the notes under 1,000 characters."
+        },
+        "footer": {
+          "maxlength": "Keep the footer under 1,000 characters."
+        }
+      }
+    },
+    "notifications": {
+      "aside": "Where notifications go",
+      "groups": {
+        "activity": {
+          "heading": "Billing activity",
+          "subheading": "Emails about money coming in and customers"
+        },
+        "updates": {
+          "heading": "Summaries and news",
+          "subheading": "Less frequent emails from Revora"
+        }
+      },
+      "events": {
+        "invoicePaid": {
+          "label": "Invoice paid",
+          "hint": "When a customer pays an invoice."
+        },
+        "invoiceOverdue": {
+          "label": "Invoice overdue",
+          "hint": "The day after an invoice passes its due date."
+        },
+        "paymentFailed": {
+          "label": "Payment failed",
+          "hint": "When a card or direct debit payment is declined."
+        },
+        "customerAdded": {
+          "label": "New customer",
+          "hint": "When someone on the team adds a customer."
+        },
+        "weeklySummary": {
+          "label": "Weekly summary",
+          "hint": "Revenue, new customers and overdue invoices every Monday."
+        },
+        "productUpdates": {
+          "label": "Product updates",
+          "hint": "New Revora features, at most once a month."
+        }
+      },
+      "delivery": {
+        "heading": "Sent to",
+        "subheading": "The email address on your profile",
+        "autosave": "Changes save as soon as you flip a switch.",
+        "saved": "Saved.",
+        "action": "Change email"
+      }
+    },
+    "security": {
+      "aside": "Two-step sign-in",
+      "password": {
+        "heading": "Password",
+        "subheading": "Use a long password you don't use anywhere else",
+        "current": "Current password",
+        "new": "New password",
+        "newHint": "At least {{length}} characters.",
+        "confirm": "Repeat new password",
+        "save": "Change password",
+        "saved": "Password changed.",
+        "errors": {
+          "currentPassword": {
+            "required": "Enter your current password."
+          },
+          "newPassword": {
+            "required": "Enter a new password.",
+            "minlength": "Use at least {{length}} characters.",
+            "maxlength": "Keep the password under 128 characters."
+          },
+          "confirmPassword": {
+            "required": "Repeat the new password."
+          },
+          "mismatch": "The two passwords don't match.",
+          "unchanged": "Choose a password different from the current one."
+        }
+      },
+      "sessions": {
+        "heading": "Active sessions",
+        "subheading": "Devices signed in to your account",
+        "current": "This device",
+        "now": "active now",
+        "meta": "{{location}} · {{lastActive}}",
+        "signOut": "Sign out",
+        "signOutLabel": "Sign out {{client}}",
+        "signOutOthers": "Sign out of all others"
+      },
+      "twoStep": {
+        "heading": "Two-step sign-in",
+        "subheading": "A code from your phone on top of your password",
+        "toggle": "Require a code at sign-in",
+        "on": "On: new devices ask for a code.",
+        "off": "Off: only your password protects this account.",
+        "hint": "Use an authenticator app such as 1Password, Authy or Google Authenticator."
+      }
     }
   },
   "support": {
@@ -1170,5 +1407,14 @@
     "emptyHeading": "No invoices yet",
     "emptyMessage": "Create the first invoice for a customer and it shows up here.",
     "emptyAction": "Create invoice"
+  },
+  "imageUpload": {
+    "hint": "PNG or JPG, up to {{megabytes}} MB.",
+    "remove": "Remove",
+    "errors": {
+      "type": "Choose a PNG or JPG image.",
+      "size": "Choose an image under {{megabytes}} MB.",
+      "read": "The image could not be read. Try another file."
+    }
   }
 }

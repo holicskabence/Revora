@@ -26,18 +26,6 @@
   gap: var(--space-3);
 }
 
-.monogram {
-  display: inline-grid;
-  place-items: center;
-  inline-size: var(--avatar-size-md);
-  block-size: var(--avatar-size-md);
-  border-radius: var(--radius-md);
-  background-color: var(--clr-accent);
-  background-image: var(--sheen-image);
-  color: var(--clr-on-accent);
-  font-weight: var(--font-weight-semibold);
-}
-
 .company-name {
   font-weight: var(--font-weight-semibold);
 }

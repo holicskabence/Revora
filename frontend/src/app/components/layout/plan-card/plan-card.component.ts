@@ -28,7 +28,7 @@ import { ProgressBarComponent } from '../../shared/progress-bar/progress-bar.com
     <p class="plan-title">{{ 'nav.planCard.title' | translate: { plan: ('plans.' + plan.plan | translate) } }}</p>
     <p class="plan-text">{{ 'nav.planCard.seats' | translate: { used: plan.seatsUsed, included: plan.seatsIncluded } }}</p>
     <app-progress-bar [value]="plan.seatsUsed" [max]="plan.seatsIncluded" [label]="'nav.planCard.seatsLabel' | translate" />
-    <a appButton variant="contrast" class="plan-action" routerLink="/settings" (click)="layoutStore.closeMobileNav()">
+    <a appButton variant="contrast" class="plan-action" routerLink="/settings/billing" (click)="layoutStore.closeMobileNav()">
       {{ 'nav.planCard.action' | translate }}
     </a>
   `,

@@ -2,25 +2,23 @@ import { FormArray, FormControl, FormGroup, ValidationErrors, Validators } from 
 import { BillingDetails } from '../../../models/customer';
 import {
   DiscountKind,
-  INVOICE_PAYMENT_OPTIONS,
   InvoiceContent,
   InvoiceDefaults,
   InvoiceLine,
-  InvoicePaymentOption,
+  MAX_INVOICE_NOTE_LENGTH,
+  MAX_TAX_RATE,
   PAYMENT_TERM_DAYS,
   PaymentTerm,
 } from '../../../models/invoice';
 import { addDays } from '../../../utils/calendar';
 import { dateNotBeforeValidator } from '../../../utils/date-validators';
 import { calculateInvoiceTotals, isDiscountWithinSubtotal } from '../../../utils/invoice-totals';
-import { atLeastOneCheckedValidator } from '../../../utils/selection-validators';
+import { createPaymentOptionsForm, selectedPaymentOptions } from '../../../utils/payment-options-form';
 
 const MAX_NAME_LENGTH = 120;
 const MAX_DESCRIPTION_LENGTH = 200;
 const MAX_REFERENCE_LENGTH = 60;
-const MAX_NOTE_LENGTH = 1000;
 const MIN_QUANTITY = 0.01;
-const MAX_TAX_RATE = 100;
 export const DEFAULT_LINE_QUANTITY = 1;
 
 export type InvoiceLineForm = FormGroup<{
@@ -62,18 +60,11 @@ export function createInvoiceForm(defaults: InvoiceDefaults, issuedOn: string) {
       lines: new FormArray([createLineForm({ taxRate: defaults.taxRate })], [Validators.minLength(1)]),
       discountKind: new FormControl<DiscountKind>('percent', { nonNullable: true }),
       discountValue: new FormControl<number | null>(0, [Validators.min(0)]),
-      paymentOptions: new FormGroup(
-        {
-          card: paymentOptionControl(defaults, 'card'),
-          bankTransfer: paymentOptionControl(defaults, 'bankTransfer'),
-          directDebit: paymentOptionControl(defaults, 'directDebit'),
-        },
-        { validators: atLeastOneCheckedValidator },
-      ),
+      paymentOptions: createPaymentOptionsForm(defaults.paymentOptions),
       remindersEnabled: new FormControl(defaults.remindersEnabled, { nonNullable: true }),
-      notes: new FormControl(defaults.notes, { nonNullable: true, validators: [Validators.maxLength(MAX_NOTE_LENGTH)] }),
-      footer: new FormControl(defaults.footer, { nonNullable: true, validators: [Validators.maxLength(MAX_NOTE_LENGTH)] }),
-      memo: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(MAX_NOTE_LENGTH)] }),
+      notes: new FormControl(defaults.notes, { nonNullable: true, validators: [Validators.maxLength(MAX_INVOICE_NOTE_LENGTH)] }),
+      footer: new FormControl(defaults.footer, { nonNullable: true, validators: [Validators.maxLength(MAX_INVOICE_NOTE_LENGTH)] }),
+      memo: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(MAX_INVOICE_NOTE_LENGTH)] }),
     },
     { validators: dateNotBeforeValidator('issuedOn', 'dueOn') },
   );
@@ -95,7 +86,7 @@ export function toInvoiceContent(value: InvoiceFormValue, number: string, billTo
     reference: value.reference.trim(),
     lines: value.lines.map(toInvoiceLine),
     discount: { kind: value.discountKind, value: value.discountValue ?? 0 },
-    paymentOptions: INVOICE_PAYMENT_OPTIONS.filter(option => value.paymentOptions[option]),
+    paymentOptions: selectedPaymentOptions(value.paymentOptions),
     remindersEnabled: value.remindersEnabled,
     notes: value.notes.trim(),
     footer: value.footer.trim(),
@@ -110,10 +101,6 @@ function toInvoiceLine(line: InvoiceLineFormValue): InvoiceLine {
     unitPrice: line.unitPrice ?? 0,
     taxRate: line.taxRate ?? 0,
   };
-}
-
-function paymentOptionControl(defaults: InvoiceDefaults, option: InvoicePaymentOption): FormControl<boolean> {
-  return new FormControl(defaults.paymentOptions.includes(option), { nonNullable: true });
 }
 
 function discountError(value: InvoiceFormValue): ValidationErrors | null {

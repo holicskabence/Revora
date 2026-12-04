@@ -156,23 +156,11 @@
     </app-panel>
 
     <app-panel [heading]="'invoices.editor.payment.heading' | translate" [subheading]="'invoices.editor.payment.subheading' | translate">
-      @let paymentGroup = form.controls.paymentOptions;
-      @let paymentError = groupErrorKey(paymentGroup, 'invoices.editor.errors.paymentOptions');
-      <fieldset class="choices" formGroupName="paymentOptions" [attr.aria-describedby]="paymentError ? 'invoice-payment-error' : null">
-        <legend class="choices-legend">{{ 'invoices.editor.payment.methods' | translate }}</legend>
-        @for (option of paymentOptions; track option) {
-          <label class="choice">
-            <input appCheckbox type="checkbox" [formControlName]="option" [attr.aria-invalid]="paymentError ? true : null" />
-            <span class="choice-text">
-              <span class="choice-label">{{ 'invoices.paymentOption.' + option | translate }}</span>
-              <span class="choice-hint">{{ 'invoices.editor.payment.hint.' + option | translate }}</span>
-            </span>
-          </label>
-        }
-        @if (paymentError) {
-          <p id="invoice-payment-error" class="error" role="alert">{{ paymentError | translate }}</p>
-        }
-      </fieldset>
+      <app-payment-options-fieldset
+        errorId="invoice-payment-error"
+        [group]="form.controls.paymentOptions"
+        [error]="groupErrorKey(form.controls.paymentOptions, 'invoices.editor.errors.paymentOptions')"
+      />
       <label class="choice switch-row">
         <span class="choice-text">
           <span class="choice-label">{{ 'invoices.editor.payment.reminders' | translate }}</span>

@@ -23,6 +23,9 @@ export interface Invoice {
 export const PAYMENT_TERMS = ['dueOnReceipt', 'net7', 'net14', 'net30', 'net60', 'custom'] as const;
 export type PaymentTerm = (typeof PAYMENT_TERMS)[number];
 export type FixedPaymentTerm = Exclude<PaymentTerm, 'custom'>;
+export const FIXED_PAYMENT_TERMS = PAYMENT_TERMS.filter((term): term is FixedPaymentTerm => term !== 'custom');
+export const MAX_TAX_RATE = 100;
+export const MAX_INVOICE_NOTE_LENGTH = 1000;
 
 export const PAYMENT_TERM_DAYS: Readonly<Record<FixedPaymentTerm, number>> = {
   dueOnReceipt: 0,

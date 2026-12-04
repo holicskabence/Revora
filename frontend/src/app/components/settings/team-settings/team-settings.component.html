@@ -1,0 +1,135 @@
+<div class="layout">
+  <div class="main">
+    <app-panel
+      [heading]="'settings.team.heading' | translate"
+      [subheading]="
+        'settings.team.subheading'
+          | translate: { used: sessionStore.workspacePlan().seatsUsed, included: sessionStore.workspacePlan().seatsIncluded }
+      "
+    >
+      @switch (workspaceStore.status()) {
+        @case ('failed') {
+          <app-empty-state [heading]="'settings.team.error.heading' | translate" [message]="'settings.team.error.message' | translate">
+            <button appButton type="button" variant="primary" (click)="workspaceStore.load()">{{ 'common.retry' | translate }}</button>
+          </app-empty-state>
+        }
+        @case ('loaded') {
+          @let members = workspaceStore.members();
+          <ul class="compact-list">
+            @for (member of members; track member.id) {
+              <li>
+                <app-list-row [name]="member.fullName" [meta]="'settings.team.role.' + member.role | translate">
+                  @if (member.lastActiveOn; as lastActiveOn) {
+                    <span class="secondary">{{ lastActiveOn | relativeDay }}</span>
+                  } @else {
+                    <app-badge tone="accent">{{ 'settings.team.invited' | translate }}</app-badge>
+                  }
+                </app-list-row>
+              </li>
+            }
+          </ul>
+          <div class="table-scroll">
+            <table appTable>
+              <caption class="visually-hidden">
+                {{
+                  'settings.team.caption' | translate
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'settings.team.member' | translate }}</th>
+                  <th scope="col">{{ 'settings.team.roleColumn' | translate }}</th>
+                  <th scope="col" class="col-two-step">{{ 'settings.team.twoStep' | translate }}</th>
+                  <th scope="col">{{ 'settings.team.lastActive' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (member of members; track member.id) {
+                  <tr>
+                    <td><app-list-row [name]="member.fullName" [meta]="member.email" /></td>
+                    <td class="nowrap">{{ 'settings.team.role.' + member.role | translate }}</td>
+                    <td class="col-two-step">
+                      <app-badge [tone]="member.twoStepEnabled ? 'success' : 'warning'">
+                        {{ (member.twoStepEnabled ? 'settings.team.twoStepOn' : 'settings.team.twoStepOff') | translate }}
+                      </app-badge>
+                    </td>
+                    <td class="nowrap">
+                      @if (member.lastActiveOn; as lastActiveOn) {
+                        {{ lastActiveOn | date: 'mediumDate' }}
+                        <span class="cell-meta">{{ lastActiveOn | relativeDay }}</span>
+                      } @else {
+                        <app-badge tone="accent">{{ 'settings.team.invited' | translate }}</app-badge>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (workspaceStore.withoutTwoStepCount() > 0) {
+            <p class="hint">{{ 'settings.team.twoStepHint' | translate: { count: workspaceStore.withoutTwoStepCount() } }}</p>
+          }
+        }
+        @default {
+          <div class="skeleton-rows" aria-hidden="true">
+            @for (row of skeletonRows; track row) {
+              <app-skeleton class="row-skeleton" />
+            }
+          </div>
+        }
+      }
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.team.aside' | translate">
+    @let plan = sessionStore.workspacePlan();
+    <app-panel [heading]="'settings.team.invite.heading' | translate" [subheading]="'settings.team.invite.subheading' | translate">
+      <div class="seats">
+        <p class="seats-text">
+          {{ 'settings.team.invite.seatsLeft' | translate: { count: sessionStore.seatsLeft(), included: plan.seatsIncluded } }}
+        </p>
+        <app-progress-bar [value]="plan.seatsUsed" [max]="plan.seatsIncluded" [label]="'nav.planCard.seatsLabel' | translate" />
+      </div>
+      @if (invitedEmail(); as email) {
+        <p class="saved" role="status">{{ 'settings.team.invite.sent' | translate: { email } }}</p>
+      }
+      @if (sessionStore.seatsLeft() > 0) {
+        <form class="form" novalidate [formGroup]="form" (ngSubmit)="invite()" (input)="clearInvited()">
+          @let error = emailError();
+          <app-field
+            controlId="invite-email"
+            [label]="'settings.team.invite.email' | translate"
+            [error]="error ? (error | translate) : undefined"
+          >
+            <input
+              appInput
+              id="invite-email"
+              type="email"
+              autocomplete="off"
+              formControlName="email"
+              [attr.aria-invalid]="error ? true : null"
+              [attr.aria-describedby]="error ? 'invite-email-error' : null"
+            />
+          </app-field>
+          <app-field
+            controlId="invite-role"
+            [label]="'settings.team.invite.role' | translate"
+            [hint]="'settings.team.invite.roleHint.' + selectedRole() | translate"
+          >
+            <select appSelect id="invite-role" formControlName="role" aria-describedby="invite-role-hint">
+              @for (role of roles; track role) {
+                <option [value]="role">{{ 'settings.team.role.' + role | translate }}</option>
+              }
+            </select>
+          </app-field>
+          <button appButton type="submit" variant="primary" [disabled]="inviting() || workspaceStore.status() !== 'loaded'">
+            {{ 'settings.team.invite.submit' | translate }}
+          </button>
+        </form>
+      } @else {
+        <p class="hint">{{ 'settings.team.invite.noSeats' | translate }}</p>
+        <a appButton routerLink="/pricing">{{ 'settings.billing.action' | translate }}</a>
+      }
+    </app-panel>
+  </aside>
+</div>

@@ -67,6 +67,7 @@ export const routes: Routes = [
         path: 'settings',
         title: 'settings.title',
         loadComponent: () => import('./components/settings/settings-page/settings-page.component').then(m => m.SettingsPageComponent),
+        loadChildren: () => import('./components/settings/settings.routes').then(m => m.SETTINGS_ROUTES),
       },
       {
         path: 'support',

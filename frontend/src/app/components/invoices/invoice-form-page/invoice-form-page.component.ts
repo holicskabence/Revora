@@ -1,22 +1,16 @@
-import { Component, ElementRef, Injector, OnInit, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, merge, startWith } from 'rxjs';
-import {
-  DISCOUNT_KINDS,
-  DiscountKind,
-  INVOICE_PAYMENT_OPTIONS,
-  NewInvoiceStatus,
-  PAYMENT_TERMS,
-  PAYMENT_TERM_DAYS,
-} from '../../../models/invoice';
+import { DISCOUNT_KINDS, DiscountKind, NewInvoiceStatus, PAYMENT_TERMS, PAYMENT_TERM_DAYS } from '../../../models/invoice';
 import { CustomerStoreService } from '../../../services/customer-store.service';
 import { InvoiceStoreService } from '../../../services/invoice-store.service';
 import { SessionStoreService } from '../../../services/session-store.service';
 import { addDays } from '../../../utils/calendar';
 import { visibleErrorKey } from '../../../utils/form-errors';
+import { injectInvalidFieldFocus } from '../../../utils/invalid-field-focus';
 import { calculateInvoiceTotals, lineAmount } from '../../../utils/invoice-totals';
 import { TODAY } from '../../../utils/today';
 import { ButtonComponent } from '../../shared/button/button.component';
@@ -30,6 +24,7 @@ import { SelectComponent } from '../../shared/select/select.component';
 import { InvoiceLineItemsComponent } from '../invoice-line-items/invoice-line-items.component';
 import { InvoicePreviewComponent } from '../invoice-preview/invoice-preview.component';
 import { InvoiceTotalsComponent } from '../invoice-totals/invoice-totals.component';
+import { PaymentOptionsFieldsetComponent } from '../payment-options-fieldset/payment-options-fieldset.component';
 import { createInvoiceForm, toInvoiceContent } from './invoice-form';
 
 type InvoiceFormField =
@@ -50,24 +45,23 @@ type InvoiceFormField =
     InvoiceTotalsComponent,
     PageHeaderComponent,
     PanelComponent,
+    PaymentOptionsFieldsetComponent,
     SegmentedControlComponent,
     SelectComponent,
   ],
   templateUrl: './invoice-form-page.component.html',
-  styleUrl: './invoice-form-page.component.css',
+  styleUrls: ['../../shared/choice-list.css', './invoice-form-page.component.css'],
 })
 export class InvoiceFormPageComponent implements OnInit {
   private readonly invoiceStore = inject(InvoiceStoreService);
   private readonly sessionStore = inject(SessionStoreService);
   private readonly router = inject(Router);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly injector = inject(Injector);
+  private readonly focusFirstInvalidField = injectInvalidFieldFocus();
 
   protected readonly customerStore = inject(CustomerStoreService);
   protected readonly company = this.sessionStore.company;
   protected readonly defaults = this.sessionStore.invoiceDefaults;
   protected readonly paymentTerms = PAYMENT_TERMS;
-  protected readonly paymentOptions = INVOICE_PAYMENT_OPTIONS;
   protected readonly discountOptions: readonly SegmentOption<DiscountKind>[] = DISCOUNT_KINDS.map(kind => ({
     value: kind,
     labelKey: `invoices.editor.discount.${kind}`,
@@ -131,7 +125,7 @@ export class InvoiceFormPageComponent implements OnInit {
     this.submitted.set(true);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      afterNextRender(() => this.focusFirstInvalidField(), { injector: this.injector });
+      this.focusFirstInvalidField();
       return;
     }
     this.saving.set(true);
@@ -164,10 +158,6 @@ export class InvoiceFormPageComponent implements OnInit {
     if (customerId) {
       this.form.controls.customerId.setValue(customerId);
     }
-  }
-
-  private focusFirstInvalidField(): void {
-    this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }
 
   private applyCustomer(customerId: string): void {

@@ -2,7 +2,7 @@
 @let from = company();
 <header class="top">
   <div class="brand">
-    <span class="monogram" aria-hidden="true">{{ companyInitials() }}</span>
+    <app-company-mark [name]="from.name" [logoUrl]="from.logoUrl" />
     <span class="company-name">{{ from.name }}</span>
   </div>
   <div class="title">
