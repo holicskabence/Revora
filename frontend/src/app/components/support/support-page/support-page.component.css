@@ -1,15 +1,39 @@
-:host {
+.main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  container: support / inline-size;
+  gap: var(--space-3);
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-4);
+.muted {
+  color: var(--clr-text-muted);
+}
+
+.compact-ticket {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ticket-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.subject {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.col-assignee {
+  display: none;
+}
+
+@container (min-width: 44rem) {
+  .col-assignee {
+    display: table-cell;
+  }
 }
 
 .faq {
@@ -70,6 +94,30 @@ summary::-webkit-details-marker {
   font-size: var(--font-size-sm);
 }
 
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block: var(--hairline) solid var(--clr-border);
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.fact dt {
+  color: var(--clr-text-muted);
+}
+
+.fact dd {
+  font-weight: var(--font-weight-medium);
+}
+
 .address {
   color: var(--clr-text-muted);
   font-size: var(--font-size-xs);
@@ -77,10 +125,4 @@ summary::-webkit-details-marker {
 
 app-panel a[appButton] {
   align-self: flex-start;
-}
-
-@container support (min-width: 56rem) {
-  .layout {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
 }

@@ -1,29 +1,143 @@
 <app-page-header [heading]="'support.title' | translate" [description]="'support.description' | translate" />
 
 <div class="layout">
-  <app-panel [heading]="'support.faq.heading' | translate">
-    <div class="faq">
-      @for (key of faqKeys; track key) {
-        <details class="question">
-          <summary>
-            {{ 'support.faq.items.' + key + '.question' | translate }}
-            <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
-          </summary>
-          <p class="answer">{{ 'support.faq.items.' + key + '.answer' | translate }}</p>
-          @if (key === 'exports') {
-            <a class="link" routerLink="/reports">{{ 'support.faq.openReports' | translate }}</a>
+  <div class="main">
+    <app-panel
+      [heading]="'support.tickets.heading' | translate"
+      [subheading]="'support.tickets.subheading' | translate: { count: supportStore.openTicketCount() }"
+    >
+      @switch (supportStore.status()) {
+        @case ('failed') {
+          <app-empty-state [heading]="'support.tickets.error.heading' | translate" [message]="'support.tickets.error.message' | translate">
+            <button appButton type="button" variant="primary" (click)="supportStore.load()">{{ 'common.retry' | translate }}</button>
+          </app-empty-state>
+        }
+        @case ('loaded') {
+          @let tickets = supportStore.tickets();
+          @if (tickets.length === 0) {
+            <app-empty-state
+              [heading]="'support.tickets.emptyHeading' | translate"
+              [message]="'support.tickets.emptyMessage' | translate"
+            />
+          } @else {
+            <ul class="compact-list">
+              @for (ticket of tickets; track ticket.id) {
+                <li class="compact-ticket">
+                  <div class="ticket-text">
+                    <span class="subject">{{ ticket.subject }}</span>
+                    <span class="cell-meta">
+                      {{
+                        'support.tickets.meta'
+                          | translate: { number: ticket.number, category: ('support.tickets.category.' + ticket.category | translate) }
+                      }}
+                    </span>
+                  </div>
+                  <app-ticket-status-badge [status]="ticket.status" />
+                </li>
+              }
+            </ul>
+            <div class="table-scroll">
+              <table appTable>
+                <caption class="visually-hidden">
+                  {{
+                    'support.tickets.caption' | translate
+                  }}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'support.tickets.request' | translate }}</th>
+                    <th scope="col" class="col-assignee">{{ 'support.tickets.assignee' | translate }}</th>
+                    <th scope="col">{{ 'support.tickets.updated' | translate }}</th>
+                    <th scope="col">{{ 'support.tickets.statusColumn' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (ticket of tickets; track ticket.id) {
+                    <tr>
+                      <td>
+                        {{ ticket.subject }}
+                        <span class="cell-meta">
+                          {{
+                            'support.tickets.meta'
+                              | translate: { number: ticket.number, category: ('support.tickets.category.' + ticket.category | translate) }
+                          }}
+                        </span>
+                      </td>
+                      <td class="col-assignee">
+                        @if (ticket.assignee; as assignee) {
+                          <app-list-row [name]="assignee" />
+                        } @else {
+                          <span class="muted">{{ 'support.tickets.unassigned' | translate }}</span>
+                        }
+                      </td>
+                      <td class="nowrap">
+                        {{ ticket.updatedOn | date: 'mediumDate' }}
+                        <span class="cell-meta">{{ ticket.updatedOn | relativeDay }}</span>
+                      </td>
+                      <td><app-ticket-status-badge [status]="ticket.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           }
-        </details>
+        }
+        @default {
+          <div class="skeleton-rows" aria-hidden="true">
+            @for (row of skeletonRows; track row) {
+              <app-skeleton class="row-skeleton" />
+            }
+          </div>
+        }
       }
-    </div>
-  </app-panel>
+    </app-panel>
 
-  <app-panel [heading]="'support.contact.heading' | translate">
-    <p class="contact-text">{{ 'support.contact.text' | translate }}</p>
-    <a appButton variant="primary" [href]="'mailto:' + supportEmail">
-      <svg lucideMail aria-hidden="true"></svg>
-      {{ 'support.contact.action' | translate }}
-    </a>
-    <p class="address">{{ supportEmail }}</p>
-  </app-panel>
+    <app-panel [heading]="'support.faq.heading' | translate" [subheading]="'support.faq.subheading' | translate">
+      <div class="faq">
+        @for (key of faqKeys; track key) {
+          <details class="question">
+            <summary>
+              {{ 'support.faq.items.' + key + '.question' | translate }}
+              <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
+            </summary>
+            <p class="answer">{{ 'support.faq.items.' + key + '.answer' | translate }}</p>
+            @if (faqLinks[key]; as link) {
+              <a class="link" [routerLink]="link">{{ 'support.faq.items.' + key + '.link' | translate }}</a>
+            }
+          </details>
+        }
+      </div>
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'support.aside' | translate">
+    @if (supportStore.status() !== 'failed') {
+      <app-panel
+        [heading]="'support.status.heading' | translate"
+        [subheading]="
+          (supportStore.disruptedServiceCount() === 0 ? 'support.status.allOperational' : 'support.status.disrupted')
+            | translate: { count: supportStore.disruptedServiceCount(), total: supportStore.services().length }
+        "
+      >
+        <app-service-status-list [services]="services()" />
+      </app-panel>
+    }
+
+    <app-panel [heading]="'support.contact.heading' | translate">
+      <p class="contact-text">{{ 'support.contact.text' | translate }}</p>
+      <dl class="facts">
+        @for (fact of contactFacts; track fact) {
+          <div class="fact">
+            <dt>{{ 'support.contact.facts.' + fact + '.label' | translate }}</dt>
+            <dd>{{ 'support.contact.facts.' + fact + '.value' | translate }}</dd>
+          </div>
+        }
+      </dl>
+      <a appButton variant="primary" [href]="'mailto:' + supportEmail">
+        <svg lucideMail aria-hidden="true"></svg>
+        {{ 'support.contact.action' | translate }}
+      </a>
+      <p class="address">{{ supportEmail }}</p>
+    </app-panel>
+  </aside>
 </div>

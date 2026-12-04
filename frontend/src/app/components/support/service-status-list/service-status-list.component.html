@@ -1,0 +1,27 @@
+@let serviceList = services();
+@if (serviceList === null) {
+  <ul class="rows" aria-hidden="true">
+    @for (row of skeletonRows; track row) {
+      <li><app-skeleton class="row-skeleton" /></li>
+    }
+  </ul>
+} @else {
+  <ul class="rows">
+    @for (service of serviceList; track service.id) {
+      <li class="service">
+        <span class="dot" [class]="'tone-' + stateTones[service.state]" aria-hidden="true"></span>
+        <div class="text">
+          <span class="name">{{ 'support.status.services.' + service.id | translate }}</span>
+          <span class="secondary">
+            @if (service.state === 'operational') {
+              {{ 'support.status.uptime' | translate: { uptime: (service.uptime | percent: '1.2-2') } }}
+            } @else {
+              {{ 'support.status.notes.' + service.id | translate }}
+            }
+          </span>
+        </div>
+        <app-badge [tone]="stateTones[service.state]">{{ 'support.status.state.' + service.state | translate }}</app-badge>
+      </li>
+    }
+  </ul>
+}

@@ -152,7 +152,6 @@
     "description": "Answers to common questions, and how to reach the Revora team.",
     "faq": {
       "heading": "Common questions",
-      "openReports": "Open reports",
       "items": {
         "mrr": {
           "question": "How is monthly recurring revenue calculated?",
@@ -166,20 +165,103 @@
           "question": "What counts as churned MRR?",
           "answer": "Churned MRR is the monthly value lost from subscriptions that were canceled or moved to a cheaper plan in the period."
         },
+        "failedPayment": {
+          "question": "What happens when a card payment fails?",
+          "answer": "The subscription becomes past due and its customer shows as at risk. Past due subscriptions stay in MRR until they are canceled, so you have time to fix the payment."
+        },
+        "renewals": {
+          "question": "When are subscriptions charged?",
+          "answer": "Monthly subscriptions renew on the same day each month and yearly ones once a year. Renewals and trial ends in the next 30 days are listed on the subscriptions page."
+        },
+        "seats": {
+          "question": "How do I add team seats?",
+          "answer": "Seats are an add-on billed per month. Add them on the pricing page and the change shows on your next invoice.",
+          "link": "Open pricing and plans"
+        },
         "exports": {
           "question": "How do I get my data into a spreadsheet?",
-          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files."
+          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files.",
+          "link": "Open reports"
         },
         "theme": {
           "question": "Can I use Revora in dark mode?",
           "answer": "Yes. Revora follows the setting of your device, or you can choose light or dark in Settings."
         }
-      }
+      },
+      "subheading": "Quick answers about your numbers and billing"
     },
     "contact": {
       "heading": "Contact support",
       "text": "Email the Revora team and include the invoice number or customer your question is about.",
+      "facts": {
+        "reply": {
+          "label": "First reply",
+          "value": "Within 4 business hours"
+        },
+        "hours": {
+          "label": "Hours",
+          "value": "Mon–Fri, 8:00–18:00 CET"
+        },
+        "priority": {
+          "label": "Your plan",
+          "value": "Growth, priority email"
+        }
+      },
       "action": "Email support"
+    },
+    "aside": "System status and contact details",
+    "tickets": {
+      "heading": "Your support requests",
+      "subheading": "{{count}} still open",
+      "caption": "Support requests with subject, number, category, assignee, last update and status",
+      "request": "Request",
+      "assignee": "Assigned to",
+      "updated": "Last update",
+      "statusColumn": "Status",
+      "meta": "#{{number}} · {{category}}",
+      "unassigned": "Not assigned yet",
+      "emptyHeading": "No support requests",
+      "emptyMessage": "Requests you send to the Revora team show up here with their status.",
+      "error": {
+        "heading": "Support requests did not load",
+        "message": "Check your connection and try again."
+      },
+      "status": {
+        "open": "Open",
+        "waitingOnYou": "Waiting on you",
+        "resolved": "Resolved"
+      },
+      "category": {
+        "billing": "Billing",
+        "data": "Data",
+        "account": "Account",
+        "integrations": "Integrations"
+      }
+    },
+    "status": {
+      "heading": "System status",
+      "allOperational": "All systems operational",
+      "disrupted": "{{count}} of {{total}} services affected",
+      "uptime": "{{uptime}} uptime, last 90 days",
+      "services": {
+        "webApp": "Web app",
+        "paymentSync": "Payment sync",
+        "invoiceEmails": "Invoice emails",
+        "exports": "Reports and exports",
+        "api": "API"
+      },
+      "notes": {
+        "webApp": "Pages load slowly",
+        "paymentSync": "New payments arrive up to 15 minutes late",
+        "invoiceEmails": "Some invoice emails are delayed",
+        "exports": "Some exports take longer",
+        "api": "Some requests fail"
+      },
+      "state": {
+        "operational": "Operational",
+        "degraded": "Degraded",
+        "outage": "Outage"
+      }
     }
   },
   "reports": {
