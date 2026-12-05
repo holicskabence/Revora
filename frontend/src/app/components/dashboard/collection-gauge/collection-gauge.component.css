@@ -12,7 +12,7 @@
 }
 
 .value {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
@@ -110,7 +110,7 @@
 
 .value-skeleton {
   inline-size: 10ch;
-  block-size: var(--font-size-3xl);
+  block-size: var(--font-size-2xl);
 }
 
 .gauge-skeleton {

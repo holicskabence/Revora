@@ -33,6 +33,11 @@ p {
   text-wrap: pretty;
 }
 
+b,
+strong {
+  font-weight: var(--font-weight-semibold);
+}
+
 ul,
 ol {
   margin: 0;
