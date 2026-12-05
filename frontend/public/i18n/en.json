@@ -1394,18 +1394,14 @@
       "subheading": "Quick actions",
       "manage": "Manage",
       "primary": "Main account",
-      "reserve": "Reserve account",
       "nextPayout": "Next payout",
-      "renewing": "Renewing soon",
-      "renewalLabel": "{{customer}} renews {{date}}",
       "actions": {
         "invoice": "Invoice",
         "customers": "Customers",
         "export": "Export",
         "revenue": "Revenue",
         "plans": "Plans"
-      },
-      "holder": "Account holder"
+      }
     }
   },
   "theme": {

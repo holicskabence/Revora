@@ -4,12 +4,6 @@
   gap: var(--space-5);
 }
 
-.account {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 .card-stage {
   perspective: var(--card-perspective);
 }
@@ -146,10 +140,6 @@
   font-weight: var(--font-weight-medium);
 }
 
-.card-field-end {
-  text-align: end;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card {
     transform: none;
@@ -166,34 +156,6 @@
 
 :host-context([data-reduced-motion]) .card::after {
   display: none;
-}
-
-.reserve {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--clr-surface-muted);
-  font-size: var(--font-size-sm);
-}
-
-.reserve-chip {
-  inline-size: var(--icon-size-md);
-  block-size: var(--icon-size-sm);
-  border-radius: calc(var(--radius-sm) / 2);
-  background-color: var(--clr-gauge-1);
-  background-image: var(--hatch-image);
-}
-
-.reserve-name {
-  flex: 1;
-  min-width: 0;
-}
-
-.reserve-number {
-  color: var(--clr-text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .actions {
@@ -232,47 +194,9 @@
   white-space: nowrap;
 }
 
-.renewals {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.renewals-title {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-}
-
-.renewal-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.renewal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--clr-text);
-  font-size: var(--font-size-xs);
-  text-decoration: none;
-}
-
-.renewal-name {
-  max-inline-size: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .card-skeleton {
   aspect-ratio: var(--card-aspect-ratio);
   max-block-size: var(--card-max-height);
-}
-
-.renewals-skeleton {
-  block-size: var(--avatar-size-md);
 }
 
 @media (hover: hover) {

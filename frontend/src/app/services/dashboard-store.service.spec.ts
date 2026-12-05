@@ -14,11 +14,10 @@ function anOverview(): DashboardOverview {
     mrrChangeRatio: 0.1,
     revenueTarget: { achieved: 1, target: 2, periodStart: '2026-10-01', periodEnd: '2026-12-31' },
     outstanding: { amount: 0, invoiceCount: 0, overdueAmount: 0, overdueCount: 0, overdueCustomers: [] },
-    payoutAccount: { holder: 'Revora Inc.', last4: '0000', currency: 'USD', nextPayoutOn: '2026-12-05', reserveLast4: '1111' },
+    payoutAccount: { last4: '0000', currency: 'USD', nextPayoutOn: '2026-12-05' },
     planRevenue: [],
     collection: { collected: 0, billed: 0, changeRatio: 0 },
     goals: [],
-    renewals: [],
     payments: [],
   };
 }

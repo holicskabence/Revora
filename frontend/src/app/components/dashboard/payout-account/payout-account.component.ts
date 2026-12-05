@@ -3,8 +3,7 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideDownload, LucideDynamicIcon, LucideFilePlus, LucideIcon, LucideTag, LucideTrendingUp, LucideUsers } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PayoutAccount, Renewal } from '../../../models/dashboard';
-import { AvatarComponent } from '../../shared/avatar/avatar.component';
+import { PayoutAccount } from '../../../models/dashboard';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TiltDirective } from '../../shared/tilt/tilt.directive';
 
@@ -24,17 +23,12 @@ const QUICK_ACTIONS: readonly QuickAction[] = [
 
 @Component({
   selector: 'app-payout-account',
-  imports: [DatePipe, RouterLink, TranslatePipe, LucideDynamicIcon, AvatarComponent, SkeletonComponent, TiltDirective],
+  imports: [DatePipe, RouterLink, TranslatePipe, LucideDynamicIcon, SkeletonComponent, TiltDirective],
   templateUrl: './payout-account.component.html',
   styleUrl: './payout-account.component.css',
 })
 export class PayoutAccountComponent {
   readonly account = input.required<PayoutAccount | null>();
-  readonly renewals = input.required<readonly Renewal[] | null>();
 
   protected readonly quickActions = QUICK_ACTIONS;
-
-  protected firstName(customerName: string): string {
-    return customerName.split(' ')[0];
-  }
 }

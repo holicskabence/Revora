@@ -12,7 +12,7 @@ export const DASHBOARD_OVERVIEW_MOCK: DashboardOverview = {
     overdueCount: 5,
     overdueCustomers: ['Luna Media', 'Quartz & Co', 'Cobalt Ridge Outfitters', 'Hollow Pines Studio', 'Tidewater Learning'],
   },
-  payoutAccount: { holder: 'Revora Inc.', last4: '4821', currency: 'USD', nextPayoutOn: '2026-12-05', reserveLast4: '1207' },
+  payoutAccount: { last4: '4821', currency: 'USD', nextPayoutOn: '2026-12-05' },
   planRevenue: [
     { plan: 'starter', mrr: 14200 },
     { plan: 'growth', mrr: 38900 },
@@ -26,13 +26,6 @@ export const DASHBOARD_OVERVIEW_MOCK: DashboardOverview = {
     { id: 'new-customers', labelKey: 'dashboard.goals.newCustomers', current: 38, target: 60, unit: 'count', dueDate: '2026-12-31' },
     { id: 'enterprise', labelKey: 'dashboard.goals.enterprise', current: 18, target: 25, unit: 'count', dueDate: '2027-06-30' },
   ],
-  renewals: [
-    { id: 'ren-1', customerName: 'Northwind Labs', renewalDate: '2026-12-08', mrr: 2400, outlook: 'likely' },
-    { id: 'ren-2', customerName: 'Brightline Studio', renewalDate: '2026-12-12', mrr: 5800, outlook: 'likely' },
-    { id: 'ren-3', customerName: 'Kestrel Analytics', renewalDate: '2026-12-15', mrr: 9200, outlook: 'atRisk' },
-    { id: 'ren-4', customerName: 'Harbor & Finch', renewalDate: '2026-12-21', mrr: 3600, outlook: 'likely' },
-    { id: 'ren-5', customerName: 'Hollow Pines Studio', renewalDate: '2026-12-29', mrr: 650, outlook: 'atRisk' },
-  ],
   payments: [
     { id: 'pay-1', customerName: 'Skyline Corp', paidAt: '2026-12-03', amount: 4500, status: 'succeeded' },
     { id: 'pay-2', customerName: 'Nova Kine', paidAt: '2026-12-02', amount: 1280, status: 'succeeded' },
@@ -41,6 +34,10 @@ export const DASHBOARD_OVERVIEW_MOCK: DashboardOverview = {
     { id: 'pay-5', customerName: 'Vertex Systems', paidAt: '2026-11-30', amount: 6200, status: 'succeeded' },
     { id: 'pay-6', customerName: 'Brightline Studio', paidAt: '2026-11-29', amount: 420, status: 'refunded' },
     { id: 'pay-7', customerName: 'Kestrel Analytics', paidAt: '2026-11-28', amount: 2150, status: 'succeeded' },
+    { id: 'pay-8', customerName: 'Aurora Biotech', paidAt: '2026-11-27', amount: 7400, status: 'succeeded' },
+    { id: 'pay-9', customerName: 'Polar Peak Games', paidAt: '2026-11-26', amount: 4200, status: 'succeeded' },
+    { id: 'pay-10', customerName: 'Redwood Legal', paidAt: '2026-11-25', amount: 1600, status: 'succeeded' },
+    { id: 'pay-11', customerName: 'Lumen Logistics', paidAt: '2026-11-24', amount: 3900, status: 'succeeded' },
   ],
 };
 

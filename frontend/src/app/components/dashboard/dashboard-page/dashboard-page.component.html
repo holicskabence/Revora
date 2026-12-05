@@ -71,7 +71,7 @@
   <aside class="aside" [attr.aria-label]="'dashboard.aside' | translate">
     <app-panel [heading]="'dashboard.payout.heading' | translate" [subheading]="'dashboard.payout.subheading' | translate">
       <a panelActions appButton size="sm" routerLink="/settings">{{ 'dashboard.payout.manage' | translate }}</a>
-      <app-payout-account [account]="overview?.payoutAccount ?? null" [renewals]="overview?.renewals ?? null" />
+      <app-payout-account [account]="overview?.payoutAccount ?? null" />
     </app-panel>
 
     <app-panel class="payments" [heading]="'dashboard.payments.heading' | translate">
