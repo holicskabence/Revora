@@ -812,7 +812,8 @@
     "interval": {
       "label": "Billing interval",
       "monthly": "Monthly",
-      "yearly": "Yearly, 2 months free"
+      "yearly": "Yearly",
+      "yearlySaving": "2 months free on yearly"
     },
     "billed": {
       "monthly": "Billed {{amount}} every month",

@@ -1,4 +1,5 @@
 <app-page-header [heading]="'pricing.title' | translate" [description]="'pricing.description' | translate">
+  <app-badge tone="success">{{ 'pricing.interval.yearlySaving' | translate }}</app-badge>
   <app-segmented-control
     [label]="'pricing.interval.label' | translate"
     [options]="intervalOptions"
