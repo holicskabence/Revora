@@ -62,6 +62,18 @@
   fill: var(--clr-hatch);
 }
 
+.inset-shadow {
+  flood-color: var(--shadow-color);
+}
+
+.raised-shade {
+  flood-color: var(--gauge-shade);
+}
+
+.raised-drop {
+  flood-color: var(--shadow-color);
+}
+
 .readout {
   position: absolute;
   inset-inline: 0;

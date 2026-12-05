@@ -44,6 +44,7 @@
   border: 0;
   border-radius: var(--radius-full);
   background-color: var(--clr-border-strong);
+  box-shadow: var(--shadow-inset);
 }
 
 :host(.switch)::before {

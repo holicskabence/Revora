@@ -10,7 +10,7 @@ const GAUGE_GEOMETRY: GaugeGeometry = { centerX: 100, centerY: 100, outerRadius:
 const SEGMENT_COLORS = ['var(--clr-gauge-1)', 'var(--clr-gauge-2)', 'var(--clr-gauge-3)', 'var(--clr-gauge-4)', 'var(--clr-gauge-5)'];
 const INACTIVE_COLOR = 'var(--clr-chart-inactive)';
 
-let nextPatternId = 0;
+let nextInstanceId = 0;
 
 @Component({
   selector: 'app-collection-gauge',
@@ -21,7 +21,10 @@ let nextPatternId = 0;
 export class CollectionGaugeComponent {
   readonly collection = input.required<CollectionSummary | null>();
 
-  protected readonly patternId = `gauge-hatch-${nextPatternId++}`;
+  private readonly instanceId = nextInstanceId++;
+  protected readonly patternId = `gauge-hatch-${this.instanceId}`;
+  protected readonly insetId = `gauge-inset-${this.instanceId}`;
+  protected readonly raisedId = `gauge-raised-${this.instanceId}`;
   protected readonly rate = computed(() => {
     const collection = this.collection();
     return collection && collection.billed > 0 ? Math.min(1, collection.collected / collection.billed) : 0;

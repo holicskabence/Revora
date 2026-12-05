@@ -110,6 +110,8 @@
   --shadow-color-soft: light-dark(oklch(25% 0.03 var(--neutral-hue) / 8%), oklch(0% 0 0 / 40%));
   --shadow-control: 0 1px 2px var(--shadow-color-soft);
   --shadow-panel: 0 1px 3px var(--shadow-color-soft), 0 12px 32px -12px var(--shadow-color-soft);
+  --shadow-inset: inset 0 1px 2px var(--shadow-color);
+  --gauge-shade: oklch(0% 0 0 / 22%);
   --sheen-image: linear-gradient(to bottom, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 0%));
 
   --font-size-root: clamp(100%, 62.5% + 0.4167vw, 137.5%);

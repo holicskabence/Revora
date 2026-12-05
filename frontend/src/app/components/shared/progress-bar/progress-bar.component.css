@@ -4,6 +4,7 @@
   overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--clr-chart-inactive);
+  box-shadow: var(--shadow-inset);
 }
 
 :host(.size-lg) {

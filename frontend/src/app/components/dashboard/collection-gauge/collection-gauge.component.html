@@ -16,9 +16,44 @@
         <pattern [attr.id]="patternId" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect class="hatch-line" width="2" height="6" />
         </pattern>
+        <filter [attr.id]="insetId" filterUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="130">
+          <feComponentTransfer in="SourceAlpha" result="inverse">
+            <feFuncA type="table" tableValues="1 0" />
+          </feComponentTransfer>
+          <feGaussianBlur in="inverse" stdDeviation="2" />
+          <feOffset dy="2" result="blurred" />
+          <feFlood class="inset-shadow" />
+          <feComposite in2="blurred" operator="in" />
+          <feComposite in2="SourceAlpha" operator="in" result="shadow" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="shadow" />
+          </feMerge>
+        </filter>
+        <filter [attr.id]="raisedId" filterUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="130">
+          <feComponentTransfer in="SourceAlpha" result="inverse">
+            <feFuncA type="table" tableValues="1 0" />
+          </feComponentTransfer>
+          <feGaussianBlur in="inverse" stdDeviation="2" />
+          <feOffset dy="-2" result="blurred" />
+          <feFlood class="raised-shade" />
+          <feComposite in2="blurred" operator="in" />
+          <feComposite in2="SourceAlpha" operator="in" result="shade" />
+          <feDropShadow class="raised-drop" in="SourceGraphic" dy="2" stdDeviation="2" result="lifted" />
+          <feMerge>
+            <feMergeNode in="lifted" />
+            <feMergeNode in="shade" />
+          </feMerge>
+        </filter>
       </defs>
       @for (piece of pieces(); track piece.key) {
-        <path class="piece" [attr.d]="piece.path" [style.color]="piece.color" [style.--piece-index]="piece.segmentIndex" />
+        <path
+          class="piece"
+          [attr.d]="piece.path"
+          [attr.filter]="'url(#' + (piece.filled ? raisedId : insetId) + ')'"
+          [style.color]="piece.color"
+          [style.--piece-index]="piece.segmentIndex"
+        />
         @if (piece.filled) {
           <path class="hatch" [attr.d]="piece.path" [attr.fill]="'url(#' + patternId + ')'" [style.--piece-index]="piece.segmentIndex" />
         }
