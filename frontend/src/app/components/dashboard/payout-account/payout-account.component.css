@@ -160,6 +160,14 @@
   }
 }
 
+:host-context([data-reduced-motion]) .card {
+  transform: none;
+}
+
+:host-context([data-reduced-motion]) .card::after {
+  display: none;
+}
+
 .reserve {
   display: flex;
   align-items: center;

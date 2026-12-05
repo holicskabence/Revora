@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { CompanyProfile, UpdateCompanyRequest, UpdateProfileRequest, UserProfile } from '../models/user';
+import { CompanyProfile, UpdateCompanyRequest, UpdateProfileRequest, UserPreferences, UserProfile } from '../models/user';
 import { SessionStoreService } from './session-store.service';
 import { UserApiService } from './user-api.service';
 
@@ -11,6 +11,10 @@ class FakeUserApi {
 
   updateCompany(current: CompanyProfile, request: UpdateCompanyRequest): Observable<CompanyProfile> {
     return of({ ...current, ...request });
+  }
+
+  updatePreferences(preferences: UserPreferences): Observable<UserPreferences> {
+    return of(preferences);
   }
 }
 
@@ -25,11 +29,31 @@ describe('SessionStoreService', () => {
   it('updateProfile_NewNameAndLocation_UpdatesTheCurrentUserAndKeepsTheRole', async () => {
     const role = store.currentUser().role;
 
-    await store.updateProfile({ fullName: 'Dana Kovacs', email: 'dana@revora.io', location: 'Vienna, Austria' });
+    await store.updateProfile({
+      fullName: 'Dana Kovacs',
+      email: 'dana@revora.io',
+      jobTitle: 'Controller',
+      phone: '+43 1 555 0100',
+      location: 'Vienna, Austria',
+    });
 
     expect(store.currentUser()).toEqual(
-      expect.objectContaining({ fullName: 'Dana Kovacs', email: 'dana@revora.io', location: 'Vienna, Austria', role }),
+      expect.objectContaining({
+        fullName: 'Dana Kovacs',
+        jobTitle: 'Controller',
+        phone: '+43 1 555 0100',
+        location: 'Vienna, Austria',
+        role,
+      }),
     );
+  });
+
+  it('updatePreferences_NewStartPage_ReplacesThePreferences', async () => {
+    const preferences: UserPreferences = { startPage: 'invoices', timeZone: 'Europe/London', dateFormat: 'iso', weekStart: 'sunday' };
+
+    await store.updatePreferences(preferences);
+
+    expect(store.preferences()).toEqual(preferences);
   });
 
   it('updateCompany_NewAddress_KeepsTheLogo', async () => {

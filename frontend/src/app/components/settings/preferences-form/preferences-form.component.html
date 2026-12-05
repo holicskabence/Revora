@@ -1,0 +1,42 @@
+<form class="form" novalidate [formGroup]="form" (ngSubmit)="save()" (change)="markEdited()">
+  <div class="fields">
+    <app-field
+      controlId="preferences-start-page"
+      [label]="'settings.preferences.startPage' | translate"
+      [hint]="'settings.preferences.startPageHint' | translate"
+    >
+      <select appSelect id="preferences-start-page" formControlName="startPage" aria-describedby="preferences-start-page-hint">
+        @for (page of startPages; track page) {
+          <option [value]="page">{{ 'nav.' + page | translate }}</option>
+        }
+      </select>
+    </app-field>
+    <app-field controlId="preferences-time-zone" [label]="'settings.preferences.timeZone' | translate">
+      <select appSelect id="preferences-time-zone" formControlName="timeZone">
+        @for (zone of timeZones; track zone) {
+          <option [value]="zone">{{ timeZoneLabel(zone) }}</option>
+        }
+      </select>
+    </app-field>
+    <app-field controlId="preferences-date-format" [label]="'settings.preferences.dateFormat' | translate">
+      <select appSelect id="preferences-date-format" formControlName="dateFormat">
+        @for (format of dateFormats; track format) {
+          <option [value]="format">{{ today | date: dateFormatPatterns[format] }}</option>
+        }
+      </select>
+    </app-field>
+    <app-field controlId="preferences-week-start" [label]="'settings.preferences.weekStart' | translate">
+      <select appSelect id="preferences-week-start" formControlName="weekStart">
+        @for (day of weekStarts; track day) {
+          <option [value]="day">{{ 'settings.preferences.weekStarts.' + day | translate }}</option>
+        }
+      </select>
+    </app-field>
+  </div>
+  <div class="actions">
+    @if (saved()) {
+      <p class="saved" role="status">{{ 'settings.preferences.saved' | translate }}</p>
+    }
+    <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'settings.preferences.save' | translate }}</button>
+  </div>
+</form>

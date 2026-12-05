@@ -204,6 +204,8 @@
       "subheading": "Your photo and name appear in the top bar and on the invoices you send",
       "fullName": "Full name",
       "email": "Email",
+      "jobTitle": "Job title",
+      "phone": "Phone",
       "role": "Role",
       "roleHint": "Ask a workspace owner to change your role.",
       "location": "Location",
@@ -220,10 +222,16 @@
         },
         "location": {
           "maxlength": "Keep the location under 120 characters."
+        },
+        "jobTitle": {
+          "maxlength": "Keep the job title under 120 characters."
+        },
+        "phone": {
+          "pattern": "Enter a phone number such as +36 30 555 0142."
         }
       },
       "photo": "Upload photo",
-      "aside": "Appearance and sign-in",
+      "aside": "Appearance, layout and sign-in",
       "signIn": {
         "heading": "Sign-in",
         "subheading": "How your account is protected",
@@ -292,7 +300,19 @@
     },
     "appearance": {
       "heading": "Appearance",
-      "subheading": "System follows the light or dark setting of this device"
+      "subheading": "System follows the light or dark setting of this device",
+      "reducedMotion": {
+        "label": "Reduce motion",
+        "hint": "Turns off animations, even when this device allows them."
+      },
+      "compactSidebar": {
+        "label": "Compact sidebar",
+        "hint": "Shows only the icons in the sidebar."
+      },
+      "planCard": {
+        "label": "Plan usage in the sidebar",
+        "hint": "Shows the seats used and the Manage plan button."
+      }
     },
     "tabs": {
       "label": "Settings sections",
@@ -499,6 +519,21 @@
         "off": "Off: only your password protects this account.",
         "hint": "Use an authenticator app such as 1Password, Authy or Google Authenticator."
       }
+    },
+    "preferences": {
+      "heading": "Preferences",
+      "subheading": "Where Revora opens and how it shows dates and times for you",
+      "startPage": "Start page",
+      "startPageHint": "Opens when you go to Revora without a page in the address.",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "weekStart": "Week starts on",
+      "weekStarts": {
+        "monday": "Monday",
+        "sunday": "Sunday"
+      },
+      "save": "Save preferences",
+      "saved": "Preferences saved."
     }
   },
   "support": {

@@ -120,3 +120,18 @@ table {
     scroll-behavior: auto !important;
   }
 }
+
+:root[data-reduced-motion]::view-transition-group(*),
+:root[data-reduced-motion]::view-transition-old(*),
+:root[data-reduced-motion]::view-transition-new(*) {
+  animation: none;
+}
+
+:root[data-reduced-motion] *,
+:root[data-reduced-motion] *::before,
+:root[data-reduced-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

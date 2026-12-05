@@ -1,6 +1,8 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { ShellComponent } from './components/layout/shell/shell.component';
 import { devRoutes } from './dev.routes';
+import { SessionStoreService } from './services/session-store.service';
 
 export const routes: Routes = [
   ...devRoutes,
@@ -8,7 +10,7 @@ export const routes: Routes = [
     path: '',
     component: ShellComponent,
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: '', pathMatch: 'full', redirectTo: () => inject(SessionStoreService).preferences().startPage },
       {
         path: 'dashboard',
         title: 'dashboard.title',

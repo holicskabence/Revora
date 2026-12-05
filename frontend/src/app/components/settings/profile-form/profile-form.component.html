@@ -32,6 +32,38 @@
         [attr.aria-describedby]="emailError ? 'profile-email-error' : null"
       />
     </app-field>
+    @let jobTitleError = errorKey('jobTitle');
+    <app-field
+      controlId="profile-job-title"
+      [label]="'settings.profile.jobTitle' | translate"
+      [error]="jobTitleError ? (jobTitleError | translate) : undefined"
+    >
+      <input
+        appInput
+        id="profile-job-title"
+        type="text"
+        autocomplete="organization-title"
+        formControlName="jobTitle"
+        [attr.aria-invalid]="jobTitleError ? true : null"
+        [attr.aria-describedby]="jobTitleError ? 'profile-job-title-error' : null"
+      />
+    </app-field>
+    @let phoneError = errorKey('phone');
+    <app-field
+      controlId="profile-phone"
+      [label]="'settings.profile.phone' | translate"
+      [error]="phoneError ? (phoneError | translate) : undefined"
+    >
+      <input
+        appInput
+        id="profile-phone"
+        type="tel"
+        autocomplete="tel"
+        formControlName="phone"
+        [attr.aria-invalid]="phoneError ? true : null"
+        [attr.aria-describedby]="phoneError ? 'profile-phone-error' : null"
+      />
+    </app-field>
     <app-field controlId="profile-role" [label]="'settings.profile.role' | translate" [hint]="'settings.profile.roleHint' | translate">
       <input appInput id="profile-role" type="text" readonly aria-describedby="profile-role-hint" [value]="role" />
     </app-field>

@@ -5,6 +5,7 @@ import {
   CURRENT_USER_MOCK,
   INVOICE_DEFAULTS_MOCK,
   NOTIFICATION_PREFERENCES_MOCK,
+  USER_PREFERENCES_MOCK,
   USER_SESSIONS_MOCK,
   WORKSPACE_PLAN_MOCK,
 } from '../mocks/user.mock';
@@ -15,6 +16,7 @@ import {
   NotificationEvent,
   UpdateCompanyRequest,
   UpdateProfileRequest,
+  UserPreferences,
   UserProfile,
 } from '../models/user';
 import { UserApiService } from './user-api.service';
@@ -23,6 +25,7 @@ import { UserApiService } from './user-api.service';
 export class SessionStoreService {
   private readonly userApi = inject(UserApiService);
   private readonly currentUserSignal = signal<UserProfile>(CURRENT_USER_MOCK);
+  private readonly preferencesSignal = signal<UserPreferences>(USER_PREFERENCES_MOCK);
   private readonly workspacePlanSignal = signal(WORKSPACE_PLAN_MOCK);
   private readonly companySignal = signal<CompanyProfile>(COMPANY_PROFILE_MOCK);
   private readonly invoiceDefaultsSignal = signal<InvoiceDefaults>(INVOICE_DEFAULTS_MOCK);
@@ -30,6 +33,7 @@ export class SessionStoreService {
   private readonly sessionsSignal = signal(USER_SESSIONS_MOCK);
 
   readonly currentUser = this.currentUserSignal.asReadonly();
+  readonly preferences = this.preferencesSignal.asReadonly();
   readonly workspacePlan = this.workspacePlanSignal.asReadonly();
   readonly seatsLeft = computed(() => Math.max(this.workspacePlan().seatsIncluded - this.workspacePlan().seatsUsed, 0));
   readonly company = this.companySignal.asReadonly();
@@ -41,6 +45,10 @@ export class SessionStoreService {
     const profile = await firstValueFrom(this.userApi.updateProfile(this.currentUserSignal(), request));
     this.currentUserSignal.set(profile);
     return profile;
+  }
+
+  async updatePreferences(preferences: UserPreferences): Promise<void> {
+    this.preferencesSignal.set(await firstValueFrom(this.userApi.updatePreferences(preferences)));
   }
 
   setAvatar(avatarUrl: string | null): void {

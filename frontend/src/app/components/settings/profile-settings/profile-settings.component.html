@@ -12,6 +12,10 @@
       </app-image-upload>
       <app-profile-form />
     </app-panel>
+
+    <app-panel [heading]="'settings.preferences.heading' | translate" [subheading]="'settings.preferences.subheading' | translate">
+      <app-preferences-form />
+    </app-panel>
   </div>
 
   <aside class="aside" [attr.aria-label]="'settings.profile.aside' | translate">
@@ -22,6 +26,47 @@
         [value]="themeStore.preference()"
         (valueChange)="themeStore.setPreference($event)"
       />
+      <div class="switch-list">
+        <label class="choice switch-row">
+          <span class="choice-text">
+            <span class="choice-label">{{ 'settings.appearance.reducedMotion.label' | translate }}</span>
+            <span class="choice-hint">{{ 'settings.appearance.reducedMotion.hint' | translate }}</span>
+          </span>
+          <input
+            appCheckbox
+            type="checkbox"
+            appearance="switch"
+            [checked]="layoutStore.reducedMotion()"
+            (change)="layoutStore.toggleReducedMotion()"
+          />
+        </label>
+        <label class="choice switch-row">
+          <span class="choice-text">
+            <span class="choice-label">{{ 'settings.appearance.compactSidebar.label' | translate }}</span>
+            <span class="choice-hint">{{ 'settings.appearance.compactSidebar.hint' | translate }}</span>
+          </span>
+          <input
+            appCheckbox
+            type="checkbox"
+            appearance="switch"
+            [checked]="layoutStore.sidebarCollapsed()"
+            (change)="layoutStore.toggleSidebar()"
+          />
+        </label>
+        <label class="choice switch-row">
+          <span class="choice-text">
+            <span class="choice-label">{{ 'settings.appearance.planCard.label' | translate }}</span>
+            <span class="choice-hint">{{ 'settings.appearance.planCard.hint' | translate }}</span>
+          </span>
+          <input
+            appCheckbox
+            type="checkbox"
+            appearance="switch"
+            [checked]="!layoutStore.planCardDismissed()"
+            (change)="layoutStore.togglePlanCard()"
+          />
+        </label>
+      </div>
     </app-panel>
 
     <app-panel [heading]="'settings.profile.signIn.heading' | translate" [subheading]="'settings.profile.signIn.subheading' | translate">

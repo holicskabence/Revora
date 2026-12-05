@@ -40,6 +40,26 @@ describe('LayoutStoreService', () => {
     expect(localStorage.getItem('revora.planCardDismissed')).toBe('true');
   });
 
+  it('togglePlanCard_Dismissed_ShowsItAgainAndStoresIt', () => {
+    const store = TestBed.inject(LayoutStoreService);
+    store.dismissPlanCard();
+
+    store.togglePlanCard();
+
+    expect(store.planCardDismissed()).toBe(false);
+    expect(localStorage.getItem('revora.planCardDismissed')).toBe('false');
+  });
+
+  it('toggleReducedMotion_Off_TurnsItOnForTheDocumentAndStoresIt', () => {
+    const store = TestBed.inject(LayoutStoreService);
+
+    store.toggleReducedMotion();
+
+    expect(store.reducedMotion()).toBe(true);
+    expect(document.documentElement.hasAttribute('data-reduced-motion')).toBe(true);
+    expect(localStorage.getItem('revora.reducedMotion')).toBe('true');
+  });
+
   it('closeMobileNav_Open_ClosesIt', () => {
     const store = TestBed.inject(LayoutStoreService);
     store.openMobileNav();

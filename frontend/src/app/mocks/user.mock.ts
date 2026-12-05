@@ -1,13 +1,22 @@
 import { InvoiceDefaults } from '../models/invoice';
-import { CompanyProfile, NotificationPreferences, UserProfile, UserSession, WorkspacePlan } from '../models/user';
+import { CompanyProfile, NotificationPreferences, UserPreferences, UserProfile, UserSession, WorkspacePlan } from '../models/user';
 
 export const CURRENT_USER_MOCK: UserProfile = {
   fullName: 'Alex Rivera',
   email: 'alex.rivera@revora.io',
   role: 'Admin',
+  jobTitle: 'Head of Finance',
+  phone: '+36 30 555 0142',
   location: 'Budapest, Hungary',
   avatarUrl: null,
   twoStepEnabled: true,
+};
+
+export const USER_PREFERENCES_MOCK: UserPreferences = {
+  startPage: 'dashboard',
+  timeZone: 'Europe/Budapest',
+  dateFormat: 'monthFirst',
+  weekStart: 'monday',
 };
 
 export const WORKSPACE_PLAN_MOCK: WorkspacePlan = { plan: 'growth', seatsUsed: 8, seatsIncluded: 10 };

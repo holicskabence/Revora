@@ -4,6 +4,8 @@ export interface UserProfile {
   readonly fullName: string;
   readonly email: string;
   readonly role: string;
+  readonly jobTitle: string;
+  readonly phone: string;
   readonly location: string;
   readonly avatarUrl: string | null;
   readonly twoStepEnabled: boolean;
@@ -56,5 +58,35 @@ export interface ChangePasswordRequest {
 export interface UpdateProfileRequest {
   readonly fullName: string;
   readonly email: string;
+  readonly jobTitle: string;
+  readonly phone: string;
   readonly location: string;
+}
+
+export const START_PAGES = ['dashboard', 'invoices', 'customers', 'revenue'] as const;
+export type StartPage = (typeof START_PAGES)[number];
+
+export const TIME_ZONES = [
+  'Europe/Budapest',
+  'Europe/London',
+  'America/New_York',
+  'America/Los_Angeles',
+  'Asia/Singapore',
+  'Australia/Sydney',
+] as const;
+export type TimeZone = (typeof TIME_ZONES)[number];
+
+export const DATE_FORMATS = ['monthFirst', 'dayFirst', 'iso'] as const;
+export type DateFormat = (typeof DATE_FORMATS)[number];
+
+export const DATE_FORMAT_PATTERNS: Readonly<Record<DateFormat, string>> = { monthFirst: 'MMM d, y', dayFirst: 'dd/MM/y', iso: 'y-MM-dd' };
+
+export const WEEK_STARTS = ['monday', 'sunday'] as const;
+export type WeekStart = (typeof WEEK_STARTS)[number];
+
+export interface UserPreferences {
+  readonly startPage: StartPage;
+  readonly timeZone: TimeZone;
+  readonly dateFormat: DateFormat;
+  readonly weekStart: WeekStart;
 }

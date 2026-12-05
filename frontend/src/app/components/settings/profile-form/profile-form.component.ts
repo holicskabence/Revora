@@ -8,8 +8,9 @@ import { FieldComponent } from '../../shared/field/field.component';
 import { InputComponent } from '../../shared/input/input.component';
 
 const MAX_TEXT_LENGTH = 120;
+const PHONE_PATTERN = /^\+?[0-9 ()-]{6,20}$/;
 
-type ProfileFormField = 'fullName' | 'email' | 'location';
+type ProfileFormField = 'fullName' | 'email' | 'jobTitle' | 'phone' | 'location';
 
 @Component({
   selector: 'app-profile-form',
@@ -32,6 +33,14 @@ export class ProfileFormComponent {
     email: new FormControl(this.sessionStore.currentUser().email, {
       nonNullable: true,
       validators: [Validators.required, Validators.email],
+    }),
+    jobTitle: new FormControl(this.sessionStore.currentUser().jobTitle, {
+      nonNullable: true,
+      validators: [Validators.maxLength(MAX_TEXT_LENGTH)],
+    }),
+    phone: new FormControl(this.sessionStore.currentUser().phone, {
+      nonNullable: true,
+      validators: [Validators.pattern(PHONE_PATTERN)],
     }),
     location: new FormControl(this.sessionStore.currentUser().location, {
       nonNullable: true,
@@ -60,6 +69,8 @@ export class ProfileFormComponent {
       await this.sessionStore.updateProfile({
         fullName: values.fullName.trim(),
         email: values.email.trim().toLowerCase(),
+        jobTitle: values.jobTitle.trim(),
+        phone: values.phone.trim(),
         location: values.location.trim(),
       });
       this.form.markAsPristine();
