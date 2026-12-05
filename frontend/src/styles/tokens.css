@@ -202,6 +202,7 @@
   --card-chip-width: 2rem;
   --card-chip-height: 1.5rem;
   --card-perspective: 50rem;
+  --splash-mark-size: 3.5rem;
   --card-letter-spacing: 0.12em;
   --count-size: 1.5rem;
   --aside-width: 22rem;
@@ -226,6 +227,7 @@
   --duration-data: 500ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
   --press-scale: 0.97;
   --hover-scale: 1.12;
   --stagger-step: 40ms;
@@ -241,6 +243,7 @@
   --z-sticky: 10;
   --z-overlay: 20;
   --z-toast: 30;
+  --z-splash: 40;
 }
 
 @media (pointer: coarse) {

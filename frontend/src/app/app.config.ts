@@ -5,6 +5,7 @@ import { provideLucideConfig } from '@lucide/angular';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
+import { LayoutStoreService } from './services/layout-store.service';
 import { ThemeStoreService } from './services/theme-store.service';
 import { TranslatedTitleStrategy } from './translated-title.strategy';
 
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideLucideConfig({ size: 16, strokeWidth: 1.75 }),
     provideAppInitializer(() => {
       inject(ThemeStoreService);
+      inject(LayoutStoreService);
     }),
   ],
 };

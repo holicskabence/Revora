@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.from {
+  stop-color: var(--clr-brand-from);
+}
+
+.to {
+  stop-color: var(--clr-brand-to);
+}
+
+.sheen {
+  stop-color: var(--clr-on-brand);
+  stop-opacity: var(--opacity-sheen);
+}
+
+.sheen-end {
+  stop-color: var(--clr-on-brand);
+  stop-opacity: 0;
+}
+
+.glyph {
+  fill: none;
+  stroke: var(--clr-on-brand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+:host(.draw-in) .glyph {
+  stroke-dasharray: 1 2;
+  animation: draw var(--duration-data) var(--ease-in-out) var(--duration-fast) both;
+}
+
+:host(.draw-in) .leg {
+  animation-duration: var(--duration-normal);
+  animation-delay: calc(var(--duration-fast) + var(--duration-data));
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.draw-in) .glyph {
+    animation-delay: 0s;
+  }
+}
+
+:host-context([data-reduced-motion]) .glyph {
+  animation-delay: 0s;
+}
