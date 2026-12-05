@@ -13,9 +13,9 @@
   flex-shrink: 0;
   inline-size: var(--avatar-size-md);
   block-size: var(--avatar-size-md);
+  border: var(--hairline) solid var(--clr-border);
   border-radius: var(--radius-md);
-  background: var(--clr-accent-subtle);
-  color: var(--clr-accent);
+  color: var(--clr-text);
 }
 
 .recipient-email {

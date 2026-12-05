@@ -6,7 +6,7 @@ export type NoticeTone = (typeof NOTICE_TONES)[number];
 @Component({
   selector: 'app-notice',
   template: `
-    <ng-content select="[noticeIcon]" />
+    <span class="marker" aria-hidden="true"><ng-content select="[noticeIcon]" /></span>
     <div class="message"><ng-content /></div>
     <ng-content select="[noticeAction]" />
   `,
