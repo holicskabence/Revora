@@ -58,13 +58,3 @@ svg {
     stroke-dashoffset: 0;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :host(.draw-in) .glyph {
-    animation-delay: 0s;
-  }
-}
-
-:host-context([data-reduced-motion]) .glyph {
-  animation-delay: 0s;
-}

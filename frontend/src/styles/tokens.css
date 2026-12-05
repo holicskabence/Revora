@@ -202,7 +202,7 @@
   --card-chip-width: 2rem;
   --card-chip-height: 1.5rem;
   --card-perspective: 50rem;
-  --splash-mark-size: 3.5rem;
+  --splash-scale: 1.75;
   --card-letter-spacing: 0.12em;
   --count-size: 1.5rem;
   --aside-width: 22rem;
@@ -225,6 +225,12 @@
   --duration-normal: 200ms;
   --duration-slow: 300ms;
   --duration-data: 500ms;
+  --duration-intro: 700ms;
+  --intro-pop-scale: 0.6;
+  --intro-pop-rotate: -12deg;
+  --intro-letter-offset: 0.4em;
+  --intro-letter-blur: 0.25rem;
+  --intro-exit-scale: 1.1;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);

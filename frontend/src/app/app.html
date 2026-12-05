@@ -1,5 +1,5 @@
-@if (ready()) {
+@if (appShown()) {
   <router-outlet />
 } @else {
-  <app-splash animate.leave="leaving" (played)="introPlayed.set(true)" />
+  <app-splash (played)="introPlayed.set(true)" />
 }

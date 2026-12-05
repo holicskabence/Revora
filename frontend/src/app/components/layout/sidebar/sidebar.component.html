@@ -22,7 +22,7 @@
 <nav class="nav" [attr.aria-label]="'nav.label' | translate">
   <ul class="nav-list">
     @for (item of mainItems; track item.labelKey) {
-      <li>
+      <li class="slide-in">
         @if (isNavGroup(item)) {
           <button
             class="nav-item group-toggle"
@@ -78,9 +78,9 @@
     }
   </ul>
 
-  <ul class="nav-list secondary">
+  <ul class="nav-list secondary enter-late">
     @for (item of secondaryItems; track item.route) {
-      <li>
+      <li class="slide-in">
         <a
           class="nav-item"
           routerLinkActive="active"
@@ -98,11 +98,11 @@
 </nav>
 
 @if (!layoutStore.planCardHidden()) {
-  <app-plan-card animate.leave="leaving" />
+  <app-plan-card class="slide-in enter-late" animate.leave="leaving" />
 }
 
 <button
-  class="nav-item collapse-toggle"
+  class="nav-item collapse-toggle slide-in enter-late"
   type="button"
   [attr.aria-pressed]="layoutStore.sidebarCollapsed()"
   (click)="layoutStore.toggleSidebar()"
