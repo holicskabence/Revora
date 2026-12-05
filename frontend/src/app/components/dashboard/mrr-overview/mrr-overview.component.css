@@ -70,7 +70,7 @@
 }
 
 .view-button:active {
-  scale: var(--press-scale);
+  translate: 0 var(--press-offset);
 }
 
 .view-button:first-child {

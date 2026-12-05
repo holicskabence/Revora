@@ -28,7 +28,7 @@
 
 :host(:active:not(:disabled)) {
   border-color: var(--clr-border-strong);
-  scale: var(--press-scale);
+  translate: 0 var(--press-offset);
 }
 
 @media (hover: hover) {

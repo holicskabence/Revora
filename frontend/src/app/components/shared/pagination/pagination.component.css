@@ -33,7 +33,7 @@
 }
 
 .page:active {
-  scale: var(--press-scale);
+  translate: 0 var(--press-offset);
 }
 
 .page.current {

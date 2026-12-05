@@ -40,7 +40,7 @@
 }
 
 .segment:active {
-  scale: var(--press-scale);
+  translate: 0 var(--press-offset);
 }
 
 .segment:has(:checked) {

@@ -187,7 +187,7 @@
 }
 
 .action:active .action-icon {
-  scale: var(--press-scale);
+  translate: 0 var(--press-offset);
 }
 
 .action-label {
