@@ -1,7 +1,7 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 
 const SIDEBAR_STORAGE_KEY = 'revora.sidebarCollapsed';
-const PLAN_CARD_STORAGE_KEY = 'revora.planCardDismissed';
+const PLAN_CARD_STORAGE_KEY = 'revora.planCardHidden';
 const REDUCED_MOTION_STORAGE_KEY = 'revora.reducedMotion';
 
 @Injectable({ providedIn: 'root' })
@@ -9,12 +9,12 @@ export class LayoutStoreService {
   private readonly document = inject(DOCUMENT);
   private readonly sidebarCollapsedSignal = signal(localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true');
   private readonly mobileNavOpenSignal = signal(false);
-  private readonly planCardDismissedSignal = signal(localStorage.getItem(PLAN_CARD_STORAGE_KEY) === 'true');
+  private readonly planCardHiddenSignal = signal(localStorage.getItem(PLAN_CARD_STORAGE_KEY) === 'true');
   private readonly reducedMotionSignal = signal(localStorage.getItem(REDUCED_MOTION_STORAGE_KEY) === 'true');
 
   readonly sidebarCollapsed = this.sidebarCollapsedSignal.asReadonly();
   readonly mobileNavOpen = this.mobileNavOpenSignal.asReadonly();
-  readonly planCardDismissed = this.planCardDismissedSignal.asReadonly();
+  readonly planCardHidden = this.planCardHiddenSignal.asReadonly();
   readonly reducedMotion = this.reducedMotionSignal.asReadonly();
 
   constructor() {
@@ -35,15 +35,10 @@ export class LayoutStoreService {
     this.mobileNavOpenSignal.set(false);
   }
 
-  dismissPlanCard(): void {
-    this.planCardDismissedSignal.set(true);
-    localStorage.setItem(PLAN_CARD_STORAGE_KEY, 'true');
-  }
-
   togglePlanCard(): void {
-    const dismissed = !this.planCardDismissedSignal();
-    this.planCardDismissedSignal.set(dismissed);
-    localStorage.setItem(PLAN_CARD_STORAGE_KEY, String(dismissed));
+    const hidden = !this.planCardHiddenSignal();
+    this.planCardHiddenSignal.set(hidden);
+    localStorage.setItem(PLAN_CARD_STORAGE_KEY, String(hidden));
   }
 
   toggleReducedMotion(): void {

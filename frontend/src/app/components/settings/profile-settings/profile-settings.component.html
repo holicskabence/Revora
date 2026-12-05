@@ -62,7 +62,7 @@
             appCheckbox
             type="checkbox"
             appearance="switch"
-            [checked]="!layoutStore.planCardDismissed()"
+            [checked]="!layoutStore.planCardHidden()"
             (change)="layoutStore.togglePlanCard()"
           />
         </label>

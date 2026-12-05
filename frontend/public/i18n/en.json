@@ -23,8 +23,7 @@
       "title": "{{plan}} plan",
       "seats": "{{used}} of {{included}} team seats used. Add seats or change plan in settings.",
       "seatsLabel": "Team seats used",
-      "action": "Manage plan",
-      "dismiss": "Hide plan card"
+      "action": "Manage plan"
     },
     "home": "Revora dashboard"
   },

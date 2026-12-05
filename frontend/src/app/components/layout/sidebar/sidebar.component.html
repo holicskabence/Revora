@@ -97,7 +97,7 @@
   </ul>
 </nav>
 
-@if (!layoutStore.planCardDismissed()) {
+@if (!layoutStore.planCardHidden()) {
   <app-plan-card animate.leave="leaving" />
 }
 

@@ -31,23 +31,23 @@ describe('LayoutStoreService', () => {
     expect(localStorage.getItem(SIDEBAR_STORAGE_KEY)).toBe('true');
   });
 
-  it('dismissPlanCard_Shown_HidesItAndStoresIt', () => {
+  it('togglePlanCard_Shown_HidesItAndStoresIt', () => {
     const store = TestBed.inject(LayoutStoreService);
-
-    store.dismissPlanCard();
-
-    expect(store.planCardDismissed()).toBe(true);
-    expect(localStorage.getItem('revora.planCardDismissed')).toBe('true');
-  });
-
-  it('togglePlanCard_Dismissed_ShowsItAgainAndStoresIt', () => {
-    const store = TestBed.inject(LayoutStoreService);
-    store.dismissPlanCard();
 
     store.togglePlanCard();
 
-    expect(store.planCardDismissed()).toBe(false);
-    expect(localStorage.getItem('revora.planCardDismissed')).toBe('false');
+    expect(store.planCardHidden()).toBe(true);
+    expect(localStorage.getItem('revora.planCardHidden')).toBe('true');
+  });
+
+  it('togglePlanCard_Hidden_ShowsItAgainAndStoresIt', () => {
+    const store = TestBed.inject(LayoutStoreService);
+    store.togglePlanCard();
+
+    store.togglePlanCard();
+
+    expect(store.planCardHidden()).toBe(false);
+    expect(localStorage.getItem('revora.planCardHidden')).toBe('false');
   });
 
   it('toggleReducedMotion_Off_TurnsItOnForTheDocumentAndStoresIt', () => {
