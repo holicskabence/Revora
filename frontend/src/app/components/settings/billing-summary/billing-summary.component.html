@@ -1,0 +1,46 @@
+@let workspacePlan = plan();
+<div class="plan">
+  <p class="plan-name">{{ 'settings.billing.planName' | translate: { plan: ('plans.' + workspacePlan.plan | translate) } }}</p>
+  @if (billing(); as details) {
+    <p class="price">
+      {{ 'settings.billing.price' | translate: { amount: (details.monthlyPrice | currency: undefined : 'symbol' : '1.0-0') } }}
+    </p>
+  }
+</div>
+
+<div class="seats">
+  <p class="seats-text">
+    {{ 'settings.billing.seats' | translate: { used: workspacePlan.seatsUsed, included: workspacePlan.seatsIncluded } }}
+  </p>
+  <app-progress-bar [value]="workspacePlan.seatsUsed" [max]="workspacePlan.seatsIncluded" [label]="'nav.planCard.seatsLabel' | translate" />
+</div>
+
+@if (billing(); as details) {
+  <dl class="facts">
+    <div class="fact">
+      <dt>{{ 'settings.billing.nextInvoice' | translate }}</dt>
+      <dd>
+        {{
+          'settings.billing.nextInvoiceValue'
+            | translate
+              : {
+                  amount: (details.nextInvoiceAmount | currency: undefined : 'symbol' : '1.0-0'),
+                  date: (details.nextInvoiceOn | date: 'mediumDate'),
+                }
+        }}
+      </dd>
+    </div>
+    <div class="fact">
+      <dt>{{ 'settings.billing.paymentMethod' | translate }}</dt>
+      <dd>{{ 'subscriptions.paymentMethod.' + details.paymentMethod.kind | translate: { last4: details.paymentMethod.last4 } }}</dd>
+    </div>
+    <div class="fact">
+      <dt>{{ 'settings.billing.billingEmail' | translate }}</dt>
+      <dd>{{ details.billingEmail }}</dd>
+    </div>
+  </dl>
+} @else {
+  <app-skeleton class="facts-skeleton" />
+}
+
+<a appButton routerLink="/pricing">{{ 'settings.billing.action' | translate }}</a>

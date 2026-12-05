@@ -1,75 +1,82 @@
 @let overview = dashboardStore.overview();
 @let movement = dashboardStore.movement();
 
-<app-page-header [heading]="'dashboard.title' | translate">
-  <app-segmented-control
-    [label]="'dashboard.range.label' | translate"
-    [options]="rangeOptions"
-    [value]="dashboardStore.range()"
-    (valueChange)="dashboardStore.setRange($event)"
-  />
-</app-page-header>
+<h1 class="visually-hidden">{{ 'dashboard.title' | translate }}</h1>
 
 @if (dashboardStore.overviewStatus() === 'failed' || dashboardStore.movementStatus() === 'failed') {
-  <app-panel role="alert">
-    <app-empty-state [heading]="'dashboard.error.heading' | translate" [message]="'dashboard.error.message' | translate">
-      <button appButton type="button" variant="primary" (click)="dashboardStore.load()">{{ 'common.retry' | translate }}</button>
-    </app-empty-state>
-  </app-panel>
+  <app-notice tone="danger">
+    {{ 'dashboard.error.message' | translate }}
+    <button noticeAction appButton type="button" size="sm" (click)="dashboardStore.load()">{{ 'common.retry' | translate }}</button>
+  </app-notice>
 }
 
-<div class="grid">
-  <app-panel class="area-mrr">
-    <app-mrr-overview
-      [currentMrr]="overview?.currentMrr ?? null"
-      [changeRatio]="overview?.mrrChangeRatio ?? null"
-      [movement]="movement"
-      [movementStatus]="dashboardStore.movementStatus()"
-    />
-  </app-panel>
+<div class="layout">
+  <div class="main">
+    <div class="main-grid">
+      <app-panel class="area-overview">
+        <app-mrr-overview
+          [currentMrr]="overview?.currentMrr ?? null"
+          [movement]="movement"
+          [movementStatus]="dashboardStore.movementStatus()"
+          [totals]="dashboardStore.movementTotals()"
+          [range]="dashboardStore.range()"
+          (rangeChange)="dashboardStore.setRange($event)"
+        />
+      </app-panel>
 
-  <app-panel class="area-totals" [heading]="'dashboard.totals.heading' | translate">
-    <app-movement-totals
-      [totals]="dashboardStore.movementTotals()"
-      [previousTotals]="movement?.previousTotals ?? null"
-      [range]="dashboardStore.range()"
-    />
-  </app-panel>
+      <app-panel
+        class="area-target"
+        [heading]="'dashboard.target.heading' | translate"
+        [subheading]="
+          overview
+            ? ('dashboard.target.period'
+              | translate
+                : {
+                    start: (overview.revenueTarget.periodStart | date: 'MMM d'),
+                    end: (overview.revenueTarget.periodEnd | date: 'mediumDate'),
+                  })
+            : ''
+        "
+      >
+        <app-revenue-target [target]="overview?.revenueTarget ?? null" />
+      </app-panel>
 
-  <app-panel
-    class="area-renewals"
-    [heading]="'dashboard.renewals.heading' | translate"
-    [subheading]="'dashboard.renewals.subheading' | translate"
-  >
-    <app-renewal-list [renewals]="overview?.renewals ?? null" />
-  </app-panel>
+      <app-panel class="area-tip">
+        <app-overdue-tip [outstanding]="overview?.outstanding ?? null" />
+      </app-panel>
 
-  <app-panel class="area-target" [heading]="'dashboard.target.heading' | translate">
-    <app-revenue-target [target]="overview?.revenueTarget ?? null" />
-  </app-panel>
+      <app-panel
+        class="area-plans"
+        [heading]="'dashboard.plans.heading' | translate"
+        [subheading]="'dashboard.plans.subheading' | translate"
+      >
+        <app-plan-revenue [plans]="overview?.planRevenue ?? null" />
+      </app-panel>
 
-  <app-panel class="area-outstanding" [heading]="'dashboard.outstanding.heading' | translate">
-    <a panelActions appButton size="sm" routerLink="/invoices">{{ 'dashboard.outstanding.action' | translate }}</a>
-    <app-outstanding-summary [outstanding]="overview?.outstanding ?? null" />
-  </app-panel>
+      <app-panel
+        class="area-collection"
+        [heading]="'dashboard.collection.heading' | translate"
+        [subheading]="'dashboard.collection.subheading' | translate"
+      >
+        <app-collection-gauge [collection]="overview?.collection ?? null" />
+      </app-panel>
 
-  <app-panel class="area-plans" [heading]="'dashboard.plans.heading' | translate" [subheading]="'dashboard.plans.subheading' | translate">
-    <app-plan-revenue [plans]="overview?.planRevenue ?? null" />
-  </app-panel>
+      <app-panel class="area-goals" [heading]="'dashboard.goals.heading' | translate">
+        <a panelActions appButton size="sm" routerLink="/revenue">{{ 'dashboard.goals.action' | translate }}</a>
+        <app-goal-list [goals]="overview?.goals ?? null" />
+      </app-panel>
+    </div>
+  </div>
 
-  <app-panel
-    class="area-collection"
-    [heading]="'dashboard.collection.heading' | translate"
-    [subheading]="'dashboard.collection.subheading' | translate"
-  >
-    <app-collection-gauge [collection]="overview?.collection ?? null" />
-  </app-panel>
+  <aside class="aside" [attr.aria-label]="'dashboard.aside' | translate">
+    <app-panel [heading]="'dashboard.payout.heading' | translate" [subheading]="'dashboard.payout.subheading' | translate">
+      <a panelActions appButton size="sm" routerLink="/settings">{{ 'dashboard.payout.manage' | translate }}</a>
+      <app-payout-account [account]="overview?.payoutAccount ?? null" />
+    </app-panel>
 
-  <app-panel class="area-goals" [heading]="'dashboard.goals.heading' | translate">
-    <app-goal-list [goals]="overview?.goals ?? null" />
-  </app-panel>
-
-  <app-panel class="area-payments" [heading]="'dashboard.payments.heading' | translate">
-    <app-payment-list [payments]="overview?.payments ?? null" />
-  </app-panel>
+    <app-panel class="payments" [heading]="'dashboard.payments.heading' | translate">
+      <a panelActions appButton size="sm" routerLink="/invoices">{{ 'dashboard.payments.action' | translate }}</a>
+      <app-payment-list [payments]="overview?.payments ?? null" />
+    </app-panel>
+  </aside>
 </div>

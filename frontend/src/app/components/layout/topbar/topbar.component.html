@@ -1,8 +1,8 @@
 <button
   appIconButton
-  class="menu-button"
+  class="menu-button drop-in"
   type="button"
-  variant="ghost"
+  variant="surface"
   aria-controls="app-sidebar"
   [attr.aria-expanded]="layoutStore.mobileNavOpen()"
   [label]="'nav.open' | translate"
@@ -11,22 +11,41 @@
   <svg lucideMenu [size]="20" aria-hidden="true"></svg>
 </button>
 
-<search class="search">
+<search class="search drop-in">
   <label class="visually-hidden" for="global-search">{{ 'topbar.searchLabel' | translate }}</label>
-  <svg class="search-icon" lucideSearch aria-hidden="true"></svg>
-  <input appInput id="global-search" class="search-input" type="search" [placeholder]="'topbar.searchPlaceholder' | translate" />
+  <svg class="search-icon" lucideSearch [size]="18" aria-hidden="true"></svg>
+  <input id="global-search" class="search-input" type="search" [placeholder]="'topbar.searchPlaceholder' | translate" />
 </search>
 
 <div class="actions">
-  <button appIconButton type="button" [label]="'topbar.notifications' | translate">
-    <svg lucideBell [size]="20" aria-hidden="true"></svg>
+  <button
+    appIconButton
+    class="drop-in"
+    type="button"
+    variant="surface"
+    [label]="'topbar.darkMode' | translate"
+    [attr.aria-pressed]="themeStore.isDark()"
+    (click)="themeStore.toggleDark()"
+  >
+    @if (themeStore.isDark()) {
+      <svg lucideSun [size]="20" aria-hidden="true"></svg>
+    } @else {
+      <svg lucideMoon [size]="20" aria-hidden="true"></svg>
+    }
   </button>
+  <a appIconButton variant="surface" class="settings-link drop-in" routerLink="/settings" [label]="'nav.settings' | translate">
+    <svg lucideSettings [size]="20" aria-hidden="true"></svg>
+  </a>
   @let user = sessionStore.currentUser();
-  <a class="user" routerLink="/settings" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
-    <app-avatar size="sm" [name]="user.fullName" />
+  <a class="user drop-in" routerLink="/settings/profile" [attr.aria-label]="'topbar.profile' | translate: { name: user.fullName }">
+    <app-avatar size="sm" [name]="user.fullName" [imageUrl]="user.avatarUrl" />
     <span class="user-text">
       <span class="user-name">{{ user.fullName }}</span>
       <span class="user-email">{{ user.email }}</span>
     </span>
+  </a>
+  <a class="create drop-in" routerLink="/invoices/new">
+    <svg lucideFilePlus [size]="20" aria-hidden="true"></svg>
+    <span class="create-label">{{ 'invoices.create' | translate }}</span>
   </a>
 </div>

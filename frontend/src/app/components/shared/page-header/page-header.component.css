@@ -15,7 +15,7 @@
 
 .heading {
   max-inline-size: 30ch;
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
 }
 
 .description {
@@ -33,10 +33,4 @@
 
 .actions:empty {
   display: none;
-}
-
-@media (min-width: 64rem) {
-  .heading {
-    font-size: var(--font-size-3xl);
-  }
 }

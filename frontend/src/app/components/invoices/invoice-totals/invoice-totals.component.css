@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+dt {
+  color: var(--clr-text-muted);
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  margin-block-start: var(--space-1);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--hairline) solid var(--clr-border);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.total dt {
+  color: var(--clr-text);
+}

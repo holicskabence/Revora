@@ -3,6 +3,7 @@ import { CompactCurrencyPipe } from '../../../pipes/compact-currency.pipe';
 import { LinearScale, positionPercent } from '../../../utils/chart-scale';
 
 const DENSE_LABEL_COUNT = 7;
+const SPARSE_LABEL_COUNT = 14;
 
 @Component({
   selector: 'app-chart-frame',
@@ -28,6 +29,7 @@ const DENSE_LABEL_COUNT = 7;
   styleUrl: './chart-frame.component.css',
   host: {
     '[class.dense]': 'xLabels().length > denseLabelCount',
+    '[class.sparse]': 'xLabels().length > sparseLabelCount',
   },
 })
 export class ChartFrameComponent {
@@ -35,5 +37,6 @@ export class ChartFrameComponent {
   readonly xLabels = input.required<readonly string[]>();
 
   protected readonly denseLabelCount = DENSE_LABEL_COUNT;
+  protected readonly sparseLabelCount = SPARSE_LABEL_COUNT;
   protected readonly ticks = computed(() => this.scale().ticks.map(value => ({ value, topPercent: positionPercent(value, this.scale()) })));
 }

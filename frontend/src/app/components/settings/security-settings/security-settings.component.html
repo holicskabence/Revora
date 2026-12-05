@@ -1,0 +1,160 @@
+@let user = sessionStore.currentUser();
+<div class="layout">
+  <div class="main">
+    <app-panel
+      [heading]="'settings.security.password.heading' | translate"
+      [subheading]="'settings.security.password.subheading' | translate"
+    >
+      <form class="form" novalidate [formGroup]="form" (ngSubmit)="save()" (input)="markEdited()">
+        <input
+          class="visually-hidden"
+          type="email"
+          autocomplete="username"
+          tabindex="-1"
+          aria-hidden="true"
+          [value]="user.email"
+          readonly
+        />
+        <div class="fields">
+          @let currentError = errorKey('currentPassword');
+          <app-field
+            class="wide"
+            controlId="password-current"
+            [label]="'settings.security.password.current' | translate"
+            [error]="currentError ? (currentError | translate) : undefined"
+          >
+            <input
+              appInput
+              id="password-current"
+              type="password"
+              autocomplete="current-password"
+              formControlName="currentPassword"
+              [attr.aria-invalid]="currentError ? true : null"
+              [attr.aria-describedby]="currentError ? 'password-current-error' : null"
+            />
+          </app-field>
+          @let newError = errorKey('newPassword');
+          <app-field
+            controlId="password-new"
+            [label]="'settings.security.password.new' | translate"
+            [hint]="'settings.security.password.newHint' | translate: { length: minPasswordLength }"
+            [error]="newError ? (newError | translate: { length: minPasswordLength }) : undefined"
+          >
+            <input
+              appInput
+              id="password-new"
+              type="password"
+              autocomplete="new-password"
+              formControlName="newPassword"
+              [attr.aria-invalid]="newError ? true : null"
+              [attr.aria-describedby]="newError ? 'password-new-error' : 'password-new-hint'"
+            />
+          </app-field>
+          @let confirmError = errorKey('confirmPassword');
+          <app-field
+            controlId="password-confirm"
+            [label]="'settings.security.password.confirm' | translate"
+            [error]="confirmError ? (confirmError | translate) : undefined"
+          >
+            <input
+              appInput
+              id="password-confirm"
+              type="password"
+              autocomplete="new-password"
+              formControlName="confirmPassword"
+              [attr.aria-invalid]="confirmError ? true : null"
+              [attr.aria-describedby]="confirmError ? 'password-confirm-error' : null"
+            />
+          </app-field>
+        </div>
+        <div class="actions">
+          @if (saved()) {
+            <p class="saved" role="status">{{ 'settings.security.password.saved' | translate }}</p>
+          }
+          <button appButton type="submit" variant="primary" [disabled]="saving()">
+            {{ 'settings.security.password.save' | translate }}
+          </button>
+        </div>
+      </form>
+    </app-panel>
+
+    @let sessions = sessionStore.sessions();
+    <app-panel
+      [heading]="'settings.security.sessions.heading' | translate"
+      [subheading]="'settings.security.sessions.subheading' | translate"
+    >
+      <button
+        panelActions
+        appButton
+        type="button"
+        size="sm"
+        variant="ghost"
+        [disabled]="sessions.length < 2"
+        (click)="sessionStore.signOutOtherSessions()"
+      >
+        {{ 'settings.security.sessions.signOutOthers' | translate }}
+      </button>
+      <ul class="sessions">
+        @for (session of sessions; track session.id) {
+          <li class="session" animate.leave="leaving">
+            <div class="session-text">
+              <span class="session-client">
+                {{ session.client }}
+                @if (session.current) {
+                  <app-badge tone="success">{{ 'settings.security.sessions.current' | translate }}</app-badge>
+                }
+              </span>
+              <span class="session-meta">
+                {{
+                  'settings.security.sessions.meta'
+                    | translate
+                      : {
+                          location: session.location,
+                          lastActive: session.current
+                            ? ('settings.security.sessions.now' | translate)
+                            : (session.lastActiveOn | relativeDay),
+                        }
+                }}
+              </span>
+            </div>
+            @if (!session.current) {
+              <button
+                appButton
+                type="button"
+                size="sm"
+                [attr.aria-label]="'settings.security.sessions.signOutLabel' | translate: { client: session.client }"
+                (click)="sessionStore.signOutSession(session.id)"
+              >
+                {{ 'settings.security.sessions.signOut' | translate }}
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.security.aside' | translate">
+    <app-panel
+      [heading]="'settings.security.twoStep.heading' | translate"
+      [subheading]="'settings.security.twoStep.subheading' | translate"
+    >
+      <label class="choice switch-row">
+        <span class="choice-text">
+          <span class="choice-label">{{ 'settings.security.twoStep.toggle' | translate }}</span>
+          <span class="choice-hint">
+            {{ (user.twoStepEnabled ? 'settings.security.twoStep.on' : 'settings.security.twoStep.off') | translate }}
+          </span>
+        </span>
+        <input
+          appCheckbox
+          type="checkbox"
+          appearance="switch"
+          [checked]="user.twoStepEnabled"
+          (change)="sessionStore.setTwoStep(!user.twoStepEnabled)"
+        />
+      </label>
+      <p class="hint">{{ 'settings.security.twoStep.hint' | translate }}</p>
+    </app-panel>
+  </aside>
+</div>

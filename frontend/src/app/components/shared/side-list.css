@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: calc(var(--space-2) * -1);
+}
+
+.rows > li {
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: var(--transition-colors);
+}
+
+@media (hover: hover) {
+  .rows > li:hover {
+    background: var(--clr-surface-muted);
+  }
+}
+
+.amount {
+  font-weight: var(--font-weight-medium);
+}
+
+.secondary {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.row-skeleton {
+  block-size: var(--avatar-size-sm);
+}

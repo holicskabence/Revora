@@ -1,0 +1,29 @@
+.recipient {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.recipient-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--avatar-size-md);
+  block-size: var(--avatar-size-md);
+  border: var(--hairline) solid var(--clr-border);
+  border-radius: var(--radius-md);
+  color: var(--clr-text);
+}
+
+.recipient-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a[appButton] {
+  align-self: flex-start;
+}

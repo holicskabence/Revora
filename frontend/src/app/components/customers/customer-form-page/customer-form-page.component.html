@@ -1,0 +1,131 @@
+<app-page-header [heading]="'customers.form.title' | translate" [description]="'customers.form.description' | translate" />
+
+<form class="layout" novalidate [formGroup]="form" (ngSubmit)="save()">
+  <div class="editor">
+    @for (group of fieldGroups; track group.key) {
+      <app-panel [heading]="'customers.form.' + group.key | translate" [subheading]="'customers.form.' + group.key + 'Hint' | translate">
+        <div class="fields">
+          @for (field of group.fields; track field.name) {
+            @let error = errorKey(field.name);
+            @let id = 'customer-' + field.name;
+            <app-field
+              [class.wide]="field.wide"
+              [controlId]="id"
+              [label]="'customers.form.' + field.name | translate"
+              [hint]="field.hasHint ? ('customers.form.hints.' + field.name | translate) : undefined"
+              [error]="error ? (error | translate) : undefined"
+            >
+              <input
+                appInput
+                [id]="id"
+                [type]="field.type"
+                [autocomplete]="field.autocomplete"
+                [formControl]="form.controls[field.name]"
+                [attr.aria-invalid]="error ? true : null"
+                [attr.aria-describedby]="error ? id + '-error' : field.hasHint ? id + '-hint' : null"
+              />
+            </app-field>
+          }
+        </div>
+      </app-panel>
+    }
+
+    <app-panel [heading]="'customers.form.subscription' | translate" [subheading]="'customers.form.subscriptionHint' | translate">
+      <div class="fields">
+        <app-field controlId="customer-plan" [label]="'customers.form.plan' | translate">
+          <select appSelect id="customer-plan" formControlName="plan">
+            @for (plan of plans; track plan) {
+              <option [value]="plan">
+                {{ 'plans.' + plan | translate }}
+                @if (monthlyPrices().get(plan); as monthlyPrice) {
+                  · {{ monthlyPrice | currency: 'USD' : 'symbol' : '1.0-0' }}{{ 'pricing.perMonth' | translate }}
+                }
+              </option>
+            }
+          </select>
+        </app-field>
+        @let seatsError = errorKey('seats');
+        <app-field
+          controlId="customer-seats"
+          [label]="'customers.form.seats' | translate"
+          [error]="seatsError ? (seatsError | translate) : undefined"
+        >
+          <input
+            appInput
+            id="customer-seats"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            formControlName="seats"
+            [attr.aria-invalid]="seatsError ? true : null"
+            [attr.aria-describedby]="seatsError ? 'customer-seats-error' : null"
+          />
+        </app-field>
+        <div class="wide interval">
+          <span class="interval-label" aria-hidden="true">{{ 'customers.form.interval' | translate }}</span>
+          <app-segmented-control
+            [label]="'customers.form.interval' | translate"
+            [options]="intervalOptions"
+            [value]="interval()"
+            (valueChange)="setInterval($event)"
+          />
+        </div>
+      </div>
+    </app-panel>
+
+    <app-panel [heading]="'customers.form.notesHeading' | translate" [subheading]="'customers.form.notesHint' | translate">
+      @let notesError = errorKey('notes');
+      <app-field
+        controlId="customer-notes"
+        [label]="'customers.form.notes' | translate"
+        [error]="notesError ? (notesError | translate) : undefined"
+      >
+        <textarea
+          appInput
+          id="customer-notes"
+          rows="3"
+          formControlName="notes"
+          [attr.aria-invalid]="notesError ? true : null"
+          [attr.aria-describedby]="notesError ? 'customer-notes-error' : null"
+        ></textarea>
+      </app-field>
+    </app-panel>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'customers.form.summary' | translate">
+    <app-panel [heading]="'customers.form.summary' | translate" [subheading]="'customers.form.summaryHint' | translate">
+      <div class="identity">
+        <app-avatar [name]="displayName() || '?'" />
+        <div class="identity-text">
+          <span class="identity-name" [class.placeholder]="!displayName()">{{
+            displayName() || ('customers.form.namePlaceholder' | translate)
+          }}</span>
+          <span class="identity-email">{{ form.controls.email.value || ('customers.form.emailPlaceholder' | translate) }}</span>
+        </div>
+      </div>
+      <dl class="facts">
+        <div class="fact">
+          <dt>{{ 'customers.form.plan' | translate }}</dt>
+          <dd>{{ 'plans.' + form.controls.plan.value | translate }}</dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'customers.form.mrr' | translate }}</dt>
+          <dd class="mrr">{{ price()?.perMonth ?? 0 | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'customers.form.billing' | translate }}</dt>
+          <dd>
+            @if (price(); as current) {
+              {{ 'pricing.billed.' + interval() | translate: { amount: (current.billedAmount | currency: 'USD' : 'symbol' : '1.0-0') } }}
+            }
+          </dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a appButton variant="ghost" routerLink="/customers">{{ 'customers.form.cancel' | translate }}</a>
+        <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'customers.form.save' | translate }}</button>
+      </div>
+    </app-panel>
+  </aside>
+</form>

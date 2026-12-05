@@ -1,8 +1,11 @@
 <div class="brand">
-  <a class="brand-link" routerLink="/dashboard" (click)="layoutStore.closeMobileNav()">
-    <span class="brand-mark" aria-hidden="true"><svg lucideTrendingUp [size]="20"></svg></span>
-    <span class="brand-name">Revora</span>
-  </a>
+  <a
+    appBrandLink
+    [attr.aria-label]="'nav.home' | translate"
+    routerLink="/"
+    [display]="layoutStore.sidebarCollapsed() ? 'mark' : 'full'"
+    (click)="layoutStore.closeMobileNav()"
+  ></a>
   <button
     #closeButton
     appIconButton
@@ -19,7 +22,7 @@
 <nav class="nav" [attr.aria-label]="'nav.label' | translate">
   <ul class="nav-list">
     @for (item of mainItems; track item.labelKey) {
-      <li>
+      <li class="slide-in">
         @if (isNavGroup(item)) {
           <button
             class="nav-item group-toggle"
@@ -33,9 +36,10 @@
             <svg class="chevron" lucideChevronDown aria-hidden="true"></svg>
           </button>
           @if (isGroupOpen(item)) {
-            <ul class="sub-list" [id]="item.labelKey + '-children'">
+            <ul class="sub-list" animate.leave="leaving" [id]="item.labelKey + '-children'">
               @for (child of item.children; track child.route) {
-                <li>
+                @let count = countFor(child.count);
+                <li class="sub-entry">
                   <a
                     class="nav-item sub-item"
                     routerLinkActive="active"
@@ -46,6 +50,12 @@
                   >
                     <svg class="nav-icon sub-icon" [lucideIcon]="child.icon" [size]="20" aria-hidden="true"></svg>
                     <span class="nav-label">{{ child.labelKey | translate }}</span>
+                    @if (count > 0) {
+                      <span class="count">
+                        {{ count }}
+                        <span class="visually-hidden">{{ 'nav.counts.' + child.count | translate }}</span>
+                      </span>
+                    }
                   </a>
                 </li>
               }
@@ -68,9 +78,9 @@
     }
   </ul>
 
-  <ul class="nav-list secondary">
+  <ul class="nav-list secondary enter-late">
     @for (item of secondaryItems; track item.route) {
-      <li>
+      <li class="slide-in">
         <a
           class="nav-item"
           routerLinkActive="active"
@@ -87,8 +97,12 @@
   </ul>
 </nav>
 
+@if (!layoutStore.planCardHidden()) {
+  <app-plan-card class="slide-in enter-late" animate.leave="leaving" />
+}
+
 <button
-  class="nav-item collapse-toggle"
+  class="nav-item collapse-toggle slide-in enter-late"
   type="button"
   [attr.aria-pressed]="layoutStore.sidebarCollapsed()"
   (click)="layoutStore.toggleSidebar()"

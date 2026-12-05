@@ -1,30 +1,65 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { INVOICES_MOCK } from '../mocks/invoices.mock';
+import { Observable, defer, switchMap } from 'rxjs';
 import { mockResponse } from '../mocks/mock-response';
-import { CreateInvoiceRequest, Invoice } from '../models/invoice';
-
-const INVOICE_NUMBER_PREFIX = 'INV-2026-';
-const INVOICE_NUMBER_DIGITS = 4;
-const FIRST_NEW_INVOICE_NUMBER = 149;
+import { CreateInvoiceRequest, Invoice, InvoiceDocument } from '../models/invoice';
+import { calculateInvoiceTotals } from '../utils/invoice-totals';
 
 @Injectable({ providedIn: 'root' })
 export class InvoiceApiService {
-  private invoices: readonly Invoice[] = INVOICES_MOCK;
-  private nextInvoiceNumber = FIRST_NEW_INVOICE_NUMBER;
+  private invoices: readonly InvoiceDocument[] | null = null;
 
   getAll(): Observable<readonly Invoice[]> {
-    return mockResponse(this.invoices);
+    return defer(() => this.storedInvoices()).pipe(switchMap(invoices => mockResponse(invoices)));
   }
 
-  create(request: CreateInvoiceRequest): Observable<Invoice> {
-    const sequence = this.nextInvoiceNumber++;
-    const invoice: Invoice = {
-      ...request,
-      id: `inv-${sequence}`,
-      number: `${INVOICE_NUMBER_PREFIX}${String(sequence).padStart(INVOICE_NUMBER_DIGITS, '0')}`,
-    };
-    this.invoices = [invoice, ...this.invoices];
-    return mockResponse(invoice);
+  getById(id: string): Observable<InvoiceDocument | null> {
+    return defer(async () => (await this.storedInvoices()).find(invoice => invoice.id === id) ?? null).pipe(
+      switchMap(invoice => mockResponse(invoice)),
+    );
+  }
+
+  create(request: CreateInvoiceRequest): Observable<InvoiceDocument> {
+    return defer(async () => {
+      const invoices = await this.storedInvoices();
+      const invoice: InvoiceDocument = {
+        ...request,
+        id: crypto.randomUUID(),
+        amount: calculateInvoiceTotals(request.lines, request.discount).total,
+        paidOn: null,
+        lastReminderOn: null,
+      };
+      this.invoices = [invoice, ...invoices];
+      return invoice;
+    }).pipe(switchMap(invoice => mockResponse(invoice)));
+  }
+
+  send(id: string): Observable<InvoiceDocument> {
+    return this.update(id, { status: 'pending' });
+  }
+
+  markPaid(id: string, paidOn: string): Observable<InvoiceDocument> {
+    return this.update(id, { status: 'paid', paidOn });
+  }
+
+  sendReminder(id: string, sentOn: string): Observable<InvoiceDocument> {
+    return this.update(id, { lastReminderOn: sentOn });
+  }
+
+  private update(id: string, changes: Partial<InvoiceDocument>): Observable<InvoiceDocument> {
+    return defer(async () => {
+      const invoices = await this.storedInvoices();
+      const current = invoices.find(invoice => invoice.id === id);
+      if (!current) {
+        throw new Error(`Invoice ${id} not found`);
+      }
+      const updated: InvoiceDocument = { ...current, ...changes };
+      this.invoices = invoices.map(invoice => (invoice.id === id ? updated : invoice));
+      return updated;
+    }).pipe(switchMap(invoice => mockResponse(invoice)));
+  }
+
+  private async storedInvoices(): Promise<readonly InvoiceDocument[]> {
+    this.invoices ??= (await import('../mocks/invoices.mock')).INVOICE_DOCUMENTS_MOCK;
+    return this.invoices;
   }
 }

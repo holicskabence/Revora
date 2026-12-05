@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: var(--font-size-root);
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--clr-bg);
@@ -26,6 +31,11 @@ h4 {
 p {
   margin: 0;
   text-wrap: pretty;
+}
+
+b,
+strong {
+  font-weight: var(--font-weight-semibold);
 }
 
 ul,
@@ -77,13 +87,60 @@ table {
   white-space: nowrap;
 }
 
+.touch-target {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .touch-target::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--touch-target));
+    block-size: max(100%, var(--touch-target));
+    translate: -50% -50%;
+    content: '';
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-normal);
+  animation-timing-function: var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
+}
+
+:root[data-reduced-motion]::view-transition-group(*),
+:root[data-reduced-motion]::view-transition-old(*),
+:root[data-reduced-motion]::view-transition-new(*) {
+  animation: none;
+}
+
+:root[data-reduced-motion] *,
+:root[data-reduced-motion] *::before,
+:root[data-reduced-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
 }

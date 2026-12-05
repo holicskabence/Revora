@@ -1,0 +1,32 @@
+<div class="text">
+  @if (outstanding(); as outstanding) {
+    @if (outstanding.overdueCount > 0) {
+      <h2 class="title">{{ 'dashboard.tip.title' | translate: { count: outstanding.overdueCount } }}</h2>
+      <p class="message">
+        {{
+          'dashboard.tip.message'
+            | translate: { customers: customers(), amount: (outstanding.overdueAmount | currency: undefined : 'symbol' : '1.0-0') }
+        }}
+      </p>
+      <a class="link" routerLink="/invoices" (click)="showOverdueInvoices()">
+        {{ 'dashboard.tip.action' | translate }}
+        <svg lucideChevronRight aria-hidden="true"></svg>
+      </a>
+    } @else {
+      <h2 class="title">{{ 'dashboard.tip.clearTitle' | translate }}</h2>
+      <p class="message">{{ 'dashboard.tip.clearMessage' | translate: { count: outstanding.invoiceCount } }}</p>
+      <a class="link" routerLink="/invoices">
+        {{ 'dashboard.tip.clearAction' | translate }}
+        <svg lucideChevronRight aria-hidden="true"></svg>
+      </a>
+    }
+  } @else {
+    <app-skeleton class="title-skeleton" />
+    <app-skeleton class="line-skeleton" />
+  }
+</div>
+<div class="mosaic" aria-hidden="true">
+  @for (tile of tiles; track $index) {
+    <span class="tile" [class]="'tile-' + tile"></span>
+  }
+</div>

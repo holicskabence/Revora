@@ -1,0 +1,50 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-splash);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-2) * var(--splash-scale));
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-size: calc(var(--font-size-lg) * var(--splash-scale));
+  font-weight: var(--font-weight-semibold);
+  view-transition-name: app-canvas;
+}
+
+.mark {
+  flex-shrink: 0;
+  inline-size: calc(var(--avatar-size-sm) * var(--splash-scale));
+  block-size: calc(var(--avatar-size-sm) * var(--splash-scale));
+  filter: drop-shadow(var(--shadow-control));
+  view-transition-name: brand-mark;
+  animation: pop var(--duration-slow) var(--ease-overshoot) both;
+}
+
+.name {
+  letter-spacing: var(--letter-spacing-tight);
+  view-transition-name: brand-name;
+}
+
+.letter {
+  display: inline-block;
+  animation: rise var(--duration-data) var(--ease-out) both;
+  animation-delay: calc(var(--duration-slow) + var(--letter-index) * var(--stagger-step));
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: var(--intro-pop-scale);
+    rotate: var(--intro-pop-rotate);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--intro-letter-offset);
+    filter: blur(var(--intro-letter-blur));
+  }
+}

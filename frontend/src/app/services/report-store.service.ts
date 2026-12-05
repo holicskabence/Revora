@@ -1,18 +1,27 @@
 import { formatDate } from '@angular/common';
-import { Injectable, LOCALE_ID, inject, signal } from '@angular/core';
+import { Injectable, LOCALE_ID, computed, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { ReportId } from '../models/report';
+import { LoadStatus } from '../models/load-status';
+import { ExportRecord, REPORT_IDS, ReportId, ReportSchedule } from '../models/report';
+import { daysBetween } from '../utils/calendar';
+import { countBy } from '../utils/count-by';
 import { CsvTable, toCsv } from '../utils/csv';
 import { buildMrrBridge } from '../utils/mrr-bridge';
+import { TODAY } from '../utils/today';
 import { CustomerApiService } from './customer-api.service';
 import { FileDownloadService } from './file-download.service';
 import { InvoiceApiService } from './invoice-api.service';
+import { ReportApiService } from './report-api.service';
 import { RevenueApiService } from './revenue-api.service';
+import { SessionStoreService } from './session-store.service';
 import { SubscriptionApiService } from './subscription-api.service';
 
 const CSV_MIME_TYPE = 'text/csv;charset=utf-8';
 const ISO_DATE_FORMAT = 'yyyy-MM-dd';
+const ISO_DATE_LENGTH = 10;
+const RECENT_EXPORT_DAYS = 30;
+const NO_EXPORTS: Readonly<Record<ReportId, number>> = { invoices: 0, customers: 0, subscriptions: 0, mrrBridge: 0 };
 const FILE_NAMES: Readonly<Record<ReportId, string>> = {
   invoices: 'invoices',
   customers: 'customers',
@@ -26,27 +35,81 @@ export class ReportStoreService {
   private readonly customerApi = inject(CustomerApiService);
   private readonly subscriptionApi = inject(SubscriptionApiService);
   private readonly revenueApi = inject(RevenueApiService);
+  private readonly reportApi = inject(ReportApiService);
+  private readonly sessionStore = inject(SessionStoreService);
   private readonly fileDownload = inject(FileDownloadService);
   private readonly translate = inject(TranslateService);
   private readonly locale = inject(LOCALE_ID);
+  private readonly today = inject(TODAY);
   private readonly exportingSignal = signal<ReportId | null>(null);
   private readonly failedSignal = signal<ReportId | null>(null);
+  private readonly statusSignal = signal<LoadStatus>('idle');
+  private readonly historySignal = signal<readonly ExportRecord[]>([]);
+  private readonly schedulesSignal = signal<readonly ReportSchedule[]>([]);
+  private nextExportNumber = 1;
 
   readonly exporting = this.exportingSignal.asReadonly();
   readonly failed = this.failedSignal.asReadonly();
+  readonly status = this.statusSignal.asReadonly();
+  readonly history = this.historySignal.asReadonly();
+  readonly schedules = this.schedulesSignal.asReadonly();
+  readonly activeScheduleCount = computed(() => this.schedules().filter(schedule => schedule.state === 'active').length);
+  readonly recentExportCounts = computed(() =>
+    countBy(
+      this.history().filter(record => this.isRecent(record)),
+      record => record.reportId,
+      NO_EXPORTS,
+    ),
+  );
+  readonly latestExports = computed(() =>
+    REPORT_IDS.reduce<Partial<Record<ReportId, ExportRecord>>>(
+      (latest, reportId) => ({ ...latest, [reportId]: this.history().find(record => record.reportId === reportId) }),
+      {},
+    ),
+  );
+
+  async load(): Promise<void> {
+    this.statusSignal.set('loading');
+    try {
+      const [history, schedules] = await Promise.all([
+        firstValueFrom(this.reportApi.getHistory()),
+        firstValueFrom(this.reportApi.getSchedules()),
+      ]);
+      this.historySignal.set(history);
+      this.schedulesSignal.set(schedules);
+      this.statusSignal.set('loaded');
+    } catch {
+      this.statusSignal.set('failed');
+    }
+  }
 
   async export(reportId: ReportId): Promise<void> {
     this.exportingSignal.set(reportId);
     this.failedSignal.set(null);
     try {
       const table = await this.buildTable(reportId);
-      const date = formatDate(new Date(), ISO_DATE_FORMAT, this.locale);
-      this.fileDownload.downloadText(`revora-${FILE_NAMES[reportId]}-${date}.csv`, toCsv(table), CSV_MIME_TYPE);
+      const now = new Date();
+      const fileName = `revora-${FILE_NAMES[reportId]}-${formatDate(now, ISO_DATE_FORMAT, this.locale)}.csv`;
+      this.fileDownload.downloadText(fileName, toCsv(table), CSV_MIME_TYPE);
+      this.recordExport({ reportId, exportedAt: now.toISOString(), fileName, rowCount: table.rows.length });
     } catch {
       this.failedSignal.set(reportId);
     } finally {
       this.exportingSignal.set(null);
     }
+  }
+
+  private recordExport(details: Omit<ExportRecord, 'id' | 'exportedBy'>): void {
+    const record: ExportRecord = {
+      ...details,
+      id: `exp-new-${this.nextExportNumber++}`,
+      exportedBy: this.sessionStore.currentUser().fullName,
+    };
+    this.historySignal.update(history => [record, ...history]);
+  }
+
+  private isRecent(record: ExportRecord): boolean {
+    return daysBetween(record.exportedAt.slice(0, ISO_DATE_LENGTH), this.today) <= RECENT_EXPORT_DAYS;
   }
 
   private buildTable(reportId: ReportId): Promise<CsvTable> {

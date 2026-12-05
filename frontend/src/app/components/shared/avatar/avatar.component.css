@@ -14,10 +14,20 @@
   user-select: none;
 }
 
+:host(.shape-square) {
+  border-radius: var(--radius-sm);
+}
+
 :host(.size-sm) {
   inline-size: var(--avatar-size-sm);
   block-size: var(--avatar-size-sm);
   font-size: var(--font-size-xs);
+}
+
+:host(.size-lg) {
+  inline-size: var(--avatar-size-lg);
+  block-size: var(--avatar-size-lg);
+  font-size: var(--font-size-lg);
 }
 
 img {

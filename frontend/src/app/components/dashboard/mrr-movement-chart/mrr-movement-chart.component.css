@@ -1,5 +1,6 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   transition: opacity var(--duration-normal) var(--ease-out);
 }
 
@@ -17,6 +18,17 @@
 
 .column {
   position: relative;
+  transform-origin: 50% var(--baseline);
+  transition:
+    scale var(--duration-data) var(--ease-out),
+    opacity var(--duration-data) var(--ease-out);
+}
+
+@starting-style {
+  .column {
+    opacity: 0;
+    scale: 1 0;
+  }
 }
 
 .hit {
@@ -29,47 +41,66 @@
   cursor: default;
 }
 
-.hit app-chart-tooltip {
-  display: none;
-}
-
-.hit:focus app-chart-tooltip {
-  display: grid;
-}
-
 .segment {
   position: absolute;
   inset-inline-start: 50%;
-  inline-size: min(60%, var(--chart-bar-max-width));
-  outline: var(--hairline) solid var(--clr-surface);
+  inline-size: min(64%, var(--chart-bar-max-width));
+  border-radius: var(--radius-sm);
+  outline: calc(var(--chart-gap) / 2) solid var(--clr-surface);
+  background-color: var(--segment-color);
   translate: -50% 0;
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.segment.cap-top {
-  border-start-start-radius: var(--radius-sm);
-  border-start-end-radius: var(--radius-sm);
+.hit app-chart-tooltip {
+  display: none;
 }
 
-.segment.cap-bottom {
-  border-end-start-radius: var(--radius-sm);
-  border-end-end-radius: var(--radius-sm);
+.hit:focus-visible .segment {
+  background-image: var(--hatch-image);
 }
 
-.columns:has(.hit:focus-visible) .column:not(:has(.hit:focus-visible)) .segment {
+.columns:has(.hit:focus-visible) .hit:not(:focus-visible) .segment {
   opacity: var(--opacity-dimmed);
 }
 
+.hit:focus-visible app-chart-tooltip {
+  display: grid;
+}
+
+app-chart-frame {
+  flex: 1;
+}
+
 .chart-skeleton {
-  block-size: calc(var(--chart-height) + var(--space-5));
+  flex: 1;
+  min-block-size: calc(var(--chart-height) + var(--space-5));
+}
+
+@media (hover: none) {
+  .hit:focus .segment {
+    background-image: var(--hatch-image);
+  }
+
+  .columns:has(.hit:focus) .hit:not(:focus) .segment {
+    opacity: var(--opacity-dimmed);
+  }
+
+  .hit:focus app-chart-tooltip {
+    display: grid;
+  }
 }
 
 @media (hover: hover) {
-  .hit:hover app-chart-tooltip {
-    display: grid;
+  .hit:hover .segment {
+    background-image: var(--hatch-image);
   }
 
-  .columns:has(.hit:hover) .column:not(:has(.hit:hover)) .segment {
+  .columns:has(.hit:hover) .hit:not(:hover) .segment {
     opacity: var(--opacity-dimmed);
+  }
+
+  .hit:hover app-chart-tooltip {
+    display: grid;
   }
 }

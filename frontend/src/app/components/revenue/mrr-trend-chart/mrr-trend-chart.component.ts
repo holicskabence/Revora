@@ -28,13 +28,15 @@ interface TrendPoint {
 })
 export class MrrTrendChartComponent {
   readonly rows = input.required<readonly MrrBridgeRow[]>();
+  readonly axisFormat = input('MMM');
+  readonly periodFormat = input('MMMM y');
 
   private readonly locale = inject(LOCALE_ID);
   private readonly currencyCode = inject(DEFAULT_CURRENCY_CODE);
 
   protected readonly lineColor = LINE_COLOR;
   protected readonly scale = computed(() => buildLinearScale(0, Math.max(0, ...this.rows().map(row => row.endingMrr))));
-  protected readonly axisLabels = computed(() => this.rows().map(row => formatDate(row.periodStart, 'MMM', this.locale)));
+  protected readonly axisLabels = computed(() => this.rows().map(row => formatDate(row.periodStart, this.axisFormat(), this.locale)));
   protected readonly points = computed(() => {
     const rows = this.rows();
     return rows.map((row, index) => this.toPoint(row, index, rows.length));
@@ -54,7 +56,7 @@ export class MrrTrendChartComponent {
   private toPoint(row: MrrBridgeRow, index: number, count: number): TrendPoint {
     const mrr = this.format(row.endingMrr);
     const change = `${row.netChange >= 0 ? '+' : ''}${this.format(row.netChange)}`;
-    const month = formatDate(row.periodStart, 'MMMM y', this.locale);
+    const month = formatDate(row.periodStart, this.periodFormat(), this.locale);
     return {
       key: row.periodStart,
       xPercent: ((index + 0.5) / count) * FULL_PERCENT,

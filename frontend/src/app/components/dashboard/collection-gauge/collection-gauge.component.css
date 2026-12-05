@@ -1,5 +1,6 @@
 :host {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-4);
 }
@@ -20,24 +21,65 @@
   position: relative;
   inline-size: 100%;
   max-inline-size: var(--gauge-max-width);
-  margin-inline: auto;
+  margin: auto;
 }
 
 .ring {
   display: block;
   inline-size: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-width: 16;
+  overflow: visible;
 }
 
-.track {
-  stroke: var(--clr-chart-track);
+.piece,
+.hatch {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--duration-data) var(--ease-out) calc(var(--piece-index) * var(--stagger-step)),
+    scale var(--duration-data) var(--ease-out) calc(var(--piece-index) * var(--stagger-step));
 }
 
-.fill {
-  stroke: var(--clr-accent);
-  transition: stroke-dasharray var(--duration-slow) var(--ease-out);
+.piece.dimmed,
+.hatch.dimmed {
+  opacity: var(--opacity-dimmed);
+  transition-delay: 0s;
+  transition-duration: var(--duration-fast);
+}
+
+@starting-style {
+  .piece,
+  .hatch {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.piece {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.hatch {
+  stroke: none;
+  pointer-events: none;
+}
+
+.hatch-line {
+  fill: var(--clr-hatch);
+}
+
+.inset-shadow {
+  flood-color: var(--shadow-color);
+}
+
+.raised-shade {
+  flood-color: var(--gauge-shade);
+}
+
+.raised-drop {
+  flood-color: var(--shadow-color);
 }
 
 .readout {
@@ -48,6 +90,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  pointer-events: none;
 }
 
 .rate {
@@ -62,8 +105,7 @@
 }
 
 .note {
-  color: var(--clr-text-muted);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
 }
 
 .value-skeleton {

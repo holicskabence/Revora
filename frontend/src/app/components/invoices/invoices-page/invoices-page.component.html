@@ -21,98 +21,132 @@
   </app-notice>
 }
 
-<app-panel>
-  <app-list-filters
-    idPrefix="invoice"
-    [searchLabel]="'invoices.filters.search' | translate"
-    [searchExample]="'invoices.filters.searchExample' | translate"
-    [filterLabel]="'invoices.filters.status' | translate"
-    [options]="statusOptions()"
-    [query]="invoiceStore.query()"
-    (queryChange)="invoiceStore.setQuery($event)"
-    [filter]="invoiceStore.statusFilter()"
-    (filterChange)="invoiceStore.setStatusFilter($event)"
-  />
+<div class="layout">
+  <app-panel>
+    <app-list-filters
+      idPrefix="invoice"
+      [searchLabel]="'invoices.filters.search' | translate"
+      [searchExample]="'invoices.filters.searchExample' | translate"
+      [filterLabel]="'invoices.filters.status' | translate"
+      [options]="statusOptions()"
+      [tones]="statusTones"
+      [query]="invoiceStore.query()"
+      (queryChange)="invoiceStore.setQuery($event)"
+      [filter]="invoiceStore.statusFilter()"
+      (filterChange)="invoiceStore.setStatusFilter($event)"
+    />
 
-  @switch (invoiceStore.status()) {
-    @case ('failed') {
-      <app-empty-state [heading]="'invoices.error.heading' | translate" [message]="'invoices.error.message' | translate">
-        <button appButton type="button" variant="primary" (click)="invoiceStore.load()">{{ 'common.retry' | translate }}</button>
-      </app-empty-state>
-    }
-    @case ('loaded') {
-      @let window = invoiceStore.pageWindow();
-      @if (window.total === 0) {
-        @if (invoiceStore.hasFilters()) {
-          <app-empty-state [heading]="'invoices.noMatch.heading' | translate" [message]="'invoices.noMatch.message' | translate">
-            <button appButton type="button" (click)="invoiceStore.clearFilters()">{{ 'invoices.noMatch.action' | translate }}</button>
-          </app-empty-state>
-        } @else {
-          <app-empty-state [heading]="'invoices.empty.heading' | translate" [message]="'invoices.empty.message' | translate">
-            <a appButton variant="primary" routerLink="/invoices/new">{{ 'invoices.create' | translate }}</a>
-          </app-empty-state>
-        }
-      } @else {
-        <ul class="compact-list">
-          @for (invoice of window.items; track invoice.id) {
-            <li>
-              <app-list-row
-                [name]="invoice.customerName"
-                [meta]="'invoices.compactMeta' | translate: { number: invoice.number, date: (invoice.dueOn | date: 'MMM d') }"
-              >
-                <span class="amount">{{ invoice.amount | currency }}</span>
-                <app-invoice-status-badge [status]="invoice.status" />
-              </app-list-row>
-            </li>
+    @switch (invoiceStore.status()) {
+      @case ('failed') {
+        <app-empty-state [heading]="'invoices.error.heading' | translate" [message]="'invoices.error.message' | translate">
+          <button appButton type="button" variant="primary" (click)="invoiceStore.load()">{{ 'common.retry' | translate }}</button>
+        </app-empty-state>
+      }
+      @case ('loaded') {
+        @let window = invoiceStore.pageWindow();
+        @if (window.total === 0) {
+          @if (invoiceStore.hasFilters()) {
+            <app-empty-state [heading]="'invoices.noMatch.heading' | translate" [message]="'invoices.noMatch.message' | translate">
+              <button appButton type="button" (click)="invoiceStore.clearFilters()">{{ 'invoices.noMatch.action' | translate }}</button>
+            </app-empty-state>
+          } @else {
+            <app-empty-state [heading]="'invoices.empty.heading' | translate" [message]="'invoices.empty.message' | translate">
+              <a appButton variant="primary" routerLink="/invoices/new">{{ 'invoices.create' | translate }}</a>
+            </app-empty-state>
           }
-        </ul>
-        <div class="table-scroll">
-          <table appTable>
-            <caption class="visually-hidden">
-              {{
-                'invoices.table.caption' | translate
-              }}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">{{ 'invoices.table.number' | translate }}</th>
-                <th scope="col">{{ 'invoices.table.customer' | translate }}</th>
-                <th scope="col" class="col-issued">{{ 'invoices.table.issued' | translate }}</th>
-                <th scope="col" class="col-due">{{ 'invoices.table.due' | translate }}</th>
-                <th scope="col" class="numeric">{{ 'invoices.table.amount' | translate }}</th>
-                <th scope="col">{{ 'invoices.table.status' | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (invoice of window.items; track invoice.id) {
+        } @else {
+          <ul class="compact-list">
+            @for (invoice of window.items; track invoice.id) {
+              <li>
+                <a class="row-link" [routerLink]="['/invoices', invoice.id]">
+                  <app-list-row
+                    [name]="invoice.customerName"
+                    [meta]="'invoices.compactMeta' | translate: { number: invoice.number, date: (invoice.dueOn | date: 'MMM d') }"
+                  >
+                    <span class="amount">{{ invoice.amount | currency }}</span>
+                    <app-invoice-status-badge [status]="invoice.status" />
+                  </app-list-row>
+                </a>
+              </li>
+            }
+          </ul>
+          <div class="table-scroll">
+            <table appTable>
+              <caption class="visually-hidden">
+                {{
+                  'invoices.table.caption' | translate
+                }}
+              </caption>
+              <thead>
                 <tr>
-                  <td class="number nowrap">{{ invoice.number }}</td>
-                  <td><app-list-row [name]="invoice.customerName" [meta]="invoice.customerEmail" /></td>
-                  <td class="col-issued nowrap">{{ invoice.issuedOn | date: 'mediumDate' }}</td>
-                  <td class="col-due nowrap">{{ invoice.dueOn | date: 'mediumDate' }}</td>
-                  <td class="numeric amount">{{ invoice.amount | currency }}</td>
-                  <td><app-invoice-status-badge [status]="invoice.status" /></td>
+                  <th scope="col">{{ 'invoices.table.number' | translate }}</th>
+                  <th scope="col">{{ 'invoices.table.customer' | translate }}</th>
+                  <th scope="col" class="col-issued">{{ 'invoices.table.issued' | translate }}</th>
+                  <th scope="col" class="col-due">{{ 'invoices.table.due' | translate }}</th>
+                  <th scope="col" class="numeric">{{ 'invoices.table.amount' | translate }}</th>
+                  <th scope="col">{{ 'invoices.table.status' | translate }}</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (invoice of window.items; track invoice.id) {
+                  <tr>
+                    <td class="nowrap">
+                      <a class="number" [routerLink]="['/invoices', invoice.id]">{{ invoice.number }}</a>
+                      <span class="cell-meta">{{
+                        'invoices.terms' | translate: { days: (invoice.issuedOn | dayCount: invoice.dueOn) }
+                      }}</span>
+                    </td>
+                    <td><app-list-row [name]="invoice.customerName" [meta]="invoice.customerEmail" /></td>
+                    <td class="col-issued nowrap">{{ invoice.issuedOn | date: 'mediumDate' }}</td>
+                    <td class="col-due nowrap">
+                      {{ invoice.dueOn | date: 'mediumDate' }}
+                      @if (invoice.status === 'pending' || invoice.status === 'overdue') {
+                        <span class="cell-meta" [class.tone-danger]="invoice.status === 'overdue'">{{ invoice.dueOn | relativeDay }}</span>
+                      }
+                    </td>
+                    <td class="numeric amount">{{ invoice.amount | currency }}</td>
+                    <td><app-invoice-status-badge [status]="invoice.status" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <app-pagination
+            [page]="window.page"
+            [pageCount]="window.pageCount"
+            [firstIndex]="window.firstIndex"
+            [lastIndex]="window.lastIndex"
+            [total]="window.total"
+            (pageChange)="invoiceStore.setPage($event)"
+          />
+        }
+      }
+      @default {
+        <div class="skeleton-rows" aria-hidden="true">
+          @for (row of skeletonRows; track row) {
+            <app-skeleton class="row-skeleton" />
+          }
         </div>
-        <app-pagination
-          [page]="window.page"
-          [pageCount]="window.pageCount"
-          [firstIndex]="window.firstIndex"
-          [lastIndex]="window.lastIndex"
-          [total]="window.total"
-          (pageChange)="invoiceStore.setPage($event)"
-        />
       }
     }
-    @default {
-      <div class="skeleton-rows" aria-hidden="true">
-        @for (row of skeletonRows; track row) {
-          <app-skeleton class="row-skeleton" />
-        }
-      </div>
-    }
+  </app-panel>
+
+  @if (invoiceStore.status() !== 'failed') {
+    <aside class="aside" [attr.aria-label]="'invoices.aside' | translate">
+      <app-panel [heading]="'invoices.aging.heading' | translate" [subheading]="'invoices.aging.subheading' | translate">
+        <app-share-breakdown
+          [segments]="agingSegments()"
+          [barLabel]="'invoices.aging.barLabel' | translate"
+          [caption]="'invoices.aging.caption' | translate: { count: openInvoiceCount() }"
+        />
+      </app-panel>
+
+      <app-panel [heading]="'invoices.dueSoon.heading' | translate" [subheading]="'invoices.dueSoon.subheading' | translate">
+        <button panelActions appButton type="button" size="sm" (click)="invoiceStore.setStatusFilter('pending')">
+          {{ 'invoices.dueSoon.action' | translate }}
+        </button>
+        <app-due-soon-list [invoices]="dueSoon()" />
+      </app-panel>
+    </aside>
   }
-</app-panel>
+</div>

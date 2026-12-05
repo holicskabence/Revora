@@ -15,7 +15,7 @@
     </button>
     @for (pageNumber of pages(); track pageNumber) {
       <button
-        class="page"
+        class="page touch-target"
         type="button"
         [class.current]="pageNumber === page()"
         [attr.aria-current]="pageNumber === page() ? 'page' : null"

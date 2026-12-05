@@ -1,7 +1,5 @@
-:host {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+.layout app-pagination {
+  margin-block-start: auto;
 }
 
 .compact-list {
@@ -13,6 +11,7 @@
 .table-scroll {
   display: none;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .amount {
@@ -22,6 +21,17 @@
 
 .nowrap {
   white-space: nowrap;
+}
+
+.cell-meta {
+  display: block;
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.cell-meta.tone-danger {
+  color: var(--clr-danger);
 }
 
 .skeleton-rows {

@@ -6,8 +6,8 @@
   border-radius: var(--radius-md);
   background: var(--clr-surface);
   color: var(--clr-text);
-  font-size: var(--font-size-md);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  font-size: var(--font-size-control);
+  transition: var(--transition-colors);
 }
 
 :host::placeholder {

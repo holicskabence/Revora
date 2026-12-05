@@ -20,6 +20,7 @@
   --accent-100: oklch(91% 0.045 283);
   --accent-300: oklch(80% 0.1 280);
   --accent-400: oklch(72% 0.14 278);
+  --accent-500: oklch(60% 0.18 277);
   --accent-600: oklch(49.2% 0.209 275);
   --accent-700: oklch(43% 0.19 275);
   --accent-950: oklch(30% 0.1 278);
@@ -61,6 +62,7 @@
   --clr-accent-hover: light-dark(var(--accent-700), var(--accent-300));
   --clr-accent-subtle: light-dark(var(--accent-50), var(--accent-950));
   --clr-on-accent: light-dark(white, var(--gray-950));
+  --clr-switch-knob: white;
   --clr-danger: light-dark(var(--red-600), var(--red-400));
   --clr-danger-hover: light-dark(var(--red-700), var(--red-300));
   --clr-danger-subtle: light-dark(var(--red-50), var(--red-950));
@@ -70,6 +72,8 @@
   --clr-success: light-dark(var(--green-700), var(--green-400));
   --clr-success-subtle: light-dark(var(--green-50), var(--green-950));
   --clr-focus: var(--clr-accent);
+  --clr-control-hover: light-dark(var(--accent-50), var(--gray-800));
+  --clr-control-hover-border: light-dark(var(--accent-100), var(--gray-700));
   --clr-skeleton: light-dark(var(--gray-200), var(--gray-800));
   --clr-backdrop: light-dark(oklch(20% 0.01 var(--neutral-hue) / 40%), oklch(0% 0 0 / 60%));
 
@@ -81,12 +85,47 @@
   --clr-chart-track: light-dark(var(--gray-200), var(--gray-800));
   --clr-chart-grid: light-dark(var(--gray-200), var(--gray-800));
   --clr-chart-axis: light-dark(var(--gray-300), var(--gray-700));
+  --clr-chart-inactive: light-dark(var(--gray-100), var(--gray-850));
+  --clr-chart-total: light-dark(var(--gray-700), var(--gray-400));
+  --clr-hatch: light-dark(oklch(100% 0 0 / 24%), oklch(0% 0 0 / 22%));
+  --clr-gauge-1: light-dark(var(--accent-300), var(--accent-700));
+  --clr-gauge-2: light-dark(var(--accent-400), var(--accent-600));
+  --clr-gauge-3: light-dark(var(--accent-500), var(--accent-500));
+  --clr-gauge-4: light-dark(var(--accent-600), var(--accent-400));
+  --clr-gauge-5: light-dark(var(--accent-700), var(--accent-300));
+  --clr-contrast: light-dark(var(--gray-900), var(--gray-50));
+  --clr-contrast-hover: light-dark(var(--gray-700), var(--gray-200));
+  --clr-on-contrast: light-dark(white, var(--gray-950));
+  --clr-card: light-dark(var(--accent-600), var(--accent-700));
+  --clr-brand-from: var(--accent-500);
+  --clr-brand-to: var(--accent-700);
+  --clr-on-brand: white;
+  --clr-on-card: white;
+  --clr-on-card-muted: oklch(100% 0 0 / 72%);
+  --clr-card-deep: light-dark(var(--accent-700), var(--accent-950));
+  --card-glow: oklch(100% 0 0 / 18%);
+  --card-line: oklch(100% 0 0 / 6%);
+  --card-shine: oklch(100% 0 0 / 22%);
+  --card-chip: oklch(76% 0.1 80);
+  --card-chip-light: oklch(90% 0.07 90);
+  --card-chip-line: oklch(52% 0.08 70 / 70%);
+  --card-emboss: 0 1px 0 oklch(0% 0 0 / 30%), 0 -1px 0 oklch(100% 0 0 / 12%);
+
+  --hatch-image: repeating-linear-gradient(-45deg, transparent 0 0.3rem, var(--clr-hatch) 0.3rem 0.4rem);
 
   --shadow-color: light-dark(oklch(20% 0.01 var(--neutral-hue) / 12%), oklch(0% 0 0 / 50%));
   --shadow-sm: 0 1px 2px var(--shadow-color), 0 2px 6px var(--shadow-color);
   --shadow-md: 0 2px 4px var(--shadow-color), 0 6px 16px var(--shadow-color);
   --shadow-lg: 0 4px 8px var(--shadow-color), 0 16px 40px var(--shadow-color);
+  --shadow-color-soft: light-dark(oklch(25% 0.03 var(--neutral-hue) / 8%), oklch(0% 0 0 / 40%));
+  --shadow-control: 0 1px 2px var(--shadow-color-soft);
+  --shadow-panel: 0 1px 3px var(--shadow-color-soft), 0 12px 32px -12px var(--shadow-color-soft);
+  --shadow-inset: inset 0 1px 2px var(--shadow-color);
+  --shadow-card: 0 2px 4px var(--shadow-color-soft), 0 16px 28px -14px oklch(35% 0.15 275 / 55%);
+  --gauge-shade: oklch(0% 0 0 / 22%);
+  --sheen-image: linear-gradient(to bottom, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 0%));
 
+  --font-size-root: clamp(100%, 62.5% + 0.4167vw, 137.5%);
   --font-sans: 'Manrope Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-size-xs: 0.75rem;
@@ -94,67 +133,127 @@
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
+  --font-size-2xl: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  --font-size-3xl: clamp(1.625rem, 1.25rem + 1.2vw, 2rem);
+  --font-size-4xl: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+  --font-size-control: var(--font-size-sm);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --line-height-none: 1;
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-caps: 0.04em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
+  --space-5: clamp(1rem, 0.6rem + 1.25vw, 1.5rem);
+  --space-6: clamp(1.25rem, 0.75rem + 1.6vw, 2rem);
+  --space-7: clamp(2rem, 1.25rem + 2.4vw, 3rem);
+  --space-8: clamp(2.5rem, 1.5rem + 3.2vw, 4rem);
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-full: 9999px;
 
   --control-height-sm: 2rem;
-  --control-height-md: 2.5rem;
+  --control-height-md: 2.25rem;
+  --control-height-lg: 2.75rem;
+  --touch-target: 2.75rem;
   --icon-size-sm: 1rem;
   --icon-size-md: 1.25rem;
+  --icon-stroke: 1.5px;
+  --chevron-size: 0.4rem;
+  --checkbox-size: 1rem;
+  --checkmark-width: 0.55rem;
+  --checkmark-height: 0.3rem;
+  --checkmark-stroke: 2px;
+  --switch-width: 2rem;
+  --switch-height: 1.125rem;
+  --switch-inset: 2px;
   --avatar-size-sm: 2rem;
   --avatar-size-md: 2.5rem;
+  --avatar-size-lg: 4rem;
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 4.5rem;
-  --content-max-width: 100rem;
+  --nav-marker-width: 3px;
+  --tab-indicator-height: 2px;
+  --featured-ring-width: 2px;
   --panel-min-width: 18rem;
   --search-max-width: 28rem;
-  --form-max-width: 48rem;
+  --form-column-min-width: 28rem;
+  --field-min-width: 14rem;
+  --filter-select-width: 15rem;
+  --choice-min-width: 10rem;
+  --compare-min-width: 34rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
-  --chart-bar-max-width: 1.5rem;
+  --chart-bar-max-width: 3.5rem;
+  --bar-height-lg: 1.25rem;
+  --thumbnail-size: 2.5rem;
+  --card-aspect-ratio: 1.6;
+  --card-max-height: 12rem;
+  --card-chip-width: 2rem;
+  --card-chip-height: 1.5rem;
+  --card-perspective: 50rem;
+  --splash-scale: 1.75;
+  --card-letter-spacing: 0.12em;
+  --count-size: 1.5rem;
+  --aside-width: 22rem;
+  --invoice-preview-width: 30rem;
+  --preview-column-min-width: 11rem;
+  --preview-meta-min-width: 7rem;
+  --line-number-width: 5.5rem;
+  --totals-width: 13rem;
+  --mosaic-tile: 1.5rem;
   --chart-line-width: 2px;
-  --chart-gap: 2px;
+  --chart-gap: 3px;
   --gauge-max-width: 16rem;
   --hairline: 1px;
   --opacity-dimmed: 0.4;
   --opacity-area: 0.1;
+  --opacity-sheen: 0.22;
   --chart-dot-size: 0.5rem;
 
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-slow: 300ms;
+  --duration-data: 500ms;
+  --duration-intro: 700ms;
+  --intro-pop-scale: 0.6;
+  --intro-pop-rotate: -12deg;
+  --intro-letter-offset: 0.4em;
+  --intro-letter-blur: 0.25rem;
+  --intro-exit-scale: 1.1;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press-offset: 1px;
+  --hover-scale: 1.12;
+  --stagger-step: 40ms;
+  --stagger-limit: 10;
+  --hover-delay: 100ms;
+  --duration-pulse: 1.6s;
+  --enter-offset: 0.25rem;
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+  --transition-press: translate var(--duration-fast) var(--ease-out);
 
   --z-sticky: 10;
   --z-overlay: 20;
   --z-toast: 30;
+  --z-splash: 40;
 }
 
 @media (pointer: coarse) {
   :root {
-    --control-height-sm: 2.75rem;
-    --control-height-md: 2.75rem;
+    --font-size-control: var(--font-size-md);
   }
 }

@@ -1,5 +1,4 @@
 :host {
-  position: relative;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
@@ -11,7 +10,14 @@
   background: var(--clr-surface);
   color: var(--clr-text);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: var(--transition-colors), var(--transition-press);
+}
+
+:host(.variant-surface) {
+  inline-size: var(--control-height-lg);
+  block-size: var(--control-height-lg);
+  border-color: transparent;
+  box-shadow: var(--shadow-control);
 }
 
 :host(.variant-ghost) {
@@ -22,12 +28,19 @@
 
 :host(:active:not(:disabled)) {
   border-color: var(--clr-border-strong);
+  translate: 0 var(--press-offset);
 }
 
 @media (hover: hover) {
   :host(:hover:not(:disabled)) {
-    background: var(--clr-surface-muted);
+    border-color: var(--clr-control-hover-border);
+    background: var(--clr-control-hover);
     color: var(--clr-text);
+  }
+
+  :host(.variant-surface:hover:not(:disabled)),
+  :host(.variant-ghost:hover:not(:disabled)) {
+    border-color: transparent;
   }
 }
 

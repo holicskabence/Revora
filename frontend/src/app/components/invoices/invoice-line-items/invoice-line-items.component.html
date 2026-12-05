@@ -1,0 +1,146 @@
+<div class="head" aria-hidden="true">
+  <span>{{ 'invoices.editor.lines.description' | translate }}</span>
+  <span>{{ 'invoices.editor.lines.quantity' | translate }}</span>
+  <span>{{ 'invoices.editor.lines.unitPrice' | translate }}</span>
+  <span>{{ 'invoices.editor.lines.taxRate' | translate }}</span>
+  <span class="numeric">{{ 'invoices.editor.lines.amount' | translate }}</span>
+  <span></span>
+</div>
+
+<ol class="lines">
+  @for (line of lines().controls; track line; let index = $index) {
+    @let position = index + 1;
+    @let idPrefix = 'line-' + index;
+    <li class="line" [formGroup]="line">
+      @let descriptionError = errorKey(line.controls.description, 'description');
+      <div class="cell description">
+        <label class="cell-label" [for]="idPrefix + '-description'">{{ 'invoices.editor.lines.description' | translate }}</label>
+        <input
+          appInput
+          type="text"
+          formControlName="description"
+          [id]="idPrefix + '-description'"
+          [placeholder]="'invoices.editor.lines.descriptionPlaceholder' | translate"
+          [attr.aria-invalid]="descriptionError ? true : null"
+          [attr.aria-describedby]="descriptionError ? idPrefix + '-description-error' : null"
+        />
+        @if (descriptionError) {
+          <p class="error" role="alert" [id]="idPrefix + '-description-error'">{{ descriptionError | translate }}</p>
+        }
+      </div>
+
+      @let quantityError = errorKey(line.controls.quantity, 'quantity');
+      <div class="cell">
+        <label class="cell-label" [for]="idPrefix + '-quantity'">{{ 'invoices.editor.lines.quantity' | translate }}</label>
+        <input
+          appInput
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          step="any"
+          formControlName="quantity"
+          [id]="idPrefix + '-quantity'"
+          [attr.aria-invalid]="quantityError ? true : null"
+          [attr.aria-describedby]="quantityError ? idPrefix + '-quantity-error' : null"
+        />
+        @if (quantityError) {
+          <p class="error" role="alert" [id]="idPrefix + '-quantity-error'">{{ quantityError | translate }}</p>
+        }
+      </div>
+
+      @let unitPriceError = errorKey(line.controls.unitPrice, 'unitPrice');
+      <div class="cell">
+        <label class="cell-label" [for]="idPrefix + '-unit-price'">{{ 'invoices.editor.lines.unitPrice' | translate }}</label>
+        <input
+          appInput
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          formControlName="unitPrice"
+          [id]="idPrefix + '-unit-price'"
+          [attr.aria-invalid]="unitPriceError ? true : null"
+          [attr.aria-describedby]="unitPriceError ? idPrefix + '-unit-price-error' : null"
+        />
+        @if (unitPriceError) {
+          <p class="error" role="alert" [id]="idPrefix + '-unit-price-error'">{{ unitPriceError | translate }}</p>
+        }
+      </div>
+
+      @let taxRateError = errorKey(line.controls.taxRate, 'taxRate');
+      <div class="cell">
+        <label class="cell-label" [for]="idPrefix + '-tax-rate'">{{ 'invoices.editor.lines.taxRate' | translate }}</label>
+        <input
+          appInput
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="100"
+          step="any"
+          formControlName="taxRate"
+          [id]="idPrefix + '-tax-rate'"
+          [attr.aria-invalid]="taxRateError ? true : null"
+          [attr.aria-describedby]="taxRateError ? idPrefix + '-tax-rate-error' : null"
+        />
+        @if (taxRateError) {
+          <p class="error" role="alert" [id]="idPrefix + '-tax-rate-error'">{{ taxRateError | translate }}</p>
+        }
+      </div>
+
+      <p class="amount">
+        <span class="cell-label">{{ 'invoices.editor.lines.amount' | translate }}</span>
+        {{ amounts()[index] | currency }}
+      </p>
+
+      <div class="line-actions">
+        <button
+          appIconButton
+          type="button"
+          variant="ghost"
+          [label]="'invoices.editor.lines.duplicate' | translate: { position }"
+          (click)="duplicateLine(index)"
+        >
+          <svg lucideCopy aria-hidden="true"></svg>
+        </button>
+        <button
+          appIconButton
+          type="button"
+          variant="ghost"
+          [label]="'invoices.editor.lines.remove' | translate: { position }"
+          [disabled]="lines().length === 1"
+          (click)="removeLine(index)"
+        >
+          <svg lucideTrash aria-hidden="true"></svg>
+        </button>
+      </div>
+    </li>
+  }
+</ol>
+
+<div class="add">
+  <button appButton type="button" size="sm" (click)="addLine()">
+    <svg lucidePlus aria-hidden="true"></svg>
+    {{ 'invoices.editor.lines.add' | translate }}
+  </button>
+  <select appSelect size="sm" class="catalog" [formControl]="catalogChoice" [attr.aria-label]="'invoices.editor.catalog.label' | translate">
+    <option value="">{{ 'invoices.editor.catalog.placeholder' | translate }}</option>
+    @for (group of catalog(); track group.labelKey) {
+      @if (group.items.length > 0) {
+        <optgroup [label]="group.labelKey | translate">
+          @for (item of group.items; track item.id) {
+            <option [value]="item.id">
+              {{
+                'invoices.editor.catalog.option'
+                  | translate
+                    : {
+                        item: (item.labelKey | translate: { name: (item.nameKey | translate), detail: (item.detailKey | translate) }),
+                        price: (item.unitPrice | currency: 'USD' : 'symbol' : '1.0-0'),
+                      }
+              }}
+            </option>
+          }
+        </optgroup>
+      }
+    }
+  </select>
+</div>

@@ -12,11 +12,19 @@
     @let summary = revenueStore.summary();
     <div class="grid">
       <app-panel class="chart-panel">
-        <div class="hero">
-          <h2 class="hero-label">{{ 'revenue.chart.heading' | translate }}</h2>
-          <p class="hero-value">{{ summary?.currentMrr | currency: undefined : 'symbol' : '1.0-0' }}</p>
+        <div class="chart-head">
+          <div class="hero">
+            <h2 class="hero-label">{{ 'revenue.chart.heading' | translate }}</h2>
+            <p class="hero-value">{{ summary?.currentMrr | currency: undefined : 'symbol' : '1.0-0' }}</p>
+          </div>
+          <app-segmented-control [label]="'revenue.view.label' | translate" [options]="viewOptions" [(value)]="view" />
         </div>
-        <app-mrr-trend-chart [rows]="revenueStore.bridge()" />
+        @if (view() === 'trend') {
+          <app-mrr-trend-chart [rows]="revenueStore.bridge()" />
+        } @else {
+          <ul appChartLegend [items]="series" [attr.aria-label]="'dashboard.chart.legend' | translate"></ul>
+          <app-mrr-movement-chart [points]="revenueStore.bridge()" range="12m" />
+        }
       </app-panel>
 
       <app-panel [heading]="'revenue.summary.heading' | translate">
@@ -47,7 +55,36 @@
       </app-panel>
     </div>
 
+    <div class="grid">
+      <app-panel [heading]="'revenue.waterfall.heading' | translate" [subheading]="'revenue.waterfall.subheading' | translate">
+        <app-mrr-waterfall [rows]="revenueStore.bridge()" />
+      </app-panel>
+
+      <app-panel [heading]="'dashboard.plans.heading' | translate" [subheading]="'dashboard.plans.subheading' | translate">
+        <app-plan-revenue [plans]="dashboardStore.overview()?.planRevenue ?? null" />
+      </app-panel>
+    </div>
+
     <app-panel [heading]="'revenue.bridge.heading' | translate" [subheading]="'revenue.bridge.subheading' | translate">
+      <ul class="bridge-list">
+        @for (row of revenueStore.bridge(); track row.periodStart) {
+          <li class="bridge-row">
+            <span class="month">{{ row.periodStart | date: 'MMMM y' }}</span>
+            <span class="ending">{{ row.endingMrr | currency: undefined : 'symbol' : '1.0-0' }}</span>
+            <span class="movement">
+              {{
+                'revenue.bridge.compactMovement'
+                  | translate
+                    : {
+                        newMrr: (row.newMrr | currency: undefined : 'symbol' : '1.0-0'),
+                        expansionMrr: (row.expansionMrr | currency: undefined : 'symbol' : '1.0-0'),
+                        churnedMrr: (row.churnedMrr | currency: undefined : 'symbol' : '1.0-0'),
+                      }
+              }}
+            </span>
+          </li>
+        }
+      </ul>
       <div class="table-scroll">
         <table appTable>
           <caption class="visually-hidden">

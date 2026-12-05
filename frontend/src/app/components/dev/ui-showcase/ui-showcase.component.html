@@ -34,6 +34,9 @@
       <button appIconButton type="button" [label]="'devUi.notifications' | translate">
         <svg lucideBell [size]="20" aria-hidden="true"></svg>
       </button>
+      <button appIconButton type="button" variant="surface" [label]="'devUi.settings' | translate">
+        <svg lucideSettings [size]="20" aria-hidden="true"></svg>
+      </button>
       <button appIconButton type="button" variant="ghost" [label]="'devUi.settings' | translate">
         <svg lucideSettings [size]="20" aria-hidden="true"></svg>
       </button>
@@ -58,6 +61,7 @@
       @for (name of avatarNames; track name) {
         <app-avatar [name]="name" />
         <app-avatar size="sm" [name]="name" />
+        <app-avatar shape="square" [name]="name" />
       }
     </div>
   </section>
@@ -123,8 +127,28 @@
       <app-progress-bar [value]="0" [max]="100" [label]="'devUi.progress' | translate" />
       @for (tone of progressTones; track tone) {
         <app-progress-bar [value]="45" [max]="100" [tone]="tone" [label]="'devUi.tone.' + tone | translate" />
+        <app-progress-bar size="lg" [value]="72" [max]="100" [tone]="tone" [label]="'devUi.tone.' + tone | translate" />
       }
       <app-progress-bar [value]="140" [max]="100" [label]="'devUi.progress' | translate" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ 'devUi.breakdowns' | translate }}</h2>
+    <div class="grid">
+      <app-panel>
+        <app-share-breakdown
+          [segments]="breakdownSegments"
+          [barLabel]="'devUi.breakdowns' | translate"
+          [caption]="'devUi.breakdownCaption' | translate"
+        />
+      </app-panel>
+      <app-panel>
+        <app-share-breakdown unit="count" [segments]="breakdownSegments" [barLabel]="'devUi.breakdowns' | translate" />
+      </app-panel>
+      <app-panel>
+        <app-share-breakdown [segments]="null" [barLabel]="'devUi.loading' | translate" />
+      </app-panel>
     </div>
   </section>
 

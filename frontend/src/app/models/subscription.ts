@@ -9,6 +9,14 @@ export type SubscriptionStateFilter = (typeof SUBSCRIPTION_STATE_FILTERS)[number
 export const BILLING_INTERVALS = ['monthly', 'yearly'] as const;
 export type BillingInterval = (typeof BILLING_INTERVALS)[number];
 
+export const PAYMENT_METHOD_KINDS = ['card', 'bankDebit', 'invoice'] as const;
+export type PaymentMethodKind = (typeof PAYMENT_METHOD_KINDS)[number];
+
+export interface PaymentMethod {
+  readonly kind: PaymentMethodKind;
+  readonly last4: string | null;
+}
+
 export interface Subscription {
   readonly id: string;
   readonly customerName: string;
@@ -19,4 +27,5 @@ export interface Subscription {
   readonly state: SubscriptionState;
   readonly startedOn: string;
   readonly renewsOn: string | null;
+  readonly paymentMethod: PaymentMethod;
 }

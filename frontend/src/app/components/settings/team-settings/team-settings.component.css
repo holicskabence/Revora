@@ -1,0 +1,33 @@
+.secondary {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.col-two-step {
+  display: none;
+}
+
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.seats-text {
+  font-size: var(--font-size-sm);
+}
+
+.form {
+  gap: var(--space-4);
+}
+
+.form button[appButton],
+a[appButton] {
+  align-self: flex-start;
+}
+
+@container (min-width: 44rem) {
+  .col-two-step {
+    display: table-cell;
+  }
+}

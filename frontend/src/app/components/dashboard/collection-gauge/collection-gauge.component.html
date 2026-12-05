@@ -11,13 +11,79 @@
     [attr.aria-valuenow]="rate() * 100"
     [attr.aria-label]="'dashboard.collection.rateLabel' | translate"
   >
-    <svg class="ring" viewBox="0 0 200 110" aria-hidden="true">
-      <path class="track" d="M 16 100 A 84 84 0 0 1 184 100" [attr.pathLength]="pathLength" />
-      <path class="fill" d="M 16 100 A 84 84 0 0 1 184 100" [attr.pathLength]="pathLength" [attr.stroke-dasharray]="dashArray()" />
+    <svg class="ring" viewBox="0 0 200 104" aria-hidden="true">
+      <defs>
+        <pattern [attr.id]="patternId" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect class="hatch-line" width="2" height="6" />
+        </pattern>
+        <filter [attr.id]="insetId" filterUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="130">
+          <feComponentTransfer in="SourceAlpha" result="inverse">
+            <feFuncA type="table" tableValues="1 0" />
+          </feComponentTransfer>
+          <feGaussianBlur in="inverse" stdDeviation="2" />
+          <feOffset dy="2" result="blurred" />
+          <feFlood class="inset-shadow" />
+          <feComposite in2="blurred" operator="in" />
+          <feComposite in2="SourceAlpha" operator="in" result="shadow" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="shadow" />
+          </feMerge>
+        </filter>
+        <filter [attr.id]="raisedId" filterUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="130">
+          <feComponentTransfer in="SourceAlpha" result="inverse">
+            <feFuncA type="table" tableValues="1 0" />
+          </feComponentTransfer>
+          <feGaussianBlur in="inverse" stdDeviation="2" />
+          <feOffset dy="-2" result="blurred" />
+          <feFlood class="raised-shade" />
+          <feComposite in2="blurred" operator="in" />
+          <feComposite in2="SourceAlpha" operator="in" result="shade" />
+          <feDropShadow class="raised-drop" in="SourceGraphic" dy="2" stdDeviation="2" result="lifted" />
+          <feMerge>
+            <feMergeNode in="lifted" />
+            <feMergeNode in="shade" />
+          </feMerge>
+        </filter>
+      </defs>
+      @for (piece of pieces(); track piece.key) {
+        @let dimmed = activeRegion() !== null && activeRegion() !== regionOf(piece.filled);
+        <path
+          class="piece"
+          [class.dimmed]="dimmed"
+          [attr.d]="piece.path"
+          (pointerenter)="activeRegion.set(regionOf(piece.filled))"
+          (pointerleave)="activeRegion.set(null)"
+          [attr.filter]="'url(#' + (piece.filled ? raisedId : insetId) + ')'"
+          [style.color]="piece.color"
+          [style.--piece-index]="piece.segmentIndex"
+        />
+        @if (piece.filled) {
+          <path
+            class="hatch"
+            [class.dimmed]="dimmed"
+            [attr.d]="piece.path"
+            [attr.fill]="'url(#' + patternId + ')'"
+            [style.--piece-index]="piece.segmentIndex"
+          />
+        }
+      }
     </svg>
     <div class="readout">
-      <span class="rate">{{ rate() | percent }}</span>
-      <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+      @switch (activeRegion()) {
+        @case ('collected') {
+          <span class="rate">{{ collection.collected | currency: undefined : 'symbol' : '1.0-0' }}</span>
+          <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+        }
+        @case ('outstanding') {
+          <span class="rate">{{ outstanding() | currency: undefined : 'symbol' : '1.0-0' }}</span>
+          <span class="caption">{{ 'dashboard.collection.outstanding' | translate }}</span>
+        }
+        @default {
+          <span class="rate">{{ rate() | percent }}</span>
+          <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+        }
+      }
     </div>
   </div>
   <p class="note">

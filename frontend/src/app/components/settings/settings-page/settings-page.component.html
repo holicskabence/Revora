@@ -1,0 +1,16 @@
+<app-page-header [heading]="'settings.title' | translate" [description]="'settings.description' | translate" />
+
+<nav class="tabs" [attr.aria-label]="'settings.tabs.label' | translate">
+  <ul class="tab-list">
+    @for (tab of tabs; track tab.route) {
+      <li>
+        <a class="tab" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLink]="tab.route">
+          <svg [lucideIcon]="tab.icon" [size]="16" aria-hidden="true"></svg>
+          {{ tab.labelKey | translate }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<router-outlet />

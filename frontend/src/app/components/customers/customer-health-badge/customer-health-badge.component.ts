@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { CustomerHealth } from '../../../models/customer';
 import { BadgeComponent, BadgeTone } from '../../shared/badge/badge.component';
 
-const HEALTH_TONES: Readonly<Record<CustomerHealth, BadgeTone>> = {
+export const CUSTOMER_HEALTH_TONES: Readonly<Record<CustomerHealth, BadgeTone>> = {
   healthy: 'success',
   atRisk: 'warning',
   churned: 'neutral',
@@ -17,5 +17,5 @@ const HEALTH_TONES: Readonly<Record<CustomerHealth, BadgeTone>> = {
 export class CustomerHealthBadgeComponent {
   readonly health = input.required<CustomerHealth>();
 
-  protected readonly tone = computed(() => HEALTH_TONES[this.health()]);
+  protected readonly tone = computed(() => CUSTOMER_HEALTH_TONES[this.health()]);
 }

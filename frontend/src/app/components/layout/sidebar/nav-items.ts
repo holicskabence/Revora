@@ -19,7 +19,7 @@ export const MAIN_NAV_ITEMS: readonly NavItem[] = [
     labelKey: 'nav.billing',
     icon: LucideReceipt,
     children: [
-      { labelKey: 'nav.invoices', route: '/invoices', icon: LucideFileText },
+      { labelKey: 'nav.invoices', route: '/invoices', icon: LucideFileText, count: 'overdueInvoices' },
       { labelKey: 'nav.subscriptions', route: '/subscriptions', icon: LucideRepeat },
       { labelKey: 'nav.pricing', route: '/pricing', icon: LucideTag },
     ],

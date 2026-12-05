@@ -1,71 +1,66 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-3);
   container: dashboard / inline-size;
 }
 
-.grid {
+.layout,
+.main-grid,
+.aside {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  align-content: start;
+  gap: var(--space-3);
 }
 
-@container dashboard (min-width: 40rem) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      'mrr mrr'
-      'totals totals'
-      'renewals payments'
-      'target outstanding'
-      'plans collection'
-      'goals goals';
+.main {
+  display: grid;
+  container: main / inline-size;
+}
+
+@container main (min-width: 40rem) {
+  .main-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .area-mrr {
-    grid-area: mrr;
-  }
-
-  .area-totals {
-    grid-area: totals;
-  }
-
-  .area-renewals {
-    grid-area: renewals;
-  }
-
-  .area-target {
-    grid-area: target;
-  }
-
-  .area-outstanding {
-    grid-area: outstanding;
-  }
-
-  .area-plans {
-    grid-area: plans;
-  }
-
-  .area-collection {
-    grid-area: collection;
-  }
-
+  .area-overview,
   .area-goals {
-    grid-area: goals;
+    grid-column: span 12;
   }
 
-  .area-payments {
-    grid-area: payments;
+  .area-target,
+  .area-tip,
+  .area-plans,
+  .area-collection {
+    grid-column: span 6;
   }
 }
 
-@container dashboard (min-width: 72rem) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas:
-      'mrr mrr totals renewals'
-      'target target outstanding payments'
-      'plans collection goals payments';
+@container main (min-width: 48rem) {
+  .area-plans,
+  .area-collection,
+  .area-goals {
+    grid-column: span 4;
+  }
+}
+
+@container dashboard (44rem <= width < 68rem) {
+  .aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dashboard (min-width: 68rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--aside-width);
+  }
+
+  .main-grid {
+    grid-template-rows: 1fr auto auto;
+  }
+
+  .aside {
+    grid-template-rows: auto 1fr;
   }
 }

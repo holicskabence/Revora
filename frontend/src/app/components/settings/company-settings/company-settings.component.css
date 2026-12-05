@@ -1,0 +1,64 @@
+.logo-upload {
+  padding-block-end: var(--space-4);
+  border-block-end: var(--hairline) solid var(--clr-border);
+}
+
+.letterhead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--hairline) solid var(--clr-border);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface-muted);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.mark {
+  --company-mark-size: var(--avatar-size-lg);
+}
+
+.brand-name {
+  overflow: hidden;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.bank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--hairline) solid var(--clr-border);
+  font-size: var(--font-size-sm);
+}
+
+.bank-label {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.bank-value {
+  font-variant-numeric: tabular-nums;
+}

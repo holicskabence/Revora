@@ -1,0 +1,134 @@
+<div class="layout">
+  <div class="main">
+    <form class="form" novalidate [formGroup]="form" (ngSubmit)="save()" (input)="markEdited()" (change)="markEdited()">
+      <app-panel
+        [heading]="'settings.invoiceDefaults.heading' | translate"
+        [subheading]="'settings.invoiceDefaults.subheading' | translate"
+      >
+        <div class="fields term-fields">
+          @let prefixError = errorKey('numberPrefix');
+          <app-field
+            controlId="defaults-number-prefix"
+            [label]="'settings.invoiceDefaults.numberPrefix' | translate"
+            [hint]="'settings.invoiceDefaults.numberPrefixHint' | translate: { example: numberExample() }"
+            [error]="prefixError ? (prefixError | translate) : undefined"
+          >
+            <input
+              appInput
+              id="defaults-number-prefix"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              formControlName="numberPrefix"
+              [attr.aria-invalid]="prefixError ? true : null"
+              [attr.aria-describedby]="prefixError ? 'defaults-number-prefix-error' : 'defaults-number-prefix-hint'"
+            />
+          </app-field>
+          <app-field
+            controlId="defaults-payment-term"
+            [label]="'settings.invoiceDefaults.paymentTerm' | translate"
+            [hint]="'settings.invoiceDefaults.paymentTermHint' | translate"
+          >
+            <select appSelect id="defaults-payment-term" formControlName="paymentTerm" aria-describedby="defaults-payment-term-hint">
+              @for (term of paymentTerms; track term) {
+                <option [value]="term">{{ 'invoices.paymentTerm.' + term | translate }}</option>
+              }
+            </select>
+          </app-field>
+          @let taxError = errorKey('taxRate');
+          <app-field
+            controlId="defaults-tax-rate"
+            [label]="'settings.invoiceDefaults.taxRate' | translate"
+            [hint]="'settings.invoiceDefaults.taxRateHint' | translate"
+            [error]="taxError ? (taxError | translate) : undefined"
+          >
+            <input
+              appInput
+              id="defaults-tax-rate"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="100"
+              step="any"
+              formControlName="taxRate"
+              [attr.aria-invalid]="taxError ? true : null"
+              [attr.aria-describedby]="taxError ? 'defaults-tax-rate-error' : 'defaults-tax-rate-hint'"
+            />
+          </app-field>
+        </div>
+      </app-panel>
+
+      <app-panel
+        [heading]="'settings.invoiceDefaults.payment.heading' | translate"
+        [subheading]="'settings.invoiceDefaults.payment.subheading' | translate"
+      >
+        <app-payment-options-fieldset
+          errorId="defaults-payment-error"
+          [group]="form.controls.paymentOptions"
+          [error]="paymentOptionsError()"
+        />
+        <label class="choice switch-row">
+          <span class="choice-text">
+            <span class="choice-label">{{ 'invoices.editor.payment.reminders' | translate }}</span>
+            <span class="choice-hint">{{ 'invoices.editor.payment.remindersHint' | translate }}</span>
+          </span>
+          <input appCheckbox type="checkbox" appearance="switch" formControlName="remindersEnabled" />
+        </label>
+      </app-panel>
+
+      <app-panel
+        [heading]="'settings.invoiceDefaults.text.heading' | translate"
+        [subheading]="'settings.invoiceDefaults.text.subheading' | translate"
+      >
+        <div class="fields">
+          @let notesError = errorKey('notes');
+          <app-field
+            class="wide"
+            controlId="defaults-notes"
+            [label]="'invoices.editor.notes.notes' | translate"
+            [hint]="'invoices.editor.notes.notesHint' | translate"
+            [error]="notesError ? (notesError | translate) : undefined"
+          >
+            <textarea
+              appInput
+              id="defaults-notes"
+              rows="3"
+              formControlName="notes"
+              [attr.aria-invalid]="notesError ? true : null"
+              [attr.aria-describedby]="notesError ? 'defaults-notes-error' : 'defaults-notes-hint'"
+            ></textarea>
+          </app-field>
+          @let footerError = errorKey('footer');
+          <app-field
+            class="wide"
+            controlId="defaults-footer"
+            [label]="'invoices.editor.notes.footer' | translate"
+            [hint]="'invoices.editor.notes.footerHint' | translate"
+            [error]="footerError ? (footerError | translate) : undefined"
+          >
+            <input
+              appInput
+              id="defaults-footer"
+              type="text"
+              formControlName="footer"
+              [attr.aria-invalid]="footerError ? true : null"
+              [attr.aria-describedby]="footerError ? 'defaults-footer-error' : 'defaults-footer-hint'"
+            />
+          </app-field>
+        </div>
+        <div class="actions">
+          @if (saved()) {
+            <p class="saved" role="status">{{ 'settings.invoiceDefaults.saved' | translate }}</p>
+          }
+          <button appButton type="submit" variant="primary" [disabled]="saving()">{{ 'settings.invoiceDefaults.save' | translate }}</button>
+        </div>
+      </app-panel>
+    </form>
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.billing.aside' | translate">
+    <app-panel [heading]="'settings.billing.heading' | translate" [subheading]="'settings.billing.subheading' | translate">
+      <app-billing-summary [plan]="sessionStore.workspacePlan()" [billing]="billing()" />
+    </app-panel>
+  </aside>
+</div>

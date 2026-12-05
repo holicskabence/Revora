@@ -1,0 +1,209 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  box-shadow: var(--shadow-panel);
+  font-size: var(--font-size-sm);
+  container-type: inline-size;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.company-name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  text-align: end;
+}
+
+.doc-title {
+  color: var(--clr-accent);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.number {
+  color: var(--clr-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--preview-column-min-width)), 1fr));
+  gap: var(--space-4);
+}
+
+.label {
+  margin-block-end: var(--space-1);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+address span {
+  color: var(--clr-text-muted);
+}
+
+.placeholder {
+  color: var(--clr-text-muted);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--preview-meta-min-width)), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface-muted);
+}
+
+.meta dt {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.lines {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines th {
+  padding-block: var(--space-2);
+  border-block-end: var(--hairline) solid var(--clr-border);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+.lines td {
+  padding-block: var(--space-2);
+  border-block-end: var(--hairline) solid var(--clr-border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.lines th + th,
+.lines td + td {
+  padding-inline-start: var(--space-3);
+}
+
+.lines .numeric {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.closing {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.amount-due {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--clr-accent-subtle);
+}
+
+.amount-due-label {
+  font-size: var(--font-size-xs);
+}
+
+.amount-due-value {
+  color: var(--clr-accent);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bank {
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-text {
+  white-space: pre-line;
+}
+
+.footer {
+  padding-block-start: var(--space-3);
+  border-block-start: var(--hairline) solid var(--clr-border);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+@container (min-width: 26rem) {
+  .closing:has(.notes) {
+    grid-template-columns: minmax(0, 1fr) var(--totals-width);
+    align-items: start;
+  }
+
+  .notes {
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
+
+@container (max-width: 22rem) {
+  .lines thead th:nth-child(3),
+  .lines tbody td:nth-child(3) {
+    display: none;
+  }
+}

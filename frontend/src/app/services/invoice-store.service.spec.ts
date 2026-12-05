@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { CreateInvoiceRequest, Invoice } from '../models/invoice';
+import { CreateInvoiceRequest, Invoice, InvoiceDocument } from '../models/invoice';
+import { TODAY } from '../utils/today';
 import { InvoiceApiService } from './invoice-api.service';
 import { InvoiceStoreService } from './invoice-store.service';
 
@@ -20,14 +21,29 @@ function anInvoice(overrides: Partial<Invoice> = {}): Invoice {
 
 function aCreateRequest(overrides: Partial<CreateInvoiceRequest> = {}): CreateInvoiceRequest {
   return {
+    number: 'INV-2026-0999',
+    customerId: null,
     customerName: 'Orbit Freight',
     customerEmail: 'ap@orbitfreight.co',
-    amount: 500,
+    billTo: null,
     issuedOn: '2026-12-03',
+    paymentTerm: 'net14',
     dueOn: '2026-12-17',
+    reference: '',
+    lines: [{ description: 'Growth plan, monthly', quantity: 1, unitPrice: 500, taxRate: 0 }],
+    discount: { kind: 'percent', value: 0 },
+    paymentOptions: ['card'],
+    remindersEnabled: true,
+    notes: '',
+    footer: '',
+    memo: '',
     status: 'draft',
     ...overrides,
   };
+}
+
+function aDocument(invoice: Invoice, overrides: Partial<InvoiceDocument> = {}): InvoiceDocument {
+  return { ...aCreateRequest(), ...invoice, paidOn: null, lastReminderOn: null, ...overrides };
 }
 
 function manyInvoices(count: number): Invoice[] {
@@ -41,8 +57,16 @@ class FakeInvoiceApi {
     return this.invoices();
   }
 
-  create(request: CreateInvoiceRequest): Observable<Invoice> {
-    return of({ ...request, id: 'inv-new', number: 'INV-2026-0999' });
+  getById(id: string): Observable<InvoiceDocument | null> {
+    return of(aDocument(anInvoice({ id })));
+  }
+
+  create(request: CreateInvoiceRequest): Observable<InvoiceDocument> {
+    return of({ ...request, id: 'inv-new', amount: 500, paidOn: null, lastReminderOn: null });
+  }
+
+  markPaid(id: string, paidOn: string): Observable<InvoiceDocument> {
+    return of(aDocument(anInvoice({ id, status: 'paid' }), { paidOn }));
   }
 }
 
@@ -52,7 +76,12 @@ describe('InvoiceStoreService', () => {
 
   beforeEach(() => {
     api = new FakeInvoiceApi();
-    TestBed.configureTestingModule({ providers: [{ provide: InvoiceApiService, useValue: api }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: InvoiceApiService, useValue: api },
+        { provide: TODAY, useValue: '2026-12-04' },
+      ],
+    });
     store = TestBed.inject(InvoiceStoreService);
   });
 
@@ -110,6 +139,32 @@ describe('InvoiceStoreService', () => {
     expect(store.statusCounts()).toEqual({ draft: 0, pending: 0, paid: 2, overdue: 1 });
   });
 
+  it('aging_OpenInvoices_SumsAmountsPerBucket', async () => {
+    api.invoices = () =>
+      of([
+        anInvoice({ amount: 400, dueOn: '2026-12-10', status: 'pending' }),
+        anInvoice({ amount: 600, dueOn: '2026-11-20', status: 'overdue' }),
+        anInvoice({ amount: 900, dueOn: '2026-11-20', status: 'paid' }),
+      ]);
+
+    await store.load();
+
+    expect(store.aging().map(total => total.amount)).toEqual([400, 600, 0, 0]);
+  });
+
+  it('dueSoon_PendingInvoices_SortsByDueDateAndKeepsFive', async () => {
+    const dueDates = ['2026-12-20', '2026-12-08', '2026-12-30', '2026-12-12', '2026-12-09', '2026-12-25'];
+    api.invoices = () =>
+      of([
+        ...dueDates.map((dueOn, index) => anInvoice({ id: `inv-${index}`, dueOn })),
+        anInvoice({ id: 'paid', status: 'paid', dueOn: '2026-12-05' }),
+      ]);
+
+    await store.load();
+
+    expect(store.dueSoon().map(invoice => invoice.dueOn)).toEqual(['2026-12-08', '2026-12-09', '2026-12-12', '2026-12-20', '2026-12-25']);
+  });
+
   it('create_ValidRequest_AddsInvoiceToTheTop', async () => {
     api.invoices = () => of([anInvoice()]);
     await store.load();
@@ -119,6 +174,33 @@ describe('InvoiceStoreService', () => {
     expect(store.filtered()[0].id).toBe('inv-new');
     expect(store.filtered().length).toBe(2);
     expect(store.lastCreated()?.number).toBe('INV-2026-0999');
+  });
+
+  it('nextNumber_LoadedInvoices_ContinuesTheSequence', async () => {
+    api.invoices = () => of([anInvoice({ number: 'INV-2026-0148' }), anInvoice({ number: 'INV-2026-0012' })]);
+    await store.load();
+
+    const number = store.nextNumber('INV-2026-');
+
+    expect(number).toBe('INV-2026-0149');
+  });
+
+  it('create_ValidRequest_OpensTheNewInvoiceAsDetail', async () => {
+    await store.create(aCreateRequest());
+
+    expect(store.detail()?.id).toBe('inv-new');
+    expect(store.detailStatus()).toBe('loaded');
+  });
+
+  it('markPaid_OpenInvoice_UpdatesListAndDetail', async () => {
+    api.invoices = () => of([anInvoice({ id: 'inv-7', status: 'pending' })]);
+    await store.load();
+    await store.loadDetail('inv-7');
+
+    await store.markPaid('inv-7');
+
+    expect(store.filtered()[0].status).toBe('paid');
+    expect(store.detail()?.paidOn).toBe('2026-12-04');
   });
 
   it('clearFilters_WithQueryAndStatus_ResetsBoth', () => {

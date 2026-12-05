@@ -1,5 +1,10 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+app-chart-frame {
+  flex: 1;
 }
 
 .line {
@@ -8,6 +13,14 @@
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
+  clip-path: inset(0 -1% 0 -1%);
+  transition: clip-path var(--duration-data) var(--ease-out);
+}
+
+@starting-style {
+  .line {
+    clip-path: inset(0 100% 0 -1%);
+  }
 }
 
 .area {
@@ -72,13 +85,24 @@
   display: none;
 }
 
-.hit:focus app-chart-tooltip {
+.hit:focus-visible app-chart-tooltip {
   display: grid;
 }
 
-.hit:focus .dot,
-.hit:focus .crosshair {
+.hit:focus-visible .dot,
+.hit:focus-visible .crosshair {
   display: block;
+}
+
+@media (hover: none) {
+  .hit:focus app-chart-tooltip {
+    display: grid;
+  }
+
+  .hit:focus .dot,
+  .hit:focus .crosshair {
+    display: block;
+  }
 }
 
 @media (hover: hover) {

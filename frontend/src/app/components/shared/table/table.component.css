@@ -40,6 +40,11 @@
   border-block-end: 0;
 }
 
+.app-table tbody td,
+.app-table tbody th {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
 .app-table .numeric {
   text-align: end;
   font-variant-numeric: tabular-nums;

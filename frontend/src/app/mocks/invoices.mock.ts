@@ -1,4 +1,11 @@
-import { Invoice } from '../models/invoice';
+import { Invoice, InvoiceDocument, PAYMENT_TERMS, PAYMENT_TERM_DAYS, PaymentTerm } from '../models/invoice';
+import { addDays, daysBetween } from '../utils/calendar';
+import { CUSTOMERS_MOCK } from './customers.mock';
+import { INVOICE_DEFAULTS_MOCK } from './user.mock';
+
+const PAID_AFTER_DAYS = 3;
+const REMINDER_AFTER_DAYS = 2;
+const BILLING_MONTH_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export const INVOICES_MOCK: readonly Invoice[] = [
   {
@@ -28,7 +35,7 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     customerEmail: 'finance@meridianhealth.org',
     amount: 1000,
     issuedOn: '2026-12-01',
-    dueOn: '2026-12-20',
+    dueOn: '2026-12-15',
     status: 'pending',
   },
   {
@@ -38,7 +45,7 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     customerEmail: 'ap@orbitfreight.co',
     amount: 1250,
     issuedOn: '2026-11-30',
-    dueOn: '2026-12-18',
+    dueOn: '2026-12-30',
     status: 'pending',
   },
   {
@@ -58,7 +65,7 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     customerEmail: 'billing@kestrel.ai',
     amount: 4600,
     issuedOn: '2026-11-28',
-    dueOn: '2026-12-15',
+    dueOn: '2026-12-28',
     status: 'pending',
   },
   {
@@ -78,7 +85,7 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     customerEmail: 'hello@harborfinch.com',
     amount: 1800,
     issuedOn: '2026-11-25',
-    dueOn: '2026-12-12',
+    dueOn: '2026-12-09',
     status: 'pending',
   },
   {
@@ -88,7 +95,7 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     customerEmail: 'billing@northwindlabs.dev',
     amount: 2400,
     issuedOn: '2026-11-24',
-    dueOn: '2026-12-10',
+    dueOn: '2026-12-08',
     status: 'pending',
   },
   {
@@ -201,4 +208,197 @@ export const INVOICES_MOCK: readonly Invoice[] = [
     dueOn: '2026-10-29',
     status: 'paid',
   },
+  {
+    id: 'inv-0128',
+    number: 'INV-2026-0128',
+    customerName: 'Cobalt Ridge Outfitters',
+    customerEmail: 'ops@cobaltridge.shop',
+    amount: 890,
+    issuedOn: '2026-10-14',
+    dueOn: '2026-10-28',
+    status: 'overdue',
+  },
+  {
+    id: 'inv-0127',
+    number: 'INV-2026-0127',
+    customerName: 'Apex Digital',
+    customerEmail: 'accounts@apex.tech',
+    amount: 8900,
+    issuedOn: '2026-10-12',
+    dueOn: '2026-11-11',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0126',
+    number: 'INV-2026-0126',
+    customerName: 'Vertex Systems',
+    customerEmail: 'v.systems@corp.net',
+    amount: 6200,
+    issuedOn: '2026-10-09',
+    dueOn: '2026-10-23',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0125',
+    number: 'INV-2026-0125',
+    customerName: 'Brightline Studio',
+    customerEmail: 'team@brightline.studio',
+    amount: 5800,
+    issuedOn: '2026-10-08',
+    dueOn: '2026-10-22',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0124',
+    number: 'INV-2026-0124',
+    customerName: 'Kestrel Analytics',
+    customerEmail: 'billing@kestrel.ai',
+    amount: 4600,
+    issuedOn: '2026-10-06',
+    dueOn: '2026-11-05',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0123',
+    number: 'INV-2026-0123',
+    customerName: 'Luna Media',
+    customerEmail: 'bill@luna.com',
+    amount: 1450,
+    issuedOn: '2026-10-05',
+    dueOn: '2026-10-19',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0122',
+    number: 'INV-2026-0122',
+    customerName: 'Nova Kine',
+    customerEmail: 'finance@nova.io',
+    amount: 1280,
+    issuedOn: '2026-10-02',
+    dueOn: '2026-10-16',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0121',
+    number: 'INV-2026-0121',
+    customerName: 'Quartz & Co',
+    customerEmail: 'office@quartzco.eu',
+    amount: 1050,
+    issuedOn: '2026-09-30',
+    dueOn: '2026-10-14',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0120',
+    number: 'INV-2026-0120',
+    customerName: 'Orbit Freight',
+    customerEmail: 'ap@orbitfreight.co',
+    amount: 1250,
+    issuedOn: '2026-09-28',
+    dueOn: '2026-10-28',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0119',
+    number: 'INV-2026-0119',
+    customerName: 'Hollow Pines Studio',
+    customerEmail: 'studio@hollowpines.art',
+    amount: 650,
+    issuedOn: '2026-09-25',
+    dueOn: '2026-10-09',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0118',
+    number: 'INV-2026-0118',
+    customerName: 'Skyline Corp',
+    customerEmail: 'billing@skyline.com',
+    amount: 4500,
+    issuedOn: '2026-09-15',
+    dueOn: '2026-09-29',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0117',
+    number: 'INV-2026-0117',
+    customerName: 'Tidewater Learning',
+    customerEmail: 'finance@tidewater.edu',
+    amount: 540,
+    issuedOn: '2026-09-11',
+    dueOn: '2026-09-25',
+    status: 'overdue',
+  },
+  {
+    id: 'inv-0116',
+    number: 'INV-2026-0116',
+    customerName: 'Harbor & Finch',
+    customerEmail: 'hello@harborfinch.com',
+    amount: 3600,
+    issuedOn: '2026-09-08',
+    dueOn: '2026-09-22',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0115',
+    number: 'INV-2026-0115',
+    customerName: 'Meridian Health',
+    customerEmail: 'finance@meridianhealth.org',
+    amount: 1000,
+    issuedOn: '2026-09-04',
+    dueOn: '2026-09-18',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0114',
+    number: 'INV-2026-0114',
+    customerName: 'Northwind Labs',
+    customerEmail: 'billing@northwindlabs.dev',
+    amount: 2400,
+    issuedOn: '2026-08-28',
+    dueOn: '2026-09-11',
+    status: 'paid',
+  },
+  {
+    id: 'inv-0113',
+    number: 'INV-2026-0113',
+    customerName: 'Apex Digital',
+    customerEmail: 'accounts@apex.tech',
+    amount: 8900,
+    issuedOn: '2026-08-26',
+    dueOn: '2026-09-25',
+    status: 'paid',
+  },
 ];
+
+export const INVOICE_DOCUMENTS_MOCK: readonly InvoiceDocument[] = INVOICES_MOCK.map(toDocument);
+
+function toDocument(invoice: Invoice): InvoiceDocument {
+  const customer = CUSTOMERS_MOCK.find(candidate => candidate.name === invoice.customerName);
+  return {
+    ...invoice,
+    customerId: customer?.id ?? null,
+    billTo: customer?.billing ?? null,
+    paymentTerm: paymentTermFor(daysBetween(invoice.issuedOn, invoice.dueOn)),
+    reference: '',
+    lines: [
+      {
+        description: `Subscription, ${BILLING_MONTH_FORMAT.format(Date.parse(invoice.issuedOn))}`,
+        quantity: 1,
+        unitPrice: invoice.amount,
+        taxRate: 0,
+      },
+    ],
+    discount: { kind: 'percent', value: 0 },
+    paymentOptions: INVOICE_DEFAULTS_MOCK.paymentOptions,
+    remindersEnabled: INVOICE_DEFAULTS_MOCK.remindersEnabled,
+    notes: INVOICE_DEFAULTS_MOCK.notes,
+    footer: INVOICE_DEFAULTS_MOCK.footer,
+    memo: '',
+    paidOn: invoice.status === 'paid' ? addDays(invoice.issuedOn, PAID_AFTER_DAYS) : null,
+    lastReminderOn: invoice.status === 'overdue' ? addDays(invoice.dueOn, REMINDER_AFTER_DAYS) : null,
+  };
+}
+
+function paymentTermFor(days: number): PaymentTerm {
+  return PAYMENT_TERMS.find(term => term !== 'custom' && PAYMENT_TERM_DAYS[term] === days) ?? 'custom';
+}

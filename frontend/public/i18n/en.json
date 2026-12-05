@@ -14,12 +14,23 @@
     "revenue": "Revenue",
     "reports": "Reports",
     "settings": "Settings",
-    "support": "Support"
+    "support": "Support",
+    "counts": {
+      "overdueInvoices": "overdue invoices"
+    },
+    "planCard": {
+      "label": "Your Revora plan",
+      "title": "{{plan}} plan",
+      "seats": "{{used}} of {{included}} team seats used. Add seats or change plan in settings.",
+      "seatsLabel": "Team seats used",
+      "action": "Manage plan"
+    },
+    "home": "Revora dashboard"
   },
   "topbar": {
     "searchLabel": "Search customers and invoices",
     "searchPlaceholder": "Search customers and invoices",
-    "notifications": "Notifications",
+    "darkMode": "Dark mode",
     "profile": "Profile settings for {{name}}"
   },
   "notFound": {
@@ -68,6 +79,27 @@
       "since": "Customer since",
       "health": "Health"
     },
+    "seats": "{{count}} seats",
+    "riskReason": {
+      "paymentFailed": "Last payment failed",
+      "invoiceOverdue": "Invoice overdue",
+      "usageDown": "Usage down this month",
+      "seatsDown": "Removed seats"
+    },
+    "aside": "Customer health and accounts at risk",
+    "healthMix": {
+      "heading": "Customer health",
+      "subheading": "Accounts by health",
+      "barLabel": "Share of accounts by health",
+      "caption": "{{count}} at risk, holding {{amount}} MRR"
+    },
+    "attention": {
+      "heading": "Needs attention",
+      "subheading": "Largest first",
+      "action": "Show at risk",
+      "emptyHeading": "No accounts at risk",
+      "emptyMessage": "Accounts show up here when a payment fails, an invoice goes overdue or usage drops."
+    },
     "error": {
       "heading": "Customers did not load",
       "message": "Try again. If it keeps failing, check your connection."
@@ -80,16 +112,99 @@
     "empty": {
       "heading": "No customers yet",
       "message": "Customers appear here when they start their first subscription."
+    },
+    "add": "Add customer",
+    "createdNotice": "{{name}} was added. You can invoice them right away.",
+    "createInvoice": "Create invoice",
+    "dismiss": "Dismiss",
+    "form": {
+      "title": "Add customer",
+      "description": "Add the company you bill, who to contact and the plan they start on.",
+      "company": "Company",
+      "companyHint": "The account you invoice",
+      "contact": "Contact and address",
+      "contactHint": "Printed on their invoices",
+      "subscription": "Subscription",
+      "subscriptionHint": "The plan and billing interval they start on",
+      "notesHeading": "Notes",
+      "notesHint": "Only your team sees these",
+      "name": "Company name",
+      "email": "Billing email",
+      "taxId": "Tax ID",
+      "contactName": "Contact person",
+      "phone": "Phone",
+      "street": "Street address",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "plan": "Plan",
+      "seats": "Seats",
+      "interval": "Billing interval",
+      "notes": "Internal notes",
+      "hints": {
+        "email": "Invoices and reminders go to this address.",
+        "taxId": "Optional. Printed on invoices."
+      },
+      "summary": "Summary",
+      "summaryHint": "What this customer adds",
+      "namePlaceholder": "Company name",
+      "emailPlaceholder": "No email yet",
+      "mrr": "Monthly recurring revenue",
+      "billing": "Billing",
+      "cancel": "Cancel",
+      "save": "Add customer",
+      "errors": {
+        "name": {
+          "required": "Enter the company name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com.",
+          "taken": "Another customer already uses this email."
+        },
+        "taxId": {
+          "maxlength": "Keep the tax ID under 40 characters."
+        },
+        "contactName": {
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "phone": {
+          "maxlength": "Keep the phone number under 40 characters."
+        },
+        "street": {
+          "maxlength": "Keep the address under 120 characters."
+        },
+        "postalCode": {
+          "maxlength": "Keep the postal code under 20 characters."
+        },
+        "city": {
+          "maxlength": "Keep the city under 80 characters."
+        },
+        "country": {
+          "maxlength": "Keep the country under 80 characters."
+        },
+        "seats": {
+          "required": "Enter the number of seats.",
+          "min": "Enter at least 1 seat.",
+          "pattern": "Enter a whole number of seats."
+        },
+        "notes": {
+          "maxlength": "Keep the notes under 1,000 characters."
+        }
+      }
     }
   },
   "settings": {
     "title": "Settings",
-    "description": "Your profile and how Revora looks on this device.",
+    "description": "Your profile, company, invoice defaults, team and account security.",
     "profile": {
       "heading": "Profile",
-      "subheading": "Shown in the top bar and on invoices you send",
+      "subheading": "Your photo and name appear in the top bar and on the invoices you send",
       "fullName": "Full name",
       "email": "Email",
+      "jobTitle": "Job title",
+      "phone": "Phone",
       "role": "Role",
       "roleHint": "Ask a workspace owner to change your role.",
       "location": "Location",
@@ -106,12 +221,318 @@
         },
         "location": {
           "maxlength": "Keep the location under 120 characters."
+        },
+        "jobTitle": {
+          "maxlength": "Keep the job title under 120 characters."
+        },
+        "phone": {
+          "pattern": "Enter a phone number such as +36 30 555 0142."
+        }
+      },
+      "photo": "Upload photo",
+      "aside": "Appearance, layout and sign-in",
+      "signIn": {
+        "heading": "Sign-in",
+        "subheading": "How your account is protected",
+        "otherSessions": "Other active sessions",
+        "action": "Manage security"
+      }
+    },
+    "team": {
+      "heading": "Team members",
+      "subheading": "{{used}} of {{included}} seats used",
+      "caption": "Team members with email, role, two-step sign-in and last activity",
+      "member": "Member",
+      "roleColumn": "Role",
+      "twoStep": "Two-step sign-in",
+      "twoStepOn": "On",
+      "twoStepOff": "Off",
+      "lastActive": "Last active",
+      "invited": "Invited",
+      "twoStepHint": "Members without two-step sign-in: {{count}}. Remind them to turn it on to keep billing data safe.",
+      "role": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "member": "Member",
+        "viewer": "Viewer"
+      },
+      "error": {
+        "heading": "Team members did not load",
+        "message": "Check your connection and try again."
+      },
+      "aside": "Invite a teammate",
+      "invite": {
+        "heading": "Invite a teammate",
+        "subheading": "They get an email with a link to join this workspace",
+        "seatsLeft": "{{count}} of {{included}} seats free",
+        "email": "Email",
+        "role": "Role",
+        "roleHint": {
+          "admin": "Can manage billing, pricing and the team.",
+          "member": "Can create invoices and manage customers.",
+          "viewer": "Can see reports and invoices, but not change them."
+        },
+        "submit": "Send invitation",
+        "sent": "Invitation sent to {{email}}.",
+        "noSeats": "Every seat is taken. Add seats to invite more people.",
+        "errors": {
+          "email": {
+            "required": "Enter an email address.",
+            "email": "Enter an email address such as alex@company.com.",
+            "taken": "This person is already on the team."
+          }
         }
       }
     },
+    "billing": {
+      "heading": "Plan and billing",
+      "subheading": "What Revora charges this workspace",
+      "planName": "{{plan}} plan",
+      "price": "{{amount}} per month",
+      "seats": "{{used}} of {{included}} team seats used",
+      "nextInvoice": "Next invoice",
+      "nextInvoiceValue": "{{amount}} on {{date}}",
+      "paymentMethod": "Payment method",
+      "billingEmail": "Billing email",
+      "action": "Change plan or add seats",
+      "aside": "Your Revora plan"
+    },
     "appearance": {
       "heading": "Appearance",
-      "subheading": "System follows the light or dark setting of this device"
+      "subheading": "System follows the light or dark setting of this device",
+      "reducedMotion": {
+        "label": "Reduce motion",
+        "hint": "Turns off animations, even when this device allows them."
+      },
+      "compactSidebar": {
+        "label": "Compact sidebar",
+        "hint": "Shows only the icons in the sidebar."
+      },
+      "planCard": {
+        "label": "Plan usage in the sidebar",
+        "hint": "Shows the seats used and the Manage plan button."
+      }
+    },
+    "tabs": {
+      "label": "Settings sections",
+      "profile": "Profile",
+      "company": "Company",
+      "billing": "Billing",
+      "team": "Team",
+      "notifications": "Notifications",
+      "security": "Security"
+    },
+    "pageTitles": {
+      "profile": "Profile settings",
+      "company": "Company settings",
+      "billing": "Billing settings",
+      "team": "Team settings",
+      "notifications": "Notification settings",
+      "security": "Security settings"
+    },
+    "company": {
+      "heading": "Company details",
+      "subheading": "Printed in the header of every invoice you send",
+      "logo": "Upload logo",
+      "aside": "Invoice header preview",
+      "save": "Save company details",
+      "saved": "Company details saved.",
+      "fields": {
+        "name": "Company name",
+        "email": "Billing email",
+        "taxId": "Tax ID",
+        "street": "Street address",
+        "postalCode": "Postal code",
+        "city": "City",
+        "country": "Country",
+        "bankAccount": "Bank account"
+      },
+      "hints": {
+        "email": "Customers reply to this address.",
+        "bankAccount": "Shown when an invoice can be paid by bank transfer."
+      },
+      "preview": {
+        "heading": "On your invoices",
+        "subheading": "Updates as you type",
+        "bankAccount": "Bank account"
+      },
+      "errors": {
+        "name": {
+          "required": "Enter the company name.",
+          "maxlength": "Keep the name under 120 characters."
+        },
+        "email": {
+          "required": "Enter a billing email.",
+          "email": "Enter an email address such as billing@company.com."
+        },
+        "taxId": {
+          "maxlength": "Keep the tax ID under 40 characters."
+        },
+        "street": {
+          "required": "Enter the street address.",
+          "maxlength": "Keep the address under 120 characters."
+        },
+        "postalCode": {
+          "required": "Enter the postal code.",
+          "maxlength": "Keep the postal code under 40 characters."
+        },
+        "city": {
+          "required": "Enter the city.",
+          "maxlength": "Keep the city under 120 characters."
+        },
+        "country": {
+          "required": "Enter the country.",
+          "maxlength": "Keep the country under 120 characters."
+        },
+        "bankAccount": {
+          "maxlength": "Keep the bank account under 40 characters."
+        }
+      }
+    },
+    "invoiceDefaults": {
+      "heading": "Invoice defaults",
+      "subheading": "Every new invoice starts with these values; you can still change them per invoice",
+      "numberPrefix": "Number prefix",
+      "numberPrefixHint": "The next number looks like {{example}}.",
+      "paymentTerm": "Payment term",
+      "paymentTermHint": "Sets the due date from the issue date.",
+      "taxRate": "Tax rate (%)",
+      "taxRateHint": "Used for new line items.",
+      "payment": {
+        "heading": "How customers pay",
+        "subheading": "Payment methods and reminders offered on new invoices"
+      },
+      "text": {
+        "heading": "Notes and footer",
+        "subheading": "Text printed at the bottom of every new invoice"
+      },
+      "save": "Save invoice defaults",
+      "saved": "Invoice defaults saved.",
+      "errors": {
+        "numberPrefix": {
+          "required": "Enter a prefix.",
+          "maxlength": "Keep the prefix under 20 characters.",
+          "pattern": "Use letters, numbers, hyphens, slashes or underscores only."
+        },
+        "taxRate": {
+          "required": "Enter a tax rate, 0 if none.",
+          "min": "The tax rate can't be negative.",
+          "max": "The tax rate can't be over 100%."
+        },
+        "notes": {
+          "maxlength": "Keep the notes under 1,000 characters."
+        },
+        "footer": {
+          "maxlength": "Keep the footer under 1,000 characters."
+        }
+      }
+    },
+    "notifications": {
+      "aside": "Where notifications go",
+      "groups": {
+        "activity": {
+          "heading": "Billing activity",
+          "subheading": "Emails about money coming in and customers"
+        },
+        "updates": {
+          "heading": "Summaries and news",
+          "subheading": "Less frequent emails from Revora"
+        }
+      },
+      "events": {
+        "invoicePaid": {
+          "label": "Invoice paid",
+          "hint": "When a customer pays an invoice."
+        },
+        "invoiceOverdue": {
+          "label": "Invoice overdue",
+          "hint": "The day after an invoice passes its due date."
+        },
+        "paymentFailed": {
+          "label": "Payment failed",
+          "hint": "When a card or direct debit payment is declined."
+        },
+        "customerAdded": {
+          "label": "New customer",
+          "hint": "When someone on the team adds a customer."
+        },
+        "weeklySummary": {
+          "label": "Weekly summary",
+          "hint": "Revenue, new customers and overdue invoices every Monday."
+        },
+        "productUpdates": {
+          "label": "Product updates",
+          "hint": "New Revora features, at most once a month."
+        }
+      },
+      "delivery": {
+        "heading": "Sent to",
+        "subheading": "The email address on your profile",
+        "autosave": "Changes save as soon as you flip a switch.",
+        "saved": "Saved.",
+        "action": "Change email"
+      }
+    },
+    "security": {
+      "aside": "Two-step sign-in",
+      "password": {
+        "heading": "Password",
+        "subheading": "Use a long password you don't use anywhere else",
+        "current": "Current password",
+        "new": "New password",
+        "newHint": "At least {{length}} characters.",
+        "confirm": "Repeat new password",
+        "save": "Change password",
+        "saved": "Password changed.",
+        "errors": {
+          "currentPassword": {
+            "required": "Enter your current password."
+          },
+          "newPassword": {
+            "required": "Enter a new password.",
+            "minlength": "Use at least {{length}} characters.",
+            "maxlength": "Keep the password under 128 characters."
+          },
+          "confirmPassword": {
+            "required": "Repeat the new password."
+          },
+          "mismatch": "The two passwords don't match.",
+          "unchanged": "Choose a password different from the current one."
+        }
+      },
+      "sessions": {
+        "heading": "Active sessions",
+        "subheading": "Devices signed in to your account",
+        "current": "This device",
+        "now": "active now",
+        "meta": "{{location}} · {{lastActive}}",
+        "signOut": "Sign out",
+        "signOutLabel": "Sign out {{client}}",
+        "signOutOthers": "Sign out of all others"
+      },
+      "twoStep": {
+        "heading": "Two-step sign-in",
+        "subheading": "A code from your phone on top of your password",
+        "toggle": "Require a code at sign-in",
+        "on": "On: new devices ask for a code.",
+        "off": "Off: only your password protects this account.",
+        "hint": "Use an authenticator app such as 1Password, Authy or Google Authenticator."
+      }
+    },
+    "preferences": {
+      "heading": "Preferences",
+      "subheading": "Where Revora opens and how it shows dates and times for you",
+      "startPage": "Start page",
+      "startPageHint": "Opens when you go to Revora without a page in the address.",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "weekStart": "Week starts on",
+      "weekStarts": {
+        "monday": "Monday",
+        "sunday": "Sunday"
+      },
+      "save": "Save preferences",
+      "saved": "Preferences saved."
     }
   },
   "support": {
@@ -119,7 +540,6 @@
     "description": "Answers to common questions, and how to reach the Revora team.",
     "faq": {
       "heading": "Common questions",
-      "openReports": "Open reports",
       "items": {
         "mrr": {
           "question": "How is monthly recurring revenue calculated?",
@@ -133,20 +553,103 @@
           "question": "What counts as churned MRR?",
           "answer": "Churned MRR is the monthly value lost from subscriptions that were canceled or moved to a cheaper plan in the period."
         },
+        "failedPayment": {
+          "question": "What happens when a card payment fails?",
+          "answer": "The subscription becomes past due and its customer shows as at risk. Past due subscriptions stay in MRR until they are canceled, so you have time to fix the payment."
+        },
+        "renewals": {
+          "question": "When are subscriptions charged?",
+          "answer": "Monthly subscriptions renew on the same day each month and yearly ones once a year. Renewals and trial ends in the next 30 days are listed on the subscriptions page."
+        },
+        "seats": {
+          "question": "How do I add team seats?",
+          "answer": "Seats are an add-on billed per month. Add them on the pricing page and the change shows on your next invoice.",
+          "link": "Open pricing and plans"
+        },
         "exports": {
           "question": "How do I get my data into a spreadsheet?",
-          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files."
+          "answer": "The reports page downloads invoices, customers, subscriptions and the MRR bridge as CSV files.",
+          "link": "Open reports"
         },
         "theme": {
           "question": "Can I use Revora in dark mode?",
           "answer": "Yes. Revora follows the setting of your device, or you can choose light or dark in Settings."
         }
-      }
+      },
+      "subheading": "Quick answers about your numbers and billing"
     },
     "contact": {
       "heading": "Contact support",
       "text": "Email the Revora team and include the invoice number or customer your question is about.",
+      "facts": {
+        "reply": {
+          "label": "First reply",
+          "value": "Within 4 business hours"
+        },
+        "hours": {
+          "label": "Hours",
+          "value": "Mon–Fri, 8:00–18:00 CET"
+        },
+        "priority": {
+          "label": "Your plan",
+          "value": "Growth, priority email"
+        }
+      },
       "action": "Email support"
+    },
+    "aside": "System status and contact details",
+    "tickets": {
+      "heading": "Your support requests",
+      "subheading": "{{count}} still open",
+      "caption": "Support requests with subject, number, category, assignee, last update and status",
+      "request": "Request",
+      "assignee": "Assigned to",
+      "updated": "Last update",
+      "statusColumn": "Status",
+      "meta": "#{{number}} · {{category}}",
+      "unassigned": "Not assigned yet",
+      "emptyHeading": "No support requests",
+      "emptyMessage": "Requests you send to the Revora team show up here with their status.",
+      "error": {
+        "heading": "Support requests did not load",
+        "message": "Check your connection and try again."
+      },
+      "status": {
+        "open": "Open",
+        "waitingOnYou": "Waiting on you",
+        "resolved": "Resolved"
+      },
+      "category": {
+        "billing": "Billing",
+        "data": "Data",
+        "account": "Account",
+        "integrations": "Integrations"
+      }
+    },
+    "status": {
+      "heading": "System status",
+      "allOperational": "All systems operational",
+      "disrupted": "{{count}} of {{total}} services affected",
+      "uptime": "{{uptime}} uptime, last 90 days",
+      "services": {
+        "webApp": "Web app",
+        "paymentSync": "Payment sync",
+        "invoiceEmails": "Invoice emails",
+        "exports": "Reports and exports",
+        "api": "API"
+      },
+      "notes": {
+        "webApp": "Pages load slowly",
+        "paymentSync": "New payments arrive up to 15 minutes late",
+        "invoiceEmails": "Some invoice emails are delayed",
+        "exports": "Some exports take longer",
+        "api": "Some requests fail"
+      },
+      "state": {
+        "operational": "Operational",
+        "degraded": "Degraded",
+        "outage": "Outage"
+      }
     }
   },
   "reports": {
@@ -180,6 +683,47 @@
         "name": "MRR bridge",
         "details": "Starting MRR, new, expansion and churned MRR and ending MRR for each month this year."
       }
+    },
+    "aside": "Export activity and scheduled reports",
+    "lastExport": "Last downloaded {{date}} by {{name}}",
+    "history": {
+      "heading": "Recent exports",
+      "subheading": "Latest downloads by your team",
+      "caption": "Recent CSV downloads with report, file, person, time and row count",
+      "report": "Report",
+      "exportedBy": "Exported by",
+      "exportedAt": "Exported",
+      "rows": "Rows",
+      "rowCount": "{{count}} rows",
+      "compactMeta": "{{name}} · {{date}}",
+      "emptyHeading": "No exports yet",
+      "emptyMessage": "CSV downloads from you and your team show up here.",
+      "error": {
+        "heading": "Export history did not load",
+        "message": "Check your connection and try again."
+      }
+    },
+    "activity": {
+      "heading": "Export activity",
+      "subheading": "Last 30 days",
+      "barLabel": "Share of downloads by report",
+      "caption": "CSV downloads across your team"
+    },
+    "schedules": {
+      "heading": "Scheduled reports",
+      "subheading": "{{count}} active, sent by email",
+      "meta": "{{cadence}} · {{recipient}}",
+      "emptyHeading": "No scheduled reports",
+      "emptyMessage": "Reports you schedule are emailed as CSV and show up here."
+    },
+    "cadence": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "scheduleState": {
+      "active": "Active",
+      "paused": "Paused"
     }
   },
   "revenue": {
@@ -204,6 +748,7 @@
       "heading": "MRR bridge",
       "subheading": "What each month started with, gained, lost and ended with",
       "caption": "MRR bridge by month",
+      "compactMovement": "+{{newMrr}} new · +{{expansionMrr}} expansion · −{{churnedMrr}} churned",
       "month": "Month",
       "starting": "Starting MRR",
       "netChange": "Net change",
@@ -212,6 +757,23 @@
     "error": {
       "heading": "Revenue history did not load",
       "message": "Try again. If it keeps failing, check your connection."
+    },
+    "view": {
+      "label": "Chart view",
+      "trend": "Trend",
+      "movements": "Monthly changes"
+    },
+    "waterfall": {
+      "heading": "Year in MRR",
+      "subheading": "How the MRR you started the year with became today’s",
+      "label": "MRR change this year, step by step",
+      "steps": {
+        "opening": "Jan 1",
+        "newMrr": "New",
+        "expansionMrr": "Expansion",
+        "churnedMrr": "Churn",
+        "closing": "Today"
+      }
     }
   },
   "subscriptions": {
@@ -221,6 +783,13 @@
     "showPastDue": "Show past due",
     "compactMeta": "{{plan}} · {{interval}}",
     "noRenewal": "Ended",
+    "trialEnds": "Trial ends {{relative}}",
+    "chargeFailed": "Last charge failed",
+    "paymentMethod": {
+      "card": "Card ending {{last4}}",
+      "bankDebit": "Bank debit ending {{last4}}",
+      "invoice": "Pays by invoice"
+    },
     "state": {
       "active": "Active",
       "trialing": "Trialing",
@@ -244,13 +813,28 @@
       }
     },
     "table": {
-      "caption": "Subscriptions with plan, MRR, start, renewal and state",
+      "caption": "Subscriptions with plan, MRR, payment method, start, renewal and state",
       "customer": "Customer",
       "plan": "Plan",
       "mrr": "MRR",
+      "payment": "Payment",
       "started": "Started",
       "renews": "Renews",
       "state": "State"
+    },
+    "aside": "Plan mix and upcoming renewals",
+    "planMix": {
+      "heading": "MRR by plan",
+      "subheading": "Active and past due subscriptions",
+      "caption": "Across {{count}} paying subscriptions"
+    },
+    "renewals": {
+      "heading": "Upcoming renewals",
+      "subheading": "{{count}} in the next 30 days",
+      "meta": "{{plan}} · {{interval}}",
+      "trialMeta": "{{plan}} · trial ends",
+      "emptyHeading": "No renewals this month",
+      "emptyMessage": "Subscriptions that renew or end a trial in the next 30 days show up here."
     },
     "error": {
       "heading": "Subscriptions did not load",
@@ -264,18 +848,23 @@
     "empty": {
       "heading": "No subscriptions yet",
       "message": "Subscriptions appear here as soon as a customer starts a plan."
+    },
+    "planFilter": {
+      "label": "Showing {{plan}} subscribers",
+      "clear": "Show all plans"
     }
   },
   "pricing": {
     "title": "Pricing and plans",
-    "description": "The plans customers can choose, what each includes, and how many customers are on it.",
+    "description": "Your price list: what each plan costs and includes, and how many of your customers pay for it. Customers choose a plan when they subscribe; switch to yearly to compare the annual prices.",
     "perMonth": "/mo",
     "subscribers": "Subscribers",
     "mrr": "MRR",
     "interval": {
       "label": "Billing interval",
       "monthly": "Monthly",
-      "yearly": "Yearly, 2 months free"
+      "yearly": "Yearly",
+      "yearlySaving": "2 months free on yearly"
     },
     "billed": {
       "monthly": "Billed {{amount}} every month",
@@ -303,10 +892,90 @@
       "sso": "Single sign-on",
       "accountManager": "Dedicated account manager"
     },
+    "compare": {
+      "heading": "Compare plans",
+      "subheading": "What each plan includes",
+      "caption": "Features included in each plan",
+      "feature": "Feature",
+      "included": "Included",
+      "excluded": "Not included",
+      "unlimited": "Unlimited",
+      "group": {
+        "usage": "Usage",
+        "billing": "Billing",
+        "reporting": "Reporting",
+        "security": "Security",
+        "support": "Support"
+      },
+      "row": {
+        "seats": "Team seats",
+        "invoices": "Invoices a month",
+        "currencies": "Currencies",
+        "reminders": "Automatic payment reminders",
+        "branding": "Invoice branding",
+        "retries": "Smart payment retries",
+        "revenueReports": "MRR and churn reports",
+        "forecasting": "Revenue forecasting",
+        "api": "API access",
+        "auditLog": "Audit log",
+        "sso": "Single sign-on",
+        "support": "Support",
+        "uptime": "Uptime commitment"
+      },
+      "value": {
+        "email": "Email",
+        "priority": "Priority",
+        "dedicated": "Dedicated manager",
+        "uptime999": "99.9%",
+        "uptime9995": "99.95%"
+      }
+    },
+    "addOns": {
+      "heading": "Add-ons",
+      "subheading": "Sold on top of any plan",
+      "per": {
+        "seat": "per seat a month",
+        "workspace": "per workspace a month"
+      },
+      "quantity": {
+        "seat": "Seats sold",
+        "workspace": "Workspaces"
+      },
+      "extraSeats": {
+        "name": "Extra seats",
+        "description": "Seats beyond what the plan includes"
+      },
+      "forecasting": {
+        "name": "Advanced forecasting",
+        "description": "Revenue forecasts on Starter and Growth"
+      },
+      "prioritySupport": {
+        "name": "Priority support",
+        "description": "Answers within four business hours"
+      }
+    },
     "error": {
       "heading": "Plans did not load",
       "message": "Try again. If it keeps failing, check your connection."
-    }
+    },
+    "changes": {
+      "heading": "Recent plan changes",
+      "subheading": "Upgrades and downgrades this month",
+      "meta": "{{from}} → {{to}} · {{date}}",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "emptyHeading": "No plan changes yet",
+      "emptyMessage": "Upgrades and downgrades show up here as customers switch plans."
+    },
+    "badge": {
+      "mostPopular": "Most subscribers",
+      "topRevenue": "Most revenue"
+    },
+    "regularPrice": "Monthly price",
+    "saving": "Save {{amount}} a year",
+    "share": "{{share}} of all subscribers",
+    "shareLabel": "Share of subscribers on {{plan}}",
+    "viewSubscribers": "View subscribers"
   },
   "invoices": {
     "title": "Invoices",
@@ -345,6 +1014,28 @@
       "amount": "Amount",
       "status": "Status"
     },
+    "terms": "Net {{days}}",
+    "aside": "Receivables and upcoming payments",
+    "aging": {
+      "heading": "Receivables aging",
+      "subheading": "Open invoices by days past due",
+      "barLabel": "Share of open receivables by days past due",
+      "caption": "Open across {{count}} invoices",
+      "bucket": {
+        "notDue": "Not due yet",
+        "late1To30": "1–30 days late",
+        "late31To60": "31–60 days late",
+        "lateOver60": "Over 60 days late"
+      }
+    },
+    "dueSoon": {
+      "heading": "Due next",
+      "subheading": "Soonest first",
+      "action": "Show pending",
+      "meta": "{{number}} · due {{relative}}",
+      "emptyHeading": "Nothing due soon",
+      "emptyMessage": "Pending invoices show up here once they are sent."
+    },
     "error": {
       "heading": "Invoices did not load",
       "message": "Try again. If it keeps failing, check your connection."
@@ -358,21 +1049,134 @@
       "heading": "No invoices yet",
       "message": "Create the first invoice for a customer and it shows up here."
     },
-    "form": {
-      "title": "Create invoice",
-      "description": "Save it as a draft to finish later, or create it and send it to the customer.",
-      "customerSection": "Customer",
-      "billingSection": "Amount and dates",
-      "customerName": "Customer name",
-      "customerEmail": "Billing email",
-      "customerEmailHint": "The invoice is sent to this address.",
-      "amount": "Amount (USD)",
-      "issuedOn": "Issue date",
-      "dueOn": "Due date",
-      "dueOnHint": "Payment terms are 14 days by default.",
+    "paymentTerm": {
+      "dueOnReceipt": "Due on receipt",
+      "net7": "Net 7",
+      "net14": "Net 14",
+      "net30": "Net 30",
+      "net60": "Net 60",
+      "custom": "Custom date"
+    },
+    "paymentOption": {
+      "card": "Card",
+      "bankTransfer": "Bank transfer",
+      "directDebit": "Direct debit"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "discountPercent": "Discount ({{value}}%)",
+      "tax": "Tax",
+      "total": "Total"
+    },
+    "preview": {
+      "title": "Invoice",
+      "from": "From",
+      "billTo": "Bill to",
+      "taxId": "Tax ID {{taxId}}",
+      "customerPlaceholder": "Customer name",
+      "issuedOn": "Issued",
+      "dueOn": "Due",
+      "terms": "Terms",
+      "reference": "Reference",
+      "linesCaption": "Invoice items",
+      "description": "Description",
+      "descriptionPlaceholder": "Item description",
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "tax": "Tax",
+      "amount": "Amount",
+      "amountDue": "Amount due by {{date}}",
+      "payWith": "Pay with",
+      "notes": "Notes",
+      "bankAccount": "Bank account {{account}}",
+      "attention": "Attn. {{name}}"
+    },
+    "editor": {
+      "title": "New invoice",
+      "description": "Add the customer and the items. The preview on the right shows exactly what the customer receives.",
+      "preview": "Preview",
       "cancel": "Cancel",
       "saveDraft": "Save draft",
       "createAndSend": "Create and send",
+      "customer": {
+        "heading": "Customer",
+        "subheading": "Pick an existing customer or bill someone new",
+        "select": "Bill to",
+        "someoneElse": "Someone else (enter details)",
+        "name": "Customer name",
+        "email": "Billing email",
+        "emailHint": "The invoice is sent to this address.",
+        "fromCustomer": "Taken from the customer's profile."
+      },
+      "details": {
+        "heading": "Invoice details",
+        "subheading": "Numbering, dates and payment terms",
+        "number": "Invoice number",
+        "numberHint": "Assigned in sequence when you save.",
+        "reference": "Reference or PO number",
+        "referenceHint": "Optional. Shown on the invoice.",
+        "issuedOn": "Issue date",
+        "paymentTerm": "Payment terms",
+        "dueOn": "Due date",
+        "dueOnHint": "Set by the payment terms. Choose Custom date to pick one."
+      },
+      "lines": {
+        "heading": "Items",
+        "subheading": "What you are billing for",
+        "description": "Description",
+        "descriptionPlaceholder": "For example Growth plan, December",
+        "quantity": "Qty",
+        "unitPrice": "Unit price",
+        "taxRate": "Tax %",
+        "amount": "Amount",
+        "duplicate": "Duplicate item {{position}}",
+        "remove": "Remove item {{position}}",
+        "add": "Add item"
+      },
+      "catalog": {
+        "label": "Add an item from your catalog",
+        "placeholder": "Add from catalog…",
+        "plans": "Plans",
+        "addOns": "Add-ons",
+        "planItem": "{{name}} plan, {{detail}}",
+        "addOnItem": "{{name}}, {{detail}}",
+        "monthly": "monthly",
+        "yearly": "yearly",
+        "per": {
+          "seat": "per seat, monthly",
+          "workspace": "monthly"
+        },
+        "option": "{{item}} · {{price}}"
+      },
+      "discount": {
+        "label": "Discount",
+        "kind": "Discount type",
+        "percent": "%",
+        "amount": "$"
+      },
+      "payment": {
+        "heading": "Payment",
+        "subheading": "How the customer can pay and whether Revora follows up",
+        "methods": "Accepted payment methods",
+        "hint": {
+          "card": "Visa, Mastercard and Amex through the payment page.",
+          "bankTransfer": "Your bank details are printed on the invoice.",
+          "directDebit": "Collected from the customer's account on the due date."
+        },
+        "reminders": "Automatic reminders",
+        "remindersHint": "Email the customer 3 days before the due date and again when it is late."
+      },
+      "notes": {
+        "heading": "Notes",
+        "subheading": "Messages on the invoice and for your team",
+        "notes": "Note to the customer",
+        "notesHint": "Shown on the invoice.",
+        "footer": "Footer",
+        "footerHint": "Small print at the bottom, such as company registration details.",
+        "memo": "Internal memo",
+        "memoHint": "Only your team sees this. It is never sent."
+      },
       "errors": {
         "customerName": {
           "required": "Enter the customer's name.",
@@ -382,17 +1186,97 @@
           "required": "Enter a billing email.",
           "email": "Enter an email address such as billing@company.com."
         },
-        "amount": {
-          "required": "Enter the amount.",
-          "min": "Enter an amount greater than zero."
-        },
         "issuedOn": {
           "required": "Choose the issue date."
         },
         "dueOn": {
           "required": "Choose the due date.",
           "dateBefore": "The due date cannot be before the issue date."
+        },
+        "reference": {
+          "maxlength": "Keep the reference under 60 characters."
+        },
+        "description": {
+          "required": "Describe the item.",
+          "maxlength": "Keep the description under 200 characters."
+        },
+        "quantity": {
+          "required": "Enter a quantity.",
+          "min": "Enter a quantity greater than zero."
+        },
+        "unitPrice": {
+          "required": "Enter a price.",
+          "min": "The price cannot be negative."
+        },
+        "taxRate": {
+          "required": "Enter a tax rate, or 0.",
+          "min": "The tax rate cannot be negative.",
+          "max": "The tax rate cannot be over 100%."
+        },
+        "discountValue": {
+          "min": "The discount cannot be negative.",
+          "tooHigh": {
+            "percent": "The discount cannot be over 100%.",
+            "amount": "The discount cannot be more than the subtotal."
+          }
+        },
+        "paymentOptions": {
+          "required": "Choose at least one payment method."
+        },
+        "notes": {
+          "maxlength": "Keep the note under 1,000 characters."
+        },
+        "footer": {
+          "maxlength": "Keep the footer under 1,000 characters."
+        },
+        "memo": {
+          "maxlength": "Keep the memo under 1,000 characters."
         }
+      }
+    },
+    "detail": {
+      "title": "Invoice",
+      "back": "All invoices",
+      "print": "Print or save PDF",
+      "send": "Send invoice",
+      "sendReminder": "Send reminder",
+      "markPaid": "Mark as paid",
+      "aside": "Invoice summary and activity",
+      "notice": {
+        "draftSaved": "{{number}} was saved as a draft. Send it when it is ready.",
+        "sent": "{{number}} was sent to {{email}}.",
+        "reminded": "A payment reminder was sent to {{email}}.",
+        "paid": "{{number}} is marked as paid.",
+        "failed": "That did not work. Try again."
+      },
+      "summary": {
+        "heading": "Summary",
+        "due": "Amount due",
+        "paid": "Amount paid",
+        "status": "Status",
+        "dueOn": "Due date",
+        "billedTo": "Billed to",
+        "reminders": "Automatic reminders",
+        "on": "On",
+        "off": "Off"
+      },
+      "activity": {
+        "heading": "Activity",
+        "created": "Invoice created",
+        "sent": "Sent to {{email}}",
+        "overdue": "Payment became overdue",
+        "reminded": "Reminder sent to {{email}}",
+        "paid": "Payment received"
+      },
+      "memo": "Internal memo",
+      "memoHint": "Only your team sees this",
+      "error": {
+        "heading": "This invoice did not load",
+        "message": "Go back to the invoice list and try again."
+      },
+      "notFound": {
+        "heading": "Invoice not found",
+        "message": "It may have been removed, or the link is wrong."
       }
     }
   },
@@ -412,18 +1296,25 @@
     "range": {
       "label": "Period",
       "7d": "7 days",
+      "30d": "30 days",
       "12w": "12 weeks",
-      "12m": "12 months"
+      "12m": "12 months",
+      "short": {
+        "7d": "7d",
+        "30d": "30d",
+        "12w": "12w",
+        "12m": "12m"
+      }
     },
     "comparison": {
       "lastMonth": "from last month",
       "7d": "vs previous 7 days",
+      "30d": "vs previous 30 days",
       "12w": "vs previous 12 weeks",
       "12m": "vs previous 12 months"
     },
     "error": {
-      "heading": "Some dashboard data did not load",
-      "message": "The figures below may be incomplete. Try again, and if it keeps failing, check your connection."
+      "message": "Some dashboard data did not load, so the figures below may be incomplete."
     },
     "mrr": {
       "label": "Monthly recurring revenue"
@@ -439,35 +1330,19 @@
       "columnLabel": "{{period}}: new {{newMrr}}, expansion {{expansionMrr}}, churned {{churnedMrr}}",
       "period": {
         "7d": "{{date}}",
+        "30d": "{{date}}",
         "12w": "Week of {{date}}",
         "12m": "{{date}}"
-      }
-    },
-    "totals": {
-      "heading": "MRR movement"
-    },
-    "renewals": {
-      "heading": "Upcoming renewals",
-      "subheading": "Next 30 days",
-      "renewsOn": "Renews {{date}}",
-      "perMonth": "{{amount}}/mo",
-      "outlook": {
-        "likely": "Likely",
-        "atRisk": "At risk"
       },
-      "emptyHeading": "No renewals in the next 30 days",
-      "emptyMessage": "Subscriptions that renew soon show up here with their outlook."
+      "view": "Chart type",
+      "bars": "Bars",
+      "line": "Line",
+      "lineNote": "MRR at the end of each period"
     },
     "target": {
       "heading": "Quarterly new MRR target",
-      "progressLabel": "New MRR towards the quarterly target",
-      "reached": "{{share}} reached"
-    },
-    "outstanding": {
-      "heading": "Outstanding invoices",
-      "action": "Review invoices",
-      "awaiting": "{{count}} invoices awaiting payment",
-      "overdue": "{{count}} overdue, {{amount}} in total"
+      "period": "{{start}} – {{end}}",
+      "progressLabel": "New MRR towards the quarterly target"
     },
     "plans": {
       "heading": "Revenue by plan",
@@ -478,15 +1353,19 @@
       "heading": "Collection rate",
       "subheading": "Invoices issued in the last 30 days",
       "rateLabel": "Share of billed revenue collected",
-      "caption": "of billed revenue collected",
-      "note": "{{billed}} billed in the same period."
+      "caption": "collected",
+      "note": "{{billed}} billed in the same period.",
+      "outstanding": "outstanding"
     },
     "goals": {
       "heading": "Revenue goals",
       "arr": "Annual recurring revenue",
       "newCustomers": "New customers this quarter",
       "enterprise": "Enterprise customers",
-      "due": "Due {{date}}"
+      "due": "Due {{date}}",
+      "thisYear": "This year",
+      "longTerm": "Long term",
+      "action": "Details"
     },
     "payments": {
       "heading": "Recent payments",
@@ -496,7 +1375,33 @@
         "refunded": "Refunded"
       },
       "emptyHeading": "No payments yet",
-      "emptyMessage": "Payments appear here as soon as customers pay an invoice."
+      "emptyMessage": "Payments appear here as soon as customers pay an invoice.",
+      "name": "Name",
+      "amount": "Amount",
+      "action": "All invoices"
+    },
+    "tip": {
+      "title": "{{count}} invoices are overdue",
+      "message": "{{customers}} owe {{amount}} in total. A short reminder now usually gets them paid this week.",
+      "action": "Review overdue invoices",
+      "clearTitle": "No overdue invoices",
+      "clearMessage": "All {{count}} open invoices are within their payment terms.",
+      "clearAction": "Open invoices"
+    },
+    "aside": "Payouts and payments",
+    "payout": {
+      "heading": "Payout account",
+      "subheading": "Quick actions",
+      "manage": "Manage",
+      "primary": "Main account",
+      "nextPayout": "Next payout",
+      "actions": {
+        "invoice": "Invoice",
+        "customers": "Customers",
+        "export": "Export",
+        "revenue": "Revenue",
+        "plans": "Plans"
+      }
     }
   },
   "theme": {
@@ -522,6 +1427,8 @@
     "fields": "Fields",
     "selection": "Selection",
     "progress": "Progress",
+    "breakdowns": "Breakdowns",
+    "breakdownCaption": "Monthly recurring revenue by plan",
     "loading": "Loading",
     "trends": "Trends",
     "listRows": "List rows",
@@ -536,14 +1443,16 @@
       "primary": "Primary",
       "secondary": "Secondary",
       "ghost": "Ghost",
-      "danger": "Danger"
+      "danger": "Danger",
+      "contrast": "Contrast"
     },
     "tone": {
       "neutral": "Draft",
       "accent": "Trialing",
       "success": "Paid",
       "warning": "Pending",
-      "danger": "Overdue"
+      "danger": "Overdue",
+      "secondary": "Second series"
     },
     "panelHeading": "Monthly revenue target",
     "panelSubheading": "December 2026",
@@ -561,5 +1470,14 @@
     "emptyHeading": "No invoices yet",
     "emptyMessage": "Create the first invoice for a customer and it shows up here.",
     "emptyAction": "Create invoice"
+  },
+  "imageUpload": {
+    "hint": "PNG or JPG, up to {{megabytes}} MB.",
+    "remove": "Remove",
+    "errors": {
+      "type": "Choose a PNG or JPG image.",
+      "size": "Choose an image under {{megabytes}} MB.",
+      "read": "The image could not be read. Try another file."
+    }
   }
 }

@@ -1,0 +1,45 @@
+@let preferences = sessionStore.notifications();
+<div class="layout">
+  <div class="main">
+    @for (group of groups; track group.key) {
+      <app-panel
+        [heading]="'settings.notifications.groups.' + group.key + '.heading' | translate"
+        [subheading]="'settings.notifications.groups.' + group.key + '.subheading' | translate"
+      >
+        <div class="switch-list">
+          @for (event of group.events; track event) {
+            <label class="choice switch-row">
+              <span class="choice-text">
+                <span class="choice-label">{{ 'settings.notifications.events.' + event + '.label' | translate }}</span>
+                <span class="choice-hint">{{ 'settings.notifications.events.' + event + '.hint' | translate }}</span>
+              </span>
+              <input
+                appCheckbox
+                type="checkbox"
+                appearance="switch"
+                [checked]="preferences[event]"
+                (change)="toggle(event, !preferences[event])"
+              />
+            </label>
+          }
+        </div>
+      </app-panel>
+    }
+  </div>
+
+  <aside class="aside" [attr.aria-label]="'settings.notifications.aside' | translate">
+    <app-panel
+      [heading]="'settings.notifications.delivery.heading' | translate"
+      [subheading]="'settings.notifications.delivery.subheading' | translate"
+    >
+      <p class="recipient">
+        <span class="recipient-icon" aria-hidden="true"><svg lucideMail [size]="18"></svg></span>
+        <span class="recipient-email">{{ sessionStore.currentUser().email }}</span>
+      </p>
+      <p class="hint" role="status">
+        {{ (changed() ? 'settings.notifications.delivery.saved' : 'settings.notifications.delivery.autosave') | translate }}
+      </p>
+      <a appButton routerLink="../profile">{{ 'settings.notifications.delivery.action' | translate }}</a>
+    </app-panel>
+  </aside>
+</div>

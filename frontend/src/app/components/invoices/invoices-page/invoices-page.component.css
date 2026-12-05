@@ -1,5 +1,24 @@
 .number {
+  display: block;
+  color: var(--clr-accent);
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.row-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .number:hover {
+    text-decoration: underline;
+  }
+
+  .row-link:hover .amount {
+    color: var(--clr-accent);
+  }
 }
 
 .col-issued,
@@ -7,13 +26,13 @@
   display: none;
 }
 
-@container (min-width: 48rem) {
+@container (min-width: 40rem) {
   .col-due {
     display: table-cell;
   }
 }
 
-@container (min-width: 60rem) {
+@container (min-width: 54rem) {
   .col-issued {
     display: table-cell;
   }

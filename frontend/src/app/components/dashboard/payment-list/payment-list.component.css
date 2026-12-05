@@ -1,0 +1,30 @@
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: var(--space-3);
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-succeeded {
+  color: var(--clr-success);
+}
+
+.status-failed {
+  color: var(--clr-danger);
+}
+
+.status-refunded {
+  color: var(--clr-text-muted);
+}
+
+@container dashboard (width < 68rem) {
+  .rows > li:nth-child(n + 6) {
+    display: none;
+  }
+}

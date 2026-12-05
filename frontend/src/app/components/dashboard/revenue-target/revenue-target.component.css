@@ -1,18 +1,13 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.period {
-  color: var(--clr-text-muted);
-  font-size: var(--font-size-xs);
+  justify-content: flex-end;
+  gap: var(--space-2);
+  block-size: 100%;
 }
 
 .figures {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
   font-size: var(--font-size-sm);
@@ -20,18 +15,13 @@
 }
 
 .achieved {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
 }
 
-.share,
 .goal {
   color: var(--clr-text-muted);
 }
 
-.period-skeleton {
-  inline-size: 16ch;
-}
-
 .bar-skeleton {
-  block-size: var(--meter-height);
+  block-size: var(--bar-height-lg);
 }

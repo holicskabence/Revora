@@ -1,1 +1,5 @@
-<router-outlet />
+@if (appShown()) {
+  <router-outlet />
+} @else {
+  <app-splash (played)="introPlayed.set(true)" />
+}
