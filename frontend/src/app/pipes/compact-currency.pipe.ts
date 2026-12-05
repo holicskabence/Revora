@@ -19,6 +19,7 @@ export class CompactCurrencyPipe implements PipeTransform {
         style: 'currency',
         currency: this.currency,
         notation: 'compact',
+        minimumFractionDigits: 0,
         maximumFractionDigits,
       });
       this.formatters.set(maximumFractionDigits, formatter);
