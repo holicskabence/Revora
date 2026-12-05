@@ -1,0 +1,63 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+app-chart-frame {
+  flex: 1;
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  --waterfall-bar-width: min(var(--chart-bar-max-width), 60%);
+}
+
+.step {
+  position: relative;
+}
+
+.bar {
+  position: absolute;
+  inset-inline-start: calc((100% - var(--waterfall-bar-width)) / 2);
+  inline-size: var(--waterfall-bar-width);
+  border-radius: var(--radius-sm);
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    scale var(--duration-data) var(--ease-out) calc(var(--step-index) * var(--stagger-step));
+}
+
+@starting-style {
+  .bar {
+    scale: 1 0;
+  }
+}
+
+.amount {
+  position: absolute;
+  inset-inline: 0;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  white-space: nowrap;
+  translate: 0 calc(-100% - var(--space-1));
+}
+
+.connector {
+  position: absolute;
+  inset-inline-start: calc((100% + var(--waterfall-bar-width)) / 2);
+  inline-size: calc(100% - var(--waterfall-bar-width));
+  border-block-start: var(--hairline) dashed var(--clr-chart-axis);
+}
+
+@media (hover: hover) {
+  .steps:has(.step:hover) .step:not(:hover) .bar {
+    opacity: var(--opacity-dimmed);
+  }
+}

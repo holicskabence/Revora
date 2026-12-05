@@ -24,6 +24,12 @@ describe('CompactCurrencyPipe', () => {
     expect(formatted).toBe('$1.53M');
   });
 
+  it('transform_NoFractionDigits_RoundsToWholeUnits', () => {
+    const formatted = pipe.transform(58430, 0);
+
+    expect(formatted).toBe('$58K');
+  });
+
   it('transform_Negative_KeepsSign', () => {
     const formatted = pipe.transform(-500);
 

@@ -723,6 +723,23 @@
     "error": {
       "heading": "Revenue history did not load",
       "message": "Try again. If it keeps failing, check your connection."
+    },
+    "view": {
+      "label": "Chart view",
+      "trend": "Trend",
+      "movements": "Monthly changes"
+    },
+    "waterfall": {
+      "heading": "Year in MRR",
+      "subheading": "How the MRR you started the year with became today’s",
+      "label": "MRR change this year, step by step",
+      "steps": {
+        "opening": "Jan 1",
+        "newMrr": "New",
+        "expansionMrr": "Expansion",
+        "churnedMrr": "Churn",
+        "closing": "Today"
+      }
     }
   },
   "subscriptions": {

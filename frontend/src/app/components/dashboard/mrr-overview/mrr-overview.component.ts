@@ -7,6 +7,7 @@ import { DASHBOARD_RANGES, DashboardRange, MrrMovement, MrrMovementTotals } from
 import { LoadStatus } from '../../../models/load-status';
 import { buildMrrBridgeEndingAt } from '../../../utils/mrr-bridge';
 import { MrrTrendChartComponent } from '../../revenue/mrr-trend-chart/mrr-trend-chart.component';
+import { ChartLegendComponent } from '../../shared/chart-legend/chart-legend.component';
 import { SelectComponent } from '../../shared/select/select.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { MovementTotalsComponent } from '../movement-totals/movement-totals.component';
@@ -25,6 +26,7 @@ export type ChartView = (typeof CHART_VIEWS)[number];
     TranslatePipe,
     LucideChartColumn,
     LucideChartLine,
+    ChartLegendComponent,
     MovementTotalsComponent,
     MrrMovementChartComponent,
     MrrTrendChartComponent,

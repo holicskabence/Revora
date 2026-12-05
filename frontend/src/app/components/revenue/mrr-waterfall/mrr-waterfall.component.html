@@ -1,0 +1,24 @@
+<app-chart-frame [scale]="scale()" [xLabels]="xLabels()">
+  <ol class="steps" [attr.aria-label]="'revenue.waterfall.label' | translate">
+    @for (bar of bars(); track bar.key) {
+      <li class="step" [style.--step-index]="$index">
+        <span
+          class="bar"
+          [style.top.%]="bar.topPercent"
+          [style.height.%]="bar.heightPercent"
+          [style.background-color]="bar.color"
+          aria-hidden="true"
+        ></span>
+        <span class="amount" [style.top.%]="bar.topPercent" aria-hidden="true"
+          >{{ signs[bar.kind] }}{{ bar.value | compactCurrency: 0 }}</span
+        >
+        @if (bar.connectorPercent !== null) {
+          <span class="connector" [style.top.%]="bar.connectorPercent" aria-hidden="true"></span>
+        }
+        <span class="visually-hidden">
+          {{ bar.labelKey | translate }}: {{ signs[bar.kind] }}{{ bar.value | currency: undefined : 'symbol' : '1.0-0' }}
+        </span>
+      </li>
+    }
+  </ol>
+</app-chart-frame>

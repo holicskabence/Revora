@@ -1,8 +1,8 @@
-@if (movement(); as movement) {
+@if (points() !== null) {
   <app-chart-frame [scale]="scale()" [xLabels]="axisLabels()">
     <ol class="columns" [attr.aria-label]="'dashboard.chart.label' | translate" [style.--baseline]="baselinePercent() + '%'">
       @for (column of columns(); track column.key; let first = $first, last = $last) {
-        @let period = 'dashboard.chart.period.' + movement.range | translate: { date: column.periodLabel };
+        @let period = 'dashboard.chart.period.' + range() | translate: { date: column.periodLabel };
         <li class="column">
           <button
             class="hit"

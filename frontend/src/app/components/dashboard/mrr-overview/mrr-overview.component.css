@@ -101,18 +101,6 @@
   color: var(--clr-text-muted);
 }
 
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.swatch {
-  inline-size: var(--space-3);
-  block-size: var(--space-3);
-  border-radius: calc(var(--radius-sm) / 2);
-}
-
 app-mrr-movement-chart,
 app-mrr-trend-chart {
   flex: 1;

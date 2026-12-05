@@ -46,15 +46,12 @@
   </div>
 
   @if (view() === 'bars') {
-    <ul class="legend" [attr.aria-label]="'dashboard.chart.legend' | translate">
-      @for (item of series; track item.key) {
-        <li class="legend-item">
-          <span class="swatch" [style.background]="item.color"></span>
-          {{ item.labelKey | translate }}
-        </li>
-      }
-    </ul>
-    <app-mrr-movement-chart [movement]="movement()" [class.refreshing]="movementStatus() === 'loading' && movement() !== null" />
+    <ul appChartLegend class="legend" [items]="series" [attr.aria-label]="'dashboard.chart.legend' | translate"></ul>
+    <app-mrr-movement-chart
+      [points]="movement()?.points ?? null"
+      [range]="movement()?.range ?? range()"
+      [class.refreshing]="movementStatus() === 'loading' && movement() !== null"
+    />
   } @else {
     <p class="legend line-note">{{ 'dashboard.chart.lineNote' | translate }}</p>
     @if (movement(); as movement) {

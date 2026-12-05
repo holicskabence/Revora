@@ -1,7 +1,7 @@
 import { formatDate } from '@angular/common';
 import { Component, DEFAULT_CURRENCY_CODE, LOCALE_ID, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { DashboardRange, MrrMovement, MrrMovementPoint } from '../../../models/dashboard';
+import { DashboardRange, MrrMovementPoint } from '../../../models/dashboard';
 import { LinearScale, buildLinearScale, positionPercent } from '../../../utils/chart-scale';
 import { formatWholeCurrency } from '../../../utils/currency-format';
 import { ChartFrameComponent } from '../../shared/chart-frame/chart-frame.component';
@@ -35,26 +35,28 @@ interface ChartColumn {
   styleUrl: './mrr-movement-chart.component.css',
 })
 export class MrrMovementChartComponent {
-  readonly movement = input.required<MrrMovement | null>();
+  readonly points = input.required<readonly MrrMovementPoint[] | null>();
+  readonly range = input.required<DashboardRange>();
 
   private readonly locale = inject(LOCALE_ID);
   private readonly currencyCode = inject(DEFAULT_CURRENCY_CODE);
 
   protected readonly series = MRR_SERIES;
   protected readonly scale = computed(() => {
-    const points = this.movement()?.points ?? [];
+    const points = this.points() ?? [];
     const highest = Math.max(0, ...points.map(point => point.newMrr + point.expansionMrr));
     const lowest = Math.min(0, ...points.map(point => -point.churnedMrr));
     return buildLinearScale(lowest, highest);
   });
   protected readonly baselinePercent = computed(() => positionPercent(0, this.scale()));
   protected readonly axisLabels = computed(() => {
-    const movement = this.movement();
-    return movement ? movement.points.map(point => formatDate(point.periodStart, AXIS_DATE_FORMATS[movement.range], this.locale)) : [];
+    const format = AXIS_DATE_FORMATS[this.range()];
+    return (this.points() ?? []).map(point => formatDate(point.periodStart, format, this.locale));
   });
   protected readonly columns = computed(() => {
-    const movement = this.movement();
-    return movement ? movement.points.map(point => this.toColumn(point, movement.range, this.scale())) : [];
+    const range = this.range();
+    const scale = this.scale();
+    return (this.points() ?? []).map(point => this.toColumn(point, range, scale));
   });
 
   private toColumn(point: MrrMovementPoint, range: DashboardRange, scale: LinearScale): ChartColumn {
