@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { PayoutAccount, Renewal } from '../../../models/dashboard';
 import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
+import { TiltDirective } from '../../shared/tilt/tilt.directive';
 
 interface QuickAction {
   readonly labelKey: string;
@@ -23,7 +24,7 @@ const QUICK_ACTIONS: readonly QuickAction[] = [
 
 @Component({
   selector: 'app-payout-account',
-  imports: [DatePipe, RouterLink, TranslatePipe, LucideDynamicIcon, AvatarComponent, SkeletonComponent],
+  imports: [DatePipe, RouterLink, TranslatePipe, LucideDynamicIcon, AvatarComponent, SkeletonComponent, TiltDirective],
   templateUrl: './payout-account.component.html',
   styleUrl: './payout-account.component.css',
 })

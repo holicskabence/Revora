@@ -1,17 +1,32 @@
 @if (account(); as account) {
   <div class="account">
-    <div class="card">
-      <div class="card-row">
-        <span>{{ 'dashboard.payout.primary' | translate }}</span>
-        <span class="card-currency">{{ account.currency }}</span>
-      </div>
-      <span class="chip" aria-hidden="true"></span>
-      <div class="card-bottom">
-        <span class="card-number">•••• •••• •••• {{ account.last4 }}</span>
+    <div class="card-stage" appTilt>
+      <div class="card">
         <div class="card-row">
-          <span>{{ account.holder }}</span>
-          <span>{{ 'dashboard.payout.nextPayout' | translate: { date: (account.nextPayoutOn | date: 'MMM d') } }}</span>
+          <span class="card-name">{{ 'dashboard.payout.primary' | translate }}</span>
+          <span class="card-currency">{{ account.currency }}</span>
         </div>
+        <div class="card-row card-row-start" aria-hidden="true">
+          <span class="chip">
+            <svg viewBox="0 0 32 24">
+              <path d="M0 8h10M0 16h10M22 8h10M22 16h10M10 0v24M22 0v24M10 12h12" />
+            </svg>
+          </span>
+          <svg class="contactless" viewBox="0 0 24 24">
+            <path d="M7 9a4.5 4.5 0 0 1 0 6M11 7a8 8 0 0 1 0 10M15 5a11.5 11.5 0 0 1 0 14" />
+          </svg>
+        </div>
+        <span class="card-number">•••• •••• •••• {{ account.last4 }}</span>
+        <dl class="card-row card-fields">
+          <div>
+            <dt>{{ 'dashboard.payout.holder' | translate }}</dt>
+            <dd>{{ account.holder }}</dd>
+          </div>
+          <div class="card-field-end">
+            <dt>{{ 'dashboard.payout.nextPayout' | translate }}</dt>
+            <dd>{{ account.nextPayoutOn | date: 'MMM d' }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
     <p class="reserve">

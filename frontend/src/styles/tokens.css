@@ -100,6 +100,15 @@
   --clr-brand-to: var(--accent-700);
   --clr-on-brand: white;
   --clr-on-card: white;
+  --clr-on-card-muted: oklch(100% 0 0 / 72%);
+  --clr-card-deep: light-dark(var(--accent-700), var(--accent-950));
+  --card-glow: oklch(100% 0 0 / 18%);
+  --card-line: oklch(100% 0 0 / 6%);
+  --card-shine: oklch(100% 0 0 / 22%);
+  --card-chip: oklch(76% 0.1 80);
+  --card-chip-light: oklch(90% 0.07 90);
+  --card-chip-line: oklch(52% 0.08 70 / 70%);
+  --card-emboss: 0 1px 0 oklch(0% 0 0 / 30%), 0 -1px 0 oklch(100% 0 0 / 12%);
 
   --hatch-image: repeating-linear-gradient(-45deg, transparent 0 0.3rem, var(--clr-hatch) 0.3rem 0.4rem);
 
@@ -111,6 +120,7 @@
   --shadow-control: 0 1px 2px var(--shadow-color-soft);
   --shadow-panel: 0 1px 3px var(--shadow-color-soft), 0 12px 32px -12px var(--shadow-color-soft);
   --shadow-inset: inset 0 1px 2px var(--shadow-color);
+  --shadow-card: 0 2px 4px var(--shadow-color-soft), 0 16px 28px -14px oklch(35% 0.15 275 / 55%);
   --gauge-shade: oklch(0% 0 0 / 22%);
   --sheen-image: linear-gradient(to bottom, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 0%));
 
@@ -190,6 +200,8 @@
   --card-max-height: 12rem;
   --card-chip-width: 2rem;
   --card-chip-height: 1.5rem;
+  --card-perspective: 50rem;
+  --card-letter-spacing: 0.12em;
   --count-size: 1.5rem;
   --aside-width: 22rem;
   --invoice-preview-width: 30rem;

@@ -1343,7 +1343,7 @@
       "manage": "Manage",
       "primary": "Main account",
       "reserve": "Reserve account",
-      "nextPayout": "Next payout {{date}}",
+      "nextPayout": "Next payout",
       "renewing": "Renewing soon",
       "renewalLabel": "{{customer}} renews {{date}}",
       "actions": {
@@ -1352,7 +1352,8 @@
         "export": "Export",
         "revenue": "Revenue",
         "plans": "Plans"
-      }
+      },
+      "holder": "Account holder"
     }
   },
   "theme": {
