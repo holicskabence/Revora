@@ -228,7 +228,6 @@
   </div>
 
   <aside class="aside" [attr.aria-label]="'invoices.editor.preview' | translate">
-    <p class="preview-label">{{ 'invoices.editor.preview' | translate }}</p>
     <app-invoice-preview [invoice]="preview()" [company]="company()" />
     <div class="actions">
       <a appButton variant="ghost" routerLink="/invoices">{{ 'invoices.editor.cancel' | translate }}</a>

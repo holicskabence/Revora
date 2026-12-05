@@ -55,14 +55,6 @@
   max-inline-size: var(--aside-width);
 }
 
-.preview-label {
-  color: var(--clr-text-muted);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
-}
-
 .actions {
   display: flex;
   flex-direction: column-reverse;
