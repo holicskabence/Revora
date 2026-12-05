@@ -112,37 +112,39 @@
   </tbody>
 </table>
 
-<div class="summary">
-  <app-invoice-totals class="totals" [totals]="totals()" [discount]="doc.discount" />
-  <p class="amount-due">
-    <span class="amount-due-label">{{ 'invoices.preview.amountDue' | translate: { date: (doc.dueOn | date: 'mediumDate') } }}</span>
-    <span class="amount-due-value">{{ totals().total | currency }}</span>
-  </p>
-</div>
-
-@if (doc.paymentOptions.length > 0 || doc.notes) {
-  <div class="notes">
-    @if (doc.paymentOptions.length > 0) {
-      <section>
-        <h3 class="label">{{ 'invoices.preview.payWith' | translate }}</h3>
-        <p>
-          @for (option of doc.paymentOptions; track option) {
-            {{ 'invoices.paymentOption.' + option | translate }}{{ $last ? '' : ', ' }}
-          }
-        </p>
-        @if (doc.paymentOptions.includes('bankTransfer')) {
-          <p class="bank">{{ 'invoices.preview.bankAccount' | translate: { account: from.bankAccount } }}</p>
-        }
-      </section>
-    }
-    @if (doc.notes) {
-      <section>
-        <h3 class="label">{{ 'invoices.preview.notes' | translate }}</h3>
-        <p class="note-text">{{ doc.notes }}</p>
-      </section>
-    }
+<div class="closing">
+  <div class="summary">
+    <app-invoice-totals class="totals" [totals]="totals()" [discount]="doc.discount" />
+    <p class="amount-due">
+      <span class="amount-due-label">{{ 'invoices.preview.amountDue' | translate: { date: (doc.dueOn | date: 'mediumDate') } }}</span>
+      <span class="amount-due-value">{{ totals().total | currency }}</span>
+    </p>
   </div>
-}
+
+  @if (doc.paymentOptions.length > 0 || doc.notes) {
+    <div class="notes">
+      @if (doc.paymentOptions.length > 0) {
+        <section>
+          <h3 class="label">{{ 'invoices.preview.payWith' | translate }}</h3>
+          <p>
+            @for (option of doc.paymentOptions; track option) {
+              {{ 'invoices.paymentOption.' + option | translate }}{{ $last ? '' : ', ' }}
+            }
+          </p>
+          @if (doc.paymentOptions.includes('bankTransfer')) {
+            <p class="bank">{{ 'invoices.preview.bankAccount' | translate: { account: from.bankAccount } }}</p>
+          }
+        </section>
+      }
+      @if (doc.notes) {
+        <section>
+          <h3 class="label">{{ 'invoices.preview.notes' | translate }}</h3>
+          <p class="note-text">{{ doc.notes }}</p>
+        </section>
+      }
+    </div>
+  }
+</div>
 
 @if (doc.footer) {
   <footer class="footer">{{ doc.footer }}</footer>
