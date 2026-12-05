@@ -1,5 +1,5 @@
 import { CurrencyPipe, PercentPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CollectionSummary } from '../../../models/dashboard';
 import { GaugeGeometry, buildGaugePieces } from '../../../utils/gauge-geometry';
@@ -11,6 +11,8 @@ const SEGMENT_COLORS = ['var(--clr-gauge-1)', 'var(--clr-gauge-2)', 'var(--clr-g
 const INACTIVE_COLOR = 'var(--clr-chart-inactive)';
 
 let nextInstanceId = 0;
+
+type GaugeRegion = 'collected' | 'outstanding';
 
 @Component({
   selector: 'app-collection-gauge',
@@ -36,4 +38,13 @@ export class CollectionGaugeComponent {
     }));
     return [...pieces.filter(piece => !piece.filled), ...pieces.filter(piece => piece.filled)];
   });
+  protected readonly outstanding = computed(() => {
+    const collection = this.collection();
+    return collection ? Math.max(0, collection.billed - collection.collected) : 0;
+  });
+  protected readonly activeRegion = signal<GaugeRegion | null>(null);
+
+  protected regionOf(filled: boolean): GaugeRegion {
+    return filled ? 'collected' : 'outstanding';
+  }
 }

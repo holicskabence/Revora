@@ -1,3 +1,4 @@
+import { PercentPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 
 export const PROGRESS_TONES = ['accent', 'secondary', 'warning', 'danger'] as const;
@@ -10,7 +11,11 @@ const PERCENT = 100;
 
 @Component({
   selector: 'app-progress-bar',
-  template: '<span class="fill" [style.--progress]="percent()"></span>',
+  imports: [PercentPipe],
+  template: `
+    <span class="fill"></span>
+    <span class="readout" aria-hidden="true">{{ percent() / 100 | percent }}</span>
+  `,
   styleUrl: './progress-bar.component.css',
   host: {
     role: 'progressbar',
@@ -19,6 +24,7 @@ const PERCENT = 100;
     '[attr.aria-valuenow]': 'value()',
     '[attr.aria-label]': 'label()',
     '[class]': '"tone-" + tone() + " size-" + size()',
+    '[style.--progress]': 'percent()',
   },
 })
 export class ProgressBarComponent {

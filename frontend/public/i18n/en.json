@@ -1303,7 +1303,8 @@
       "subheading": "Invoices issued in the last 30 days",
       "rateLabel": "Share of billed revenue collected",
       "caption": "collected",
-      "note": "{{billed}} billed in the same period."
+      "note": "{{billed}} billed in the same period.",
+      "outstanding": "outstanding"
     },
     "goals": {
       "heading": "Revenue goals",

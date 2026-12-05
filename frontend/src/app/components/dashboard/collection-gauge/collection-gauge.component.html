@@ -47,21 +47,43 @@
         </filter>
       </defs>
       @for (piece of pieces(); track piece.key) {
+        @let dimmed = activeRegion() !== null && activeRegion() !== regionOf(piece.filled);
         <path
           class="piece"
+          [class.dimmed]="dimmed"
           [attr.d]="piece.path"
+          (pointerenter)="activeRegion.set(regionOf(piece.filled))"
+          (pointerleave)="activeRegion.set(null)"
           [attr.filter]="'url(#' + (piece.filled ? raisedId : insetId) + ')'"
           [style.color]="piece.color"
           [style.--piece-index]="piece.segmentIndex"
         />
         @if (piece.filled) {
-          <path class="hatch" [attr.d]="piece.path" [attr.fill]="'url(#' + patternId + ')'" [style.--piece-index]="piece.segmentIndex" />
+          <path
+            class="hatch"
+            [class.dimmed]="dimmed"
+            [attr.d]="piece.path"
+            [attr.fill]="'url(#' + patternId + ')'"
+            [style.--piece-index]="piece.segmentIndex"
+          />
         }
       }
     </svg>
     <div class="readout">
-      <span class="rate">{{ rate() | percent }}</span>
-      <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+      @switch (activeRegion()) {
+        @case ('collected') {
+          <span class="rate">{{ collection.collected | currency: undefined : 'symbol' : '1.0-0' }}</span>
+          <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+        }
+        @case ('outstanding') {
+          <span class="rate">{{ outstanding() | currency: undefined : 'symbol' : '1.0-0' }}</span>
+          <span class="caption">{{ 'dashboard.collection.outstanding' | translate }}</span>
+        }
+        @default {
+          <span class="rate">{{ rate() | percent }}</span>
+          <span class="caption">{{ 'dashboard.collection.caption' | translate }}</span>
+        }
+      }
     </div>
   </div>
   <p class="note">

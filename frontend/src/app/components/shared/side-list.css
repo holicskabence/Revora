@@ -5,7 +5,19 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  margin: calc(var(--space-2) * -1);
+}
+
+.rows > li {
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: var(--transition-colors);
+}
+
+@media (hover: hover) {
+  .rows > li:hover {
+    background: var(--clr-surface-muted);
+  }
 }
 
 .amount {

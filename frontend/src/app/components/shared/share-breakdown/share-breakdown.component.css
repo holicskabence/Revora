@@ -33,7 +33,9 @@
 .part {
   flex-grow: var(--share);
   flex-basis: 0;
-  transition: flex-grow var(--duration-data) var(--ease-out);
+  transition:
+    flex-grow var(--duration-data) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
   border-radius: var(--radius-sm);
   background-image: var(--hatch-image);
 }
@@ -50,6 +52,14 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-2) var(--space-3);
+}
+
+.legend-row {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.dimmed {
+  opacity: var(--opacity-dimmed);
 }
 
 .swatch {

@@ -1,26 +1,41 @@
 @if (segments() !== null) {
+  @let active = activePart();
   <div class="summary">
     <p class="total">
       @if (unit() === 'currency') {
-        {{ total() | currency: undefined : 'symbol' : '1.0-0' }}
+        {{ active?.value ?? total() | currency: undefined : 'symbol' : '1.0-0' }}
       } @else {
-        {{ total() | number }}
+        {{ active?.value ?? total() | number }}
       }
     </p>
-    @if (caption()) {
+    @if (active) {
+      <p class="caption">{{ active.labelKey | translate }} · {{ active.share | percent }}</p>
+    } @else if (caption()) {
       <p class="caption">{{ caption() }}</p>
     }
   </div>
   <div class="bar" role="img" [attr.aria-label]="barLabel()">
     @for (part of parts(); track part.key) {
       @if (part.share > 0) {
-        <span class="part" [style.--share]="part.share" [style.background-color]="part.color"></span>
+        <span
+          class="part"
+          [class.dimmed]="active !== null && active.key !== part.key"
+          [style.--share]="part.share"
+          [style.background-color]="part.color"
+          (pointerenter)="activeKey.set(part.key)"
+          (pointerleave)="activeKey.set(null)"
+        ></span>
       }
     }
   </div>
   <ul class="legend">
     @for (part of parts(); track part.key) {
-      <li class="legend-row">
+      <li
+        class="legend-row"
+        [class.dimmed]="active !== null && active.key !== part.key"
+        (pointerenter)="activeKey.set(part.key)"
+        (pointerleave)="activeKey.set(null)"
+      >
         <span class="swatch" [style.background]="part.color"></span>
         <span class="name">{{ part.labelKey | translate }}</span>
         <span class="value">

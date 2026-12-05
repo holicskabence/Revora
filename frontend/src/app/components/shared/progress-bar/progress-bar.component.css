@@ -1,7 +1,7 @@
 :host {
+  position: relative;
   display: block;
   block-size: var(--meter-height);
-  overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--clr-chart-inactive);
   box-shadow: var(--shadow-inset);
@@ -37,5 +37,33 @@
 @starting-style {
   .fill {
     inline-size: 0;
+  }
+}
+
+.readout {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1));
+  inset-inline-start: calc(var(--progress) * 1%);
+  z-index: var(--z-sticky);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--clr-contrast);
+  color: var(--clr-on-contrast);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% var(--enter-offset);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  :host(:hover) .readout {
+    opacity: 1;
+    translate: -50% 0;
   }
 }

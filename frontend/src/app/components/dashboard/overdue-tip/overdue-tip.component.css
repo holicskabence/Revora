@@ -53,6 +53,7 @@
 .tile {
   block-size: var(--mosaic-tile);
   border-radius: var(--radius-sm);
+  transition: scale var(--duration-fast) var(--ease-out);
 }
 
 .tile-strong,
@@ -88,6 +89,10 @@
 }
 
 @media (hover: hover) {
+  .tile:hover {
+    scale: var(--hover-scale);
+  }
+
   .link:hover {
     color: var(--clr-accent);
   }

@@ -1,5 +1,5 @@
 import { CurrencyPipe, DecimalPipe, PercentPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 
@@ -30,4 +30,6 @@ export class ShareBreakdownComponent {
     const total = this.total();
     return (this.segments() ?? []).map(segment => ({ ...segment, share: total > 0 ? segment.value / total : 0 }));
   });
+  protected readonly activeKey = signal<string | null>(null);
+  protected readonly activePart = computed(() => this.parts().find(part => part.key === this.activeKey()) ?? null);
 }
