@@ -18,8 +18,20 @@
 </search>
 
 <div class="actions">
-  <button appIconButton class="drop-in" type="button" variant="surface" [label]="'topbar.notifications' | translate">
-    <svg lucideBell [size]="20" aria-hidden="true"></svg>
+  <button
+    appIconButton
+    class="drop-in"
+    type="button"
+    variant="surface"
+    [label]="'topbar.darkMode' | translate"
+    [attr.aria-pressed]="themeStore.isDark()"
+    (click)="themeStore.toggleDark()"
+  >
+    @if (themeStore.isDark()) {
+      <svg lucideSun [size]="20" aria-hidden="true"></svg>
+    } @else {
+      <svg lucideMoon [size]="20" aria-hidden="true"></svg>
+    }
   </button>
   <a appIconButton variant="surface" class="settings-link drop-in" routerLink="/settings" [label]="'nav.settings' | translate">
     <svg lucideSettings [size]="20" aria-hidden="true"></svg>

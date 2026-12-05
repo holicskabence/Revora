@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideBell, LucideFilePlus, LucideMenu, LucideSearch, LucideSettings } from '@lucide/angular';
+import { LucideFilePlus, LucideMenu, LucideMoon, LucideSearch, LucideSettings, LucideSun } from '@lucide/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LayoutStoreService } from '../../../services/layout-store.service';
 import { SessionStoreService } from '../../../services/session-store.service';
+import { ThemeStoreService } from '../../../services/theme-store.service';
 import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { IconButtonComponent } from '../../shared/icon-button/icon-button.component';
 
@@ -12,11 +13,12 @@ import { IconButtonComponent } from '../../shared/icon-button/icon-button.compon
   imports: [
     RouterLink,
     TranslatePipe,
-    LucideBell,
     LucideFilePlus,
     LucideMenu,
+    LucideMoon,
     LucideSearch,
     LucideSettings,
+    LucideSun,
     AvatarComponent,
     IconButtonComponent,
   ],
@@ -26,4 +28,5 @@ import { IconButtonComponent } from '../../shared/icon-button/icon-button.compon
 export class TopbarComponent {
   protected readonly layoutStore = inject(LayoutStoreService);
   protected readonly sessionStore = inject(SessionStoreService);
+  protected readonly themeStore = inject(ThemeStoreService);
 }

@@ -30,7 +30,7 @@
   "topbar": {
     "searchLabel": "Search customers and invoices",
     "searchPlaceholder": "Search customers and invoices",
-    "notifications": "Notifications",
+    "darkMode": "Dark mode",
     "profile": "Profile settings for {{name}}"
   },
   "notFound": {
