@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { InvoiceStatus } from '../../../models/invoice';
 import { BadgeComponent, BadgeTone } from '../../shared/badge/badge.component';
 
-const STATUS_TONES: Readonly<Record<InvoiceStatus, BadgeTone>> = {
+export const INVOICE_STATUS_TONES: Readonly<Record<InvoiceStatus, BadgeTone>> = {
   draft: 'neutral',
   pending: 'warning',
   paid: 'success',
@@ -18,5 +18,5 @@ const STATUS_TONES: Readonly<Record<InvoiceStatus, BadgeTone>> = {
 export class InvoiceStatusBadgeComponent {
   readonly status = input.required<InvoiceStatus>();
 
-  protected readonly tone = computed(() => STATUS_TONES[this.status()]);
+  protected readonly tone = computed(() => INVOICE_STATUS_TONES[this.status()]);
 }

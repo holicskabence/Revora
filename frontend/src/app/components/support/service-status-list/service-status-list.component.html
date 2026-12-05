@@ -9,7 +9,7 @@
   <ul class="rows">
     @for (service of serviceList; track service.id) {
       <li class="service">
-        <span class="dot" [class]="'tone-' + stateTones[service.state]" aria-hidden="true"></span>
+        <app-status-dot [tone]="stateTones[service.state]" />
         <div class="text">
           <span class="name">{{ 'support.status.services.' + service.id | translate }}</span>
           <span class="secondary">

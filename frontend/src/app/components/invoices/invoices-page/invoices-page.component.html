@@ -29,6 +29,7 @@
       [searchExample]="'invoices.filters.searchExample' | translate"
       [filterLabel]="'invoices.filters.status' | translate"
       [options]="statusOptions()"
+      [tones]="statusTones"
       [query]="invoiceStore.query()"
       (queryChange)="invoiceStore.setQuery($event)"
       [filter]="invoiceStore.statusFilter()"

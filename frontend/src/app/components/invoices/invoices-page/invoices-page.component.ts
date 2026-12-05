@@ -21,7 +21,7 @@ import { BreakdownSegment, ShareBreakdownComponent } from '../../shared/share-br
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TableComponent } from '../../shared/table/table.component';
 import { DueSoonListComponent } from '../due-soon-list/due-soon-list.component';
-import { InvoiceStatusBadgeComponent } from '../invoice-status-badge/invoice-status-badge.component';
+import { INVOICE_STATUS_TONES, InvoiceStatusBadgeComponent } from '../invoice-status-badge/invoice-status-badge.component';
 
 const SKELETON_ROWS = [1, 2, 3, 4, 5];
 const AGING_COLORS: Readonly<Record<AgingBucket, string>> = {
@@ -63,6 +63,7 @@ const AGING_COLORS: Readonly<Record<AgingBucket, string>> = {
 export class InvoicesPageComponent implements OnInit {
   protected readonly invoiceStore = inject(InvoiceStoreService);
   protected readonly skeletonRows = SKELETON_ROWS;
+  protected readonly statusTones = INVOICE_STATUS_TONES;
   protected readonly statusOptions = computed(() =>
     buildFilterOptions(INVOICE_STATUSES, this.invoiceStore.statusCounts(), 'invoices.filters.option'),
   );

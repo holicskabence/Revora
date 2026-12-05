@@ -4,26 +4,6 @@
   gap: var(--space-3);
 }
 
-.dot {
-  flex-shrink: 0;
-  inline-size: var(--space-2);
-  block-size: var(--space-2);
-  border-radius: var(--radius-full);
-  background: var(--clr-text-muted);
-}
-
-.dot.tone-success {
-  background: var(--clr-success);
-}
-
-.dot.tone-warning {
-  background: var(--clr-warning);
-}
-
-.dot.tone-danger {
-  background: var(--clr-danger);
-}
-
 .text {
   display: flex;
   flex: 1;

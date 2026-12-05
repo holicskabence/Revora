@@ -32,6 +32,7 @@
       [searchExample]="'customers.filters.searchExample' | translate"
       [filterLabel]="'customers.filters.health' | translate"
       [options]="healthOptions()"
+      [tones]="healthTones"
       [query]="customerStore.query()"
       (queryChange)="customerStore.setQuery($event)"
       [filter]="customerStore.healthFilter()"

@@ -21,7 +21,7 @@ import { PlanRevenueComponent } from '../../shared/plan-revenue/plan-revenue.com
 import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TableComponent } from '../../shared/table/table.component';
 import { RenewalListComponent } from '../renewal-list/renewal-list.component';
-import { SubscriptionStateBadgeComponent } from '../subscription-state-badge/subscription-state-badge.component';
+import { SUBSCRIPTION_STATE_TONES, SubscriptionStateBadgeComponent } from '../subscription-state-badge/subscription-state-badge.component';
 
 const SKELETON_ROWS = [1, 2, 3, 4, 5];
 const RENEWAL_LIST_LIMIT = 6;
@@ -58,6 +58,7 @@ export class SubscriptionsPageComponent implements OnInit {
   protected readonly subscriptionStore = inject(SubscriptionStoreService);
   protected readonly skeletonRows = SKELETON_ROWS;
   protected readonly planColors = PLAN_COLORS;
+  protected readonly stateTones = SUBSCRIPTION_STATE_TONES;
   protected readonly stateOptions = computed(() =>
     buildFilterOptions(SUBSCRIPTION_STATES, this.subscriptionStore.stateCounts(), 'subscriptions.filters.option'),
   );

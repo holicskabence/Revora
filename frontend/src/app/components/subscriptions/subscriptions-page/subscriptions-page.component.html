@@ -27,6 +27,7 @@
       [searchExample]="'subscriptions.filters.searchExample' | translate"
       [filterLabel]="'subscriptions.filters.state' | translate"
       [options]="stateOptions()"
+      [tones]="stateTones"
       [query]="subscriptionStore.query()"
       (queryChange)="subscriptionStore.setQuery($event)"
       [filter]="subscriptionStore.stateFilter()"

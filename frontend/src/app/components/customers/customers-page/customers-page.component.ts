@@ -21,7 +21,7 @@ import { SkeletonComponent } from '../../shared/skeleton/skeleton.component';
 import { TableComponent } from '../../shared/table/table.component';
 import { TrendComponent } from '../../shared/trend/trend.component';
 import { AttentionListComponent } from '../attention-list/attention-list.component';
-import { CustomerHealthBadgeComponent } from '../customer-health-badge/customer-health-badge.component';
+import { CUSTOMER_HEALTH_TONES, CustomerHealthBadgeComponent } from '../customer-health-badge/customer-health-badge.component';
 
 const SKELETON_ROWS = [1, 2, 3, 4, 5];
 const HEALTH_COLORS: Readonly<Record<CustomerHealth, string>> = {
@@ -62,6 +62,7 @@ const HEALTH_COLORS: Readonly<Record<CustomerHealth, string>> = {
 export class CustomersPageComponent implements OnInit {
   protected readonly customerStore = inject(CustomerStoreService);
   protected readonly skeletonRows = SKELETON_ROWS;
+  protected readonly healthTones = CUSTOMER_HEALTH_TONES;
   protected readonly healthOptions = computed(() =>
     buildFilterOptions(CUSTOMER_HEALTHS, this.customerStore.healthCounts(), 'customers.filters.option'),
   );
