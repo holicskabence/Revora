@@ -70,6 +70,13 @@
   z-index: 1;
 }
 
+:root[data-intro]::view-transition-old(brand-mark),
+:root[data-intro]::view-transition-new(brand-mark),
+:root[data-intro]::view-transition-old(brand-name),
+:root[data-intro]::view-transition-new(brand-name) {
+  animation-duration: var(--duration-slow);
+}
+
 ::view-transition-old(app-canvas) {
   block-size: 100%;
 }
