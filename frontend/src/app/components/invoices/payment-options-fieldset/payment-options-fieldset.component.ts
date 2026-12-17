@@ -20,10 +20,10 @@ import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
           </span>
         </label>
       }
-      @if (error(); as errorKey) {
-        <p class="error" role="alert" [id]="errorId()">{{ errorKey | translate }}</p>
-      }
     </fieldset>
+    @if (error(); as errorKey) {
+      <p class="error" role="alert" [id]="errorId()">{{ errorKey | translate }}</p>
+    }
   `,
   styleUrls: ['../../shared/choice-list.css', './payment-options-fieldset.component.css'],
 })
