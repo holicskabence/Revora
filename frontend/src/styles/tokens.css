@@ -125,7 +125,7 @@
   --gauge-shade: oklch(0% 0 0 / 22%);
   --sheen-image: linear-gradient(to bottom, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 0%));
 
-  --font-size-root: clamp(100%, 62.5% + 0.4167vw, 137.5%);
+  --font-size-root: clamp(100%, 81.25% + 0.2083vw, 112.5%);
   --font-sans: 'Manrope Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-size-xs: 0.75rem;
