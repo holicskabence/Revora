@@ -76,16 +76,6 @@
   background: var(--clr-surface-muted);
 }
 
-.nav-item.active:not(.sub-item)::before {
-  position: absolute;
-  inset-block: var(--space-3);
-  inset-inline-start: calc(-1 * var(--space-3));
-  inline-size: var(--nav-marker-width);
-  border-radius: var(--radius-full);
-  background: var(--clr-contrast);
-  content: '';
-}
-
 .nav-icon {
   flex-shrink: 0;
 }
