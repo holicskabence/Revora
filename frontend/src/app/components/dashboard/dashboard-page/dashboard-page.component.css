@@ -37,7 +37,7 @@
   }
 }
 
-@container main (min-width: 48rem) {
+@container main (min-width: 45rem) {
   .area-plans,
   .area-collection,
   .area-goals {
@@ -54,10 +54,6 @@
 @container dashboard (min-width: 68rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr) var(--aside-width);
-  }
-
-  .main-grid {
-    grid-template-rows: 1fr auto auto;
   }
 
   .aside {

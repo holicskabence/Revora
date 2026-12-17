@@ -28,3 +28,22 @@
     display: none;
   }
 }
+
+@container dashboard (min-width: 68rem) {
+  :host {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .rows {
+    flex: 1;
+    flex-wrap: wrap;
+    overflow: hidden;
+    contain: size;
+  }
+
+  .rows > li {
+    inline-size: 100%;
+  }
+}

@@ -1,4 +1,6 @@
 :host {
+  --chart-height: var(--chart-height-compact);
+
   display: grid;
   flex: 1;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -127,7 +129,7 @@ app-mrr-trend-chart {
   }
 }
 
-@container (min-width: 48rem) {
+@container (min-width: 40rem) {
   :host {
     grid-template-columns: minmax(0, 1fr) var(--totals-width);
     grid-template-rows: minmax(0, 1fr);

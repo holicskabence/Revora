@@ -194,6 +194,7 @@
   --compare-min-width: 34rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
+  --chart-height-compact: 12rem;
   --chart-bar-max-width: 3.5rem;
   --bar-height-lg: 1.25rem;
   --thumbnail-size: 2.5rem;
