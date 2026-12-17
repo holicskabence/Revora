@@ -39,13 +39,6 @@
     scale var(--duration-data) var(--ease-out) calc(var(--piece-index) * var(--stagger-step));
 }
 
-.piece.dimmed,
-.hatch.dimmed {
-  opacity: var(--opacity-dimmed);
-  transition-delay: 0s;
-  transition-duration: var(--duration-fast);
-}
-
 @starting-style {
   .piece,
   .hatch {
