@@ -154,8 +154,8 @@
   block-size: var(--count-size);
   padding-inline: var(--space-1);
   border-radius: var(--radius-full);
-  background: var(--clr-contrast);
-  color: var(--clr-on-contrast);
+  background: var(--clr-accent);
+  color: var(--clr-on-accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
