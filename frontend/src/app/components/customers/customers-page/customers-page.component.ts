@@ -25,8 +25,8 @@ import { CUSTOMER_HEALTH_TONES, CustomerHealthBadgeComponent } from '../customer
 
 const SKELETON_ROWS = [1, 2, 3, 4, 5];
 const HEALTH_COLORS: Readonly<Record<CustomerHealth, string>> = {
-  healthy: 'var(--clr-success)',
-  atRisk: 'var(--clr-warning)',
+  healthy: 'var(--clr-chart-3)',
+  atRisk: 'var(--clr-chart-2)',
   churned: 'var(--clr-chart-axis)',
 };
 
