@@ -48,16 +48,13 @@
   border-radius: var(--radius-sm);
   outline: calc(var(--chart-gap) / 2) solid var(--clr-surface);
   background-color: var(--segment-color);
+  background-image: var(--hatch-image);
   translate: -50% 0;
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .hit app-chart-tooltip {
   display: none;
-}
-
-.hit:focus-visible .segment {
-  background-image: var(--hatch-image);
 }
 
 .columns:has(.hit:focus-visible) .hit:not(:focus-visible) .segment {
@@ -78,10 +75,6 @@ app-chart-frame {
 }
 
 @media (hover: none) {
-  .hit:focus .segment {
-    background-image: var(--hatch-image);
-  }
-
   .columns:has(.hit:focus) .hit:not(:focus) .segment {
     opacity: var(--opacity-dimmed);
   }
@@ -92,10 +85,6 @@ app-chart-frame {
 }
 
 @media (hover: hover) {
-  .hit:hover .segment {
-    background-image: var(--hatch-image);
-  }
-
   .columns:has(.hit:hover) .hit:not(:hover) .segment {
     opacity: var(--opacity-dimmed);
   }

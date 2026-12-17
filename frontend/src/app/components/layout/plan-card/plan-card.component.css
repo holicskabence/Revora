@@ -28,8 +28,8 @@
   inline-size: var(--avatar-size-sm);
   block-size: var(--avatar-size-sm);
   border-radius: var(--radius-full);
-  background: var(--clr-contrast);
-  color: var(--clr-on-contrast);
+  background: var(--clr-accent);
+  color: var(--clr-on-accent);
 }
 
 .plan-title {

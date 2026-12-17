@@ -125,7 +125,7 @@
   --gauge-shade: oklch(0% 0 0 / 22%);
   --sheen-image: linear-gradient(to bottom, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 0%));
 
-  --font-size-root: clamp(100%, 62.5% + 0.4167vw, 137.5%);
+  --font-size-root: clamp(100%, 81.25% + 0.2083vw, 112.5%);
   --font-sans: 'Manrope Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-size-xs: 0.75rem;
@@ -182,7 +182,6 @@
   --avatar-size-lg: 4rem;
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 4.5rem;
-  --nav-marker-width: 3px;
   --tab-indicator-height: 2px;
   --featured-ring-width: 2px;
   --panel-min-width: 18rem;
@@ -194,6 +193,7 @@
   --compare-min-width: 34rem;
   --meter-height: 0.5rem;
   --chart-height: 15rem;
+  --chart-height-compact: 12rem;
   --chart-bar-max-width: 3.5rem;
   --bar-height-lg: 1.25rem;
   --thumbnail-size: 2.5rem;

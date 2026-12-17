@@ -76,16 +76,6 @@
   background: var(--clr-surface-muted);
 }
 
-.nav-item.active:not(.sub-item)::before {
-  position: absolute;
-  inset-block: var(--space-3);
-  inset-inline-start: calc(-1 * var(--space-3));
-  inline-size: var(--nav-marker-width);
-  border-radius: var(--radius-full);
-  background: var(--clr-contrast);
-  content: '';
-}
-
 .nav-icon {
   flex-shrink: 0;
 }
@@ -154,8 +144,8 @@
   block-size: var(--count-size);
   padding-inline: var(--space-1);
   border-radius: var(--radius-full);
-  background: var(--clr-contrast);
-  color: var(--clr-on-contrast);
+  background: var(--clr-accent);
+  color: var(--clr-on-accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
